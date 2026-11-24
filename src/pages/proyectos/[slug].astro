@@ -1,0 +1,264 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ArchitectureDiagram from '../../components/projects/ArchitectureDiagram.astro';
+import {
+  PROJECTS,
+  getNextProject,
+  type Project,
+  type ProjectStatusTone,
+} from '../../data/projects';
+
+export function getStaticPaths() {
+  return PROJECTS.map((project) => ({
+    params: { slug: project.slug },
+    props: { project },
+  }));
+}
+
+interface Props {
+  project: Project;
+}
+
+const { project } = Astro.props;
+const nextProject = getNextProject(project.slug);
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const withBase = (path: string) => `${base}${path === '/' ? '/' : path}`;
+
+const statusBadgeClasses: Record<ProjectStatusTone, string> = {
+  cyan: 'border-cyan/70 bg-cyan/10 text-cyan',
+  brass: 'border-brass/75 bg-brass/15 text-brass',
+  muted: 'border-border-subtle bg-void/80 text-muted',
+};
+
+const sectionLinks = [
+  { id: 'problema', label: '01 / Problema' },
+  { id: 'solucion', label: '02 / Solución' },
+  { id: 'decisiones', label: '03 / Decisiones clave' },
+  { id: 'pruebas', label: '04 / Pruebas' },
+  { id: 'estado', label: '05 / Estado' },
+] as const;
+---
+
+<BaseLayout
+  title={`${project.code} — ${project.title}`}
+  description={project.summary}
+  ogType="article"
+  backHref={withBase('/proyectos')}
+  backLabel="Volver al índice"
+  dossierCode={project.code}
+  footerActionHref={withBase(`/proyectos/${nextProject.slug}`)}
+  footerActionLabel={`Siguiente proyecto → (${nextProject.title})`}
+>
+  <article class="space-y-8 sm:space-y-10">
+    <!-- Dossier Header -->
+    <header class="space-y-5">
+      <div class="flex flex-wrap items-center gap-3">
+        <span class="clip-bevel-sm border border-cyan/70 bg-cyan/10 px-3 py-1 font-mono text-xs tracking-[0.14em] text-cyan uppercase tabular-nums">
+          {project.code}
+        </span>
+        <span
+          class:list={[
+            'clip-bevel-sm border px-3 py-1 font-mono text-xs tracking-[0.14em] uppercase',
+            statusBadgeClasses[project.statusTone],
+          ]}
+        >
+          {project.status}
+        </span>
+      </div>
+
+      <div class="space-y-3">
+        <h1 class="font-display text-[clamp(2rem,1.4rem+2.5vw,3.35rem)] leading-[1.08] tracking-[0.04em] text-bone uppercase">
+          {project.title}
+        </h1>
+        <p class="max-w-3xl text-base leading-relaxed text-muted sm:text-lg">
+          {project.summary}
+        </p>
+      </div>
+
+      <!-- Brass-framed metadata bar -->
+      <div class="border border-[var(--accent-brass-dim)] bg-surface/90 px-4 py-3 font-mono text-xs tracking-[0.1em] uppercase">
+        <div class="flex flex-wrap items-center gap-x-4 gap-y-2">
+          <p class="text-muted">
+            <span class="text-bone">Categorías:</span>{' '}
+            <span>{project.categories.join(' · ')}</span>
+          </p>
+          <span aria-hidden="true" class="hidden text-brass/70 sm:inline">|</span>
+          <p class="text-muted">
+            <span class="text-bone">Tecnologías:</span>{' '}
+            <span class="text-cyan/95">{project.technologies.join(' · ')}</span>
+          </p>
+        </div>
+      </div>
+    </header>
+
+    <!-- Architecture Blueprint Diagram -->
+    <ArchitectureDiagram project={project} />
+
+    <!-- 3-Column Dossier Body (1 column on mobile) -->
+    <div class="grid grid-cols-1 items-start gap-8 lg:grid-cols-[minmax(0,0.68fr)_minmax(0,1fr)_minmax(0,1.08fr)] lg:gap-8">
+      <!-- Column 1: Sticky Anchor Navigation + Metrics HUD Card -->
+      <aside class="space-y-6 lg:sticky lg:top-24">
+        <nav aria-label="Índice del expediente" data-dossier-nav class="dossier-nav">
+          <ul role="list" class="space-y-1.5 border-l border-border-subtle">
+            {sectionLinks.map((item) => (
+              <li>
+                <a
+                  href={`#${item.id}`}
+                  class="dossier-nav-link block border-l-2 border-transparent py-1.5 pl-3.5 font-mono text-xs tracking-[0.12em] text-muted uppercase transition-colors hover:text-bone"
+                >
+                  {item.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+
+        <section aria-labelledby="dossier-metrics-title" class="hud-panel p-4">
+          <h2
+            id="dossier-metrics-title"
+            class="mb-3 border-b border-[var(--accent-brass-dim)] pb-2 font-mono text-xs tracking-[0.14em] text-brass uppercase"
+          >
+            Métricas y alcance
+          </h2>
+          <dl class="space-y-2.5 font-mono text-xs tracking-[0.1em] uppercase tabular-nums">
+            {project.metrics.map((metric) => (
+              <div class="flex items-baseline justify-between gap-3 border-b border-border-subtle/50 pb-1.5 last:border-b-0 last:pb-0">
+                <dt class="text-muted">{metric.label}:</dt>
+                <dd class="text-right text-bone">{metric.value}</dd>
+              </div>
+            ))}
+          </dl>
+        </section>
+      </aside>
+
+      <!-- Column 2: 01 / Problema & 02 / Solución -->
+      <div class="space-y-8">
+        <section id="problema" tabindex="-1" class="scroll-mt-24 space-y-3 focus:outline-none">
+          <h2 class="font-display text-xl tracking-[0.06em] text-bone uppercase">
+            01 / Problema
+          </h2>
+          <p class="text-base leading-relaxed text-bone/90">
+            {project.problem}
+          </p>
+        </section>
+
+        <section id="solucion" tabindex="-1" class="scroll-mt-24 space-y-3 border-t border-border-subtle pt-6 focus:outline-none">
+          <h2 class="font-display text-xl tracking-[0.06em] text-bone uppercase">
+            02 / Solución
+          </h2>
+          <p class="text-base leading-relaxed text-bone/90">
+            {project.solution}
+          </p>
+        </section>
+      </div>
+
+      <!-- Column 3: 03 / Decisiones clave, 04 / Pruebas, 05 / Estado -->
+      <div class="space-y-8">
+        <section id="decisiones" tabindex="-1" class="scroll-mt-24 space-y-3 focus:outline-none">
+          <h2 class="font-display text-xl tracking-[0.06em] text-bone uppercase">
+            03 / Decisiones clave
+          </h2>
+          <ol role="list" class="space-y-2.5 text-base leading-relaxed text-bone/90">
+            {project.keyDecisions.map((decision, idx) => (
+              <li class="flex items-start gap-2.5">
+                <span class="mt-1 font-mono text-xs text-cyan tabular-nums">
+                  ({idx + 1})
+                </span>
+                <span>{decision}</span>
+              </li>
+            ))}
+          </ol>
+        </section>
+
+        <section id="pruebas" tabindex="-1" class="scroll-mt-24 space-y-3 border-t border-border-subtle pt-6 focus:outline-none">
+          <div class="space-y-1">
+            <h2 class="font-display text-xl tracking-[0.06em] text-bone uppercase">
+              04 / Pruebas
+            </h2>
+            <p class="font-mono text-[11px] tracking-[0.14em] text-cyan uppercase">
+              Verificado y pendiente
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
+            <!-- Verified block -->
+            <div class="clip-bevel-sm border border-cyan/70 bg-surface p-4">
+              <h3 class="mb-2.5 font-mono text-xs tracking-[0.14em] text-cyan uppercase">
+                Verificado
+              </h3>
+              <ul role="list" class="space-y-2 text-sm leading-relaxed text-bone/90">
+                {project.verification.tested.map((item) => (
+                  <li class="border-l-2 border-cyan/50 pl-2.5">{item}</li>
+                ))}
+              </ul>
+            </div>
+
+            <!-- Not tested / pending block -->
+            <div class="clip-bevel-sm border border-brass/75 bg-surface p-4">
+              <h3 class="mb-2.5 font-mono text-xs tracking-[0.14em] text-brass uppercase">
+                Pendiente / No probado
+              </h3>
+              <ul role="list" class="space-y-2 text-sm leading-relaxed text-bone/90">
+                {project.verification.notTested.map((item) => (
+                  <li class="border-l-2 border-brass/60 pl-2.5">{item}</li>
+                ))}
+              </ul>
+            </div>
+          </div>
+
+          {project.verification.notes && project.verification.notes.length > 0 && (
+            <div class="border border-border-subtle bg-surface/70 px-3.5 py-2.5 font-mono text-xs text-muted">
+              {project.verification.notes.map((note) => (
+                <p>{note}</p>
+              ))}
+            </div>
+          )}
+        </section>
+
+        <section id="estado" tabindex="-1" class="scroll-mt-24 space-y-3 border-t border-border-subtle pt-6 focus:outline-none">
+          <h2 class="font-display text-xl tracking-[0.06em] text-bone uppercase">
+            05 / Estado y próximos pasos
+          </h2>
+          <p class="text-base leading-relaxed text-bone/90">
+            {project.statusAndNextSteps}
+          </p>
+          {project.disclaimer && (
+            <p class="border-l-2 border-brass/80 bg-surface/70 px-3.5 py-2 font-mono text-xs text-brass">
+              {project.disclaimer}
+            </p>
+          )}
+        </section>
+      </div>
+    </div>
+  </article>
+
+  <script>
+    import { initDossierScrollspy } from '../../lib/projects/scrollspy';
+
+    initDossierScrollspy();
+    document.addEventListener('astro:page-load', () => {
+      initDossierScrollspy();
+    });
+  </script>
+</BaseLayout>
+
+<style>
+  .dossier-nav {
+    scroll-target-group: auto;
+  }
+
+  /* Combine native :target-current with IntersectionObserver .target-current fallback */
+  .dossier-nav-link:is(:target-current, .target-current) {
+    color: var(--accent-cyan);
+    border-left-color: var(--accent-cyan);
+    font-weight: 600;
+  }
+
+  @media (forced-colors: active) {
+    .dossier-nav-link:is(:target-current, .target-current) {
+      color: Highlight;
+      border-left-color: Highlight;
+    }
+  }
+</style>

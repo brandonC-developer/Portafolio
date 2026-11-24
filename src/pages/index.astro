@@ -1,0 +1,22 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero from '../components/sections/Hero.astro';
+import ProjectsGrid from '../components/sections/ProjectsGrid.astro';
+import About from '../components/sections/About.astro';
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const withBase = (path: string) => `${base}${path === '/' ? '/' : path}`;
+---
+
+<BaseLayout
+  title="Inicio"
+  description="Portafolio de ingeniería de software: expedientes técnicos, arquitectura modular, sistemas offline-first y aplicaciones estáticas de alto rendimiento."
+  footerActionHref={withBase('/proyectos')}
+  footerActionLabel="Explorar expedientes"
+>
+  <div class="space-y-16 sm:space-y-20 lg:space-y-24">
+    <Hero />
+    <ProjectsGrid />
+    <About />
+  </div>
+</BaseLayout>

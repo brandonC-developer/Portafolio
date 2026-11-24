@@ -1,0 +1,477 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import {
+  PROJECTS,
+  PROJECT_STATUSES,
+  getProjectCounts,
+  type ProjectStatus,
+  type ProjectStatusTone,
+} from '../../data/projects';
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const withBase = (path: string) => `${base}${path === '/' ? '/' : path}`;
+
+const counts = getProjectCounts();
+
+const statusToneMap: Record<ProjectStatus, ProjectStatusTone> = {
+  'En desarrollo': 'cyan',
+  'Diseño aprobado': 'brass',
+  Prototipo: 'brass',
+  Documentado: 'muted',
+};
+
+const statusBadgeClasses: Record<ProjectStatusTone, string> = {
+  cyan: 'border-cyan/70 bg-cyan/10 text-cyan',
+  brass: 'border-brass/75 bg-brass/15 text-brass',
+  muted: 'border-border-subtle bg-void/80 text-muted',
+};
+
+const statusDotClasses: Record<ProjectStatusTone, string> = {
+  cyan: 'bg-cyan',
+  brass: 'bg-brass',
+  muted: 'bg-muted/70',
+};
+
+const FILTER_TECHNOLOGIES = [
+  'TypeScript',
+  'Node 24',
+  'PostgreSQL 18',
+  'Kotlin',
+  'Android',
+  'Tesseract',
+  'Jetpack Compose',
+  'Web estática',
+] as const;
+
+const formatCount = (value: number) => String(value).padStart(2, '0');
+---
+
+<BaseLayout
+  title="Archivo de Expedientes"
+  description="Índice maestro y registro técnico de proyectos, prototipos y arquitecturas documentadas."
+  footerActionHref={withBase('/')}
+  footerActionLabel="← Volver al índice"
+>
+  <div data-archive-root class="space-y-8 sm:space-y-10">
+    <!-- Top Header: 2 columns on desktop -->
+    <section class="grid grid-cols-1 items-start gap-6 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-center">
+      <div class="space-y-3">
+        <p class="font-mono text-xs tracking-[0.16em] text-cyan uppercase">
+          Índice maestro // Registro técnico
+        </p>
+        <h1 class="font-display text-[clamp(2rem,1.4rem+2.5vw,3.25rem)] leading-[1.08] tracking-[0.04em] text-bone uppercase">
+          Archivo de <span class="text-brass">Expedientes</span>
+        </h1>
+        <p class="max-w-2xl text-base leading-relaxed text-muted sm:text-lg">
+          Catálogo completo de sistemas, prototipos y arquitecturas documentadas.
+        </p>
+      </div>
+
+      <!-- HUD Status Counters -->
+      <aside
+        aria-label="Resumen de expedientes por estado"
+        class="hud-panel w-full p-4 sm:min-w-[17rem] lg:w-auto"
+      >
+        <dl class="space-y-2 font-mono text-xs tracking-[0.12em] uppercase tabular-nums">
+          <div class="flex items-center justify-between gap-6 border-b border-border-subtle/70 pb-2">
+            <dt class="text-muted">Total:</dt>
+            <dd class="inline-flex items-center gap-2 text-cyan">
+              <span>{formatCount(counts.total)}</span>
+              <span aria-hidden="true" class="inline-block h-2 w-2 rounded-full bg-cyan" />
+            </dd>
+          </div>
+          {PROJECT_STATUSES.map((status) => {
+            const tone = statusToneMap[status];
+            return (
+              <div class="flex items-center justify-between gap-6">
+                <dt class="text-muted">{status}:</dt>
+                <dd class="inline-flex items-center gap-2 text-bone">
+                  <span>{formatCount(counts.byStatus[status])}</span>
+                  <span
+                    aria-hidden="true"
+                    class:list={['inline-block h-2 w-2 rounded-full', statusDotClasses[tone]]}
+                  />
+                </dd>
+              </div>
+            );
+          })}
+        </dl>
+      </aside>
+    </section>
+
+    <!-- Filter Toolbar -->
+    <section
+      aria-label="Filtros del archivo"
+      class="border border-[var(--accent-brass-dim)] bg-surface/90 p-3 sm:px-4"
+    >
+      <div class="flex flex-wrap items-center gap-2.5">
+        <div role="group" aria-label="Filtrar por estado" class="flex flex-wrap items-center gap-2">
+          <button
+            type="button"
+            data-filter-status="all"
+            aria-pressed="true"
+            class="archive-pill bevel-action is-active"
+          >
+            Todos
+          </button>
+          {PROJECT_STATUSES.map((status) => (
+            <button
+              type="button"
+              data-filter-status={status}
+              aria-pressed="false"
+              class="archive-pill bevel-action"
+            >
+              {status}
+            </button>
+          ))}
+        </div>
+
+        <span
+          aria-hidden="true"
+          class="hidden h-6 w-px bg-[var(--accent-brass-dim)] md:inline-block"
+        />
+
+        <div role="group" aria-label="Filtrar por tecnología" class="flex flex-wrap items-center gap-2">
+          {FILTER_TECHNOLOGIES.map((tech) => (
+            <button
+              type="button"
+              data-filter-tech={tech}
+              aria-pressed="false"
+              class="archive-pill bevel-action"
+            >
+              {tech}
+            </button>
+          ))}
+        </div>
+
+        <button
+          type="button"
+          data-filter-reset
+          hidden
+          class="bevel-action bevel-action--subtle ml-auto !px-3 !text-[11px]"
+        >
+          Limpiar filtros
+        </button>
+      </div>
+    </section>
+
+    <!-- Live region for screen readers + subtle status readout -->
+    <div class="flex items-center justify-between gap-4 font-mono text-[11px] tracking-[0.12em] text-muted uppercase">
+      <p data-archive-count aria-live="polite" aria-atomic="true">
+        Mostrando {counts.total} de {counts.total} expedientes.
+      </p>
+    </div>
+
+    <!-- Semantic Responsive Table inside HUD Panel -->
+    <div class="hud-panel">
+      <div
+        tabindex="0"
+        role="region"
+        aria-labelledby="archive-table-caption"
+        class="archive-table-wrapper"
+      >
+        <table class="archive-table">
+          <caption id="archive-table-caption" class="visually-hidden">
+            Registro técnico de expedientes
+          </caption>
+          <thead>
+            <tr>
+              <th scope="col">Código</th>
+              <th scope="col">Proyecto</th>
+              <th scope="col">Resumen técnico</th>
+              <th scope="col">Tecnologías</th>
+              <th scope="col">Estado</th>
+              <th scope="col">Acción</th>
+            </tr>
+          </thead>
+          <tbody>
+            {PROJECTS.map((project) => {
+              const detailHref = withBase(`/proyectos/${project.slug}`);
+              const visibleTechs = project.technologies.slice(0, 3).join(' · ');
+
+              return (
+                <tr
+                  data-project-row
+                  data-status={project.status}
+                  data-techs={project.technologies.join('|')}
+                  class="archive-row"
+                >
+                  <th scope="row" class="archive-cell-code">
+                    {project.code}
+                  </th>
+                  <td data-label="Proyecto" class="archive-cell-title">
+                    {project.title}
+                  </td>
+                  <td data-label="Resumen técnico" class="archive-cell-summary">
+                    {project.summary}
+                  </td>
+                  <td data-label="Tecnologías" class="archive-cell-techs">
+                    {visibleTechs}
+                  </td>
+                  <td data-label="Estado" class="archive-cell-status">
+                    <span
+                      class:list={[
+                        'clip-bevel-sm inline-flex items-center border px-2.5 py-0.5 font-mono text-[10px] tracking-[0.12em] uppercase',
+                        statusBadgeClasses[project.statusTone],
+                      ]}
+                    >
+                      {project.status}
+                    </span>
+                  </td>
+                  <td data-label="Acción" class="archive-cell-action">
+                    <a
+                      href={detailHref}
+                      class="inline-flex min-h-9 items-center gap-1.5 font-mono text-xs tracking-[0.12em] text-cyan uppercase transition-colors hover:text-bone"
+                    >
+                      <span>Abrir</span>
+                      <span aria-hidden="true">→</span>
+                      <span class="visually-hidden"> expediente de {project.title}</span>
+                    </a>
+                  </td>
+                </tr>
+              );
+            })}
+
+            <tr data-archive-empty hidden>
+              <td colspan="6" class="px-6 py-10 text-center">
+                <div class="mx-auto flex max-w-md flex-col items-center gap-4">
+                  <p class="font-mono text-xs tracking-[0.12em] text-muted uppercase">
+                    No hay expedientes que coincidan con la combinación de filtros seleccionada.
+                  </p>
+                  <button
+                    type="button"
+                    data-filter-reset
+                    class="bevel-action bevel-action--cyan"
+                  >
+                    Restablecer filtros
+                  </button>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    import { initArchiveFilters } from '../../lib/projects/filter';
+
+    initArchiveFilters();
+    document.addEventListener('astro:page-load', () => {
+      initArchiveFilters();
+    });
+  </script>
+</BaseLayout>
+
+<style>
+  .archive-pill {
+    padding: 0.375rem 0.875rem;
+    min-block-size: 2.25rem;
+    font-size: 0.7rem;
+    color: var(--text-muted);
+    cursor: pointer;
+  }
+
+  .archive-pill::before {
+    background-color: var(--border-subtle);
+  }
+
+  .archive-pill::after {
+    background-color: rgba(11, 14, 17, 0.85);
+  }
+
+  .archive-pill:hover {
+    color: var(--text-bone);
+  }
+
+  .archive-pill:hover::before {
+    background-color: var(--accent-brass-dim);
+  }
+
+  .archive-pill.is-active {
+    color: var(--accent-cyan);
+  }
+
+  .archive-pill.is-active::before {
+    background-color: var(--accent-cyan);
+  }
+
+  .archive-pill.is-active::after {
+    background-color: rgba(0, 229, 195, 0.12);
+  }
+
+  .archive-table-wrapper {
+    container-type: inline-size;
+    max-inline-size: 100%;
+    overflow-x: auto;
+  }
+
+  .archive-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    text-align: left;
+  }
+
+  .archive-table thead th {
+    padding: 0.875rem 1rem;
+    border-bottom: 1px solid var(--accent-brass-dim);
+    background-color: var(--bg-surface);
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  .archive-row {
+    transition: background-color 150ms ease;
+  }
+
+  .archive-row > th,
+  .archive-row > td {
+    padding: 1.125rem 1rem;
+    border-bottom: 1px solid var(--border-subtle);
+    vertical-align: middle;
+  }
+
+  .archive-row:last-of-type > th,
+  .archive-row:last-of-type > td {
+    border-bottom: 0;
+  }
+
+  .archive-row:hover,
+  .archive-row:focus-within {
+    background-color: var(--bg-surface-elevated);
+  }
+
+  .archive-row:hover > th,
+  .archive-row:focus-within > th {
+    box-shadow: inset 3px 0 0 var(--accent-cyan);
+    color: var(--accent-cyan);
+  }
+
+  .archive-cell-code {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    color: var(--text-muted);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  .archive-cell-title {
+    font-family: var(--font-display);
+    font-size: 1rem;
+    letter-spacing: 0.04em;
+    color: var(--text-bone);
+    text-transform: uppercase;
+    min-inline-size: 10.5rem;
+  }
+
+  .archive-cell-summary {
+    font-size: 0.875rem;
+    line-height: 1.5;
+    color: var(--text-muted);
+    max-inline-size: 24rem;
+  }
+
+  .archive-cell-techs {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.1em;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    min-inline-size: 11rem;
+  }
+
+  .archive-cell-status,
+  .archive-cell-action {
+    white-space: nowrap;
+  }
+
+  /* Responsive stacked card layout on narrow containers (< 720px) */
+  @container (width < 45rem) {
+    .archive-table,
+    .archive-table thead,
+    .archive-table tbody,
+    .archive-table tr,
+    .archive-table th,
+    .archive-table td {
+      display: block;
+    }
+
+    .archive-table tr[hidden] {
+      display: none;
+    }
+
+    .archive-table thead {
+      display: none;
+    }
+
+    .archive-row {
+      margin: 0.75rem;
+      border: 1px solid var(--border-subtle);
+      background-color: rgba(11, 14, 17, 0.55);
+    }
+
+    .archive-row > th,
+    .archive-row > td {
+      padding: 0.625rem 0.875rem;
+      border-bottom: 1px solid rgba(36, 45, 55, 0.6);
+      max-inline-size: none;
+      min-inline-size: 0;
+      white-space: normal;
+    }
+
+    .archive-row > th.archive-cell-code {
+      background-color: var(--bg-surface-elevated);
+      border-bottom: 1px solid var(--accent-brass-dim);
+      color: var(--accent-cyan);
+    }
+
+    .archive-row > td::before {
+      content: attr(data-label);
+      display: block;
+      margin-bottom: 0.25rem;
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      letter-spacing: 0.14em;
+      color: var(--text-muted);
+      text-transform: uppercase;
+    }
+
+    .archive-row > td:last-child {
+      border-bottom: 0;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .archive-row {
+      transition: none;
+    }
+  }
+
+  @media (forced-colors: active) {
+    .archive-pill {
+      border: 1px solid ButtonText;
+      color: ButtonText;
+      background-color: Canvas;
+    }
+
+    .archive-pill.is-active {
+      border: 2px solid Highlight;
+      color: Highlight;
+    }
+
+    .archive-row:hover > th,
+    .archive-row:focus-within > th {
+      box-shadow: inset 3px 0 0 Highlight;
+      color: Highlight;
+    }
+  }
+</style>

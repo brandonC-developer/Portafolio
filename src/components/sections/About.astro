@@ -1,0 +1,90 @@
+---
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const withBase = (path: string) => `${base}${path === '/' ? '/' : path}`;
+
+const specs = [
+  {
+    discipline: 'Arquitectura',
+    primary: 'STACK: NODE 24 / TS / POSTGRESQL',
+    secondary: 'PATRÓN: MONOLITO MODULAR / ADRS',
+  },
+  {
+    discipline: 'Frontend & Móvil',
+    primary: 'WEB: ASTRO SSG / TAILWIND CSS 4',
+    secondary: 'NATIVO: KOTLIN / JETPACK COMPOSE',
+  },
+  {
+    discipline: 'Rendimiento',
+    primary: 'JS INICIAL: < 15 KB / STATIC SSG',
+    secondary: 'A11Y: WCAG AA+ / CONTRASTE >= 4.5:1',
+  },
+] as const;
+---
+
+<section class="grid grid-cols-1 items-start gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] lg:gap-12">
+  <!-- Left column: Engineering philosophy -->
+  <div class="min-w-0 space-y-5">
+    <div class="space-y-1">
+      <p class="font-mono text-[11px] tracking-[0.16em] text-cyan uppercase">
+        Perfil técnico // Filosofía
+      </p>
+      <h2 class="font-display text-[clamp(1.35rem,1.05rem+1.2vw,1.85rem)] tracking-[0.05em] text-bone uppercase">
+        Sobre mí y capacidades
+      </h2>
+    </div>
+
+    <div class="max-w-[58ch] space-y-4 text-base leading-relaxed text-muted">
+      <p>
+        Diseño software con énfasis en fronteras verificables, trazabilidad por ADRs y
+        funcionamiento predecible incluso sin conexión. Cada expediente distingue de forma
+        explícita qué fue validado en pruebas reales y qué permanece pendiente o bloqueado.
+      </p>
+      <p>
+        Desde facturación electrónica normativa y herramientas Android locales hasta sitios
+        estáticos ultrarrápidos sin frameworks innecesarios en el cliente, priorizo la
+        claridad estructural, la accesibilidad nativa y la durabilidad del código.
+      </p>
+    </div>
+
+    <div class="pt-1">
+      <a href={withBase('/sobre-mi')} class="bevel-action bevel-action--subtle">
+        <span>Leer dossier personal</span>
+        <span aria-hidden="true">→</span>
+      </a>
+    </div>
+  </div>
+
+  <!-- Right column: Technical Spec HUD table -->
+  <div class="hud-panel min-w-0">
+    <table class="w-full border-collapse text-left">
+      <caption class="border-b border-[var(--accent-brass-dim)] px-5 py-3 text-left font-mono text-xs tracking-[0.16em] text-brass uppercase">
+        Especificación técnica
+      </caption>
+      <tbody class="divide-y divide-[var(--accent-brass-dim)]">
+        {specs.map((row) => (
+          <tr class="transition-colors hover:bg-surface-elevated/60">
+            <th
+              scope="row"
+              class="w-[38%] px-4 py-4 align-middle font-display text-xs tracking-[0.08em] text-bone uppercase sm:px-5 sm:text-sm"
+            >
+              {row.discipline}
+            </th>
+            <td class="px-4 py-4 align-middle sm:px-5">
+              <div class="flex items-center justify-between gap-3">
+                <div class="min-w-0 space-y-1 font-mono text-[10px] tracking-[0.1em] uppercase tabular-nums sm:text-[11px]">
+                  <p class="text-bone">{row.primary}</p>
+                  <p class="text-muted">{row.secondary}</p>
+                </div>
+                <div aria-hidden="true" class="hidden shrink-0 items-center gap-1.5 sm:flex">
+                  <span class="h-1.5 w-1.5 rounded-full bg-border-subtle" />
+                  <span class="h-1.5 w-1.5 rounded-full bg-border-subtle" />
+                  <span class="h-2 w-2 rounded-full bg-cyan shadow-[0_0_8px_var(--accent-cyan)]" />
+                </div>
+              </div>
+            </td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+</section>

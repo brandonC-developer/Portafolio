@@ -1,0 +1,240 @@
+---
+import type { Project } from '../../data/projects';
+
+export interface Props {
+  project: Project;
+}
+
+const { project } = Astro.props;
+
+interface DiagramStep {
+  code: string;
+  title: string;
+  lines: readonly string[];
+  accent?: 'cyan' | 'brass';
+}
+
+interface DiagramSpec {
+  heading: string;
+  subtitle: string;
+  steps: readonly DiagramStep[];
+}
+
+const DIAGRAMS: Record<string, DiagramSpec> = {
+  'facturacion-electronica-cr': {
+    heading: 'Monolito Modular // Flujo v4.4',
+    subtitle: 'Validado con XSD y simulador local (sin envío a Hacienda)',
+    steps: [
+      {
+        code: '01',
+        title: 'Dominio & XML',
+        lines: ['Factura / Tiquete v4.4', 'Validación XSD'],
+        accent: 'cyan',
+      },
+      {
+        code: '02',
+        title: 'Firma XAdES-EPES',
+        lines: ['Módulo aislado', 'Archivo inmutable'],
+        accent: 'brass',
+      },
+      {
+        code: '03',
+        title: 'Cola & Consecutivo',
+        lines: ['PostgreSQL 18', 'Reintentos e idempotencia'],
+        accent: 'cyan',
+      },
+      {
+        code: '04',
+        title: 'Cliente Hacienda',
+        lines: ['Auth / Envío / Consulta', 'Simulador (14 supuestos)'],
+        accent: 'brass',
+      },
+    ],
+  },
+  'app-apart': {
+    heading: 'Arquitectura Offline // Android 13+',
+    subtitle: 'Persistencia local Room (SQLite) sin servidor',
+    steps: [
+      {
+        code: '01',
+        title: 'UI Compose',
+        lines: ['Material 3', 'Resumen y calendario'],
+        accent: 'cyan',
+      },
+      {
+        code: '02',
+        title: 'Lógica de Cobros',
+        lines: ['Fechas mensuales', 'Respaldo en JSON'],
+        accent: 'brass',
+      },
+      {
+        code: '03',
+        title: 'Room (SQLite)',
+        lines: ['Fuente única de verdad', '100% sin conexión'],
+        accent: 'cyan',
+      },
+      {
+        code: '04',
+        title: 'Alarmas Exactas',
+        lines: ['3, 2, 1 y 0 días', 'WhatsApp o llamada'],
+        accent: 'brass',
+      },
+    ],
+  },
+  'app-scan': {
+    heading: 'Sistema de Procesamiento Offline',
+    subtitle: 'Solo permiso de cámara · Puertos y adaptadores',
+    steps: [
+      {
+        code: '01',
+        title: 'Captura Cámara',
+        lines: ['Android nativo', 'Sin permiso de Internet'],
+        accent: 'cyan',
+      },
+      {
+        code: '02',
+        title: 'OpenCV & UVDoc',
+        lines: ['Recorte y perspectiva', 'Aplanado de página'],
+        accent: 'brass',
+      },
+      {
+        code: '03',
+        title: 'Tesseract OCR',
+        lines: ['Reconocimiento local', 'Motor intercambiable'],
+        accent: 'cyan',
+      },
+      {
+        code: '04',
+        title: 'Exportación Manual',
+        lines: ['DOCX · PDF · Markdown', 'Sin librerías externas'],
+        accent: 'brass',
+      },
+    ],
+  },
+  'sicop-it': {
+    heading: 'Flujo de Ingesta y Resumen // Fase 0',
+    subtitle: 'Fuente verificada (Observatorio) · Sin código aún',
+    steps: [
+      {
+        code: '01',
+        title: 'Observatorio CSV',
+        lines: ['Archivos mensuales', '3 625 proc. (Oct 2026)'],
+        accent: 'cyan',
+      },
+      {
+        code: '02',
+        title: 'Ingesta Periódica',
+        lines: ['Orquestación (ADR)', 'Esquema de extracción'],
+        accent: 'brass',
+      },
+      {
+        code: '03',
+        title: 'Resumen IA',
+        lines: ['Proveedor por definir', 'Enlace al original'],
+        accent: 'cyan',
+      },
+      {
+        code: '04',
+        title: 'Web Estática MVP',
+        lines: ['Sin auth ni pagos', 'Consulta gratuita'],
+        accent: 'brass',
+      },
+    ],
+  },
+};
+
+const spec = DIAGRAMS[project.slug] ?? {
+  heading: `Arquitectura // ${project.code}`,
+  subtitle: project.title,
+  steps: project.technologies.slice(0, 4).map((tech, idx) => ({
+    code: String(idx + 1).padStart(2, '0'),
+    title: tech,
+    lines: ['Módulo del sistema'],
+    accent: idx % 2 === 0 ? 'cyan' : 'brass',
+  })),
+};
+---
+
+<section aria-labelledby="architecture-diagram-title" class="hud-panel p-4 sm:p-6">
+  <figure class="blueprint-grid relative border border-border-subtle p-4 sm:p-6">
+    <!-- Cyan technical corner reticles -->
+    <span aria-hidden="true" class="pointer-events-none absolute top-2.5 left-2.5 h-3 w-3 border-t border-l border-cyan/80" />
+    <span aria-hidden="true" class="pointer-events-none absolute top-2.5 right-2.5 h-3 w-3 border-t border-r border-cyan/80" />
+    <span aria-hidden="true" class="pointer-events-none absolute bottom-2.5 left-2.5 h-3 w-3 border-b border-l border-cyan/80" />
+    <span aria-hidden="true" class="pointer-events-none absolute bottom-2.5 right-2.5 h-3 w-3 border-b border-r border-cyan/80" />
+
+    <div class="mb-5 flex flex-wrap items-baseline justify-between gap-2 border-b border-cyan/20 pb-3">
+      <h2
+        id="architecture-diagram-title"
+        class="font-mono text-xs tracking-[0.16em] text-bone uppercase"
+      >
+        {spec.heading}
+      </h2>
+      <p class="font-mono text-[11px] tracking-[0.1em] text-cyan/90 uppercase">
+        {spec.subtitle}
+      </p>
+    </div>
+
+    <ol
+      role="list"
+      class="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-4 lg:gap-5"
+    >
+      {spec.steps.map((step, index) => {
+        const isLast = index === spec.steps.length - 1;
+        const isBrass = step.accent === 'brass';
+        return (
+          <li class="relative flex flex-col">
+            <div
+              class:list={[
+                'relative flex h-full flex-col justify-between border bg-void/85 p-4',
+                isBrass ? 'border-brass/65' : 'border-cyan/60',
+              ]}
+            >
+              <div class="mb-3 flex items-center justify-between gap-2">
+                <span
+                  class:list={[
+                    'font-mono text-[11px] tracking-[0.14em] uppercase tabular-nums',
+                    isBrass ? 'text-brass' : 'text-cyan',
+                  ]}
+                >
+                  [{step.code}]
+                </span>
+                <span
+                  aria-hidden="true"
+                  class:list={[
+                    'h-2 w-2 rounded-full',
+                    isBrass ? 'bg-brass' : 'bg-cyan',
+                  ]}
+                />
+              </div>
+
+              <div class="space-y-1.5">
+                <p class="font-display text-base tracking-[0.04em] text-bone uppercase">
+                  {step.title}
+                </p>
+                <ul role="list" class="space-y-1 font-mono text-[11px] leading-relaxed text-muted">
+                  {step.lines.map((line) => (
+                    <li>{line}</li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+
+            {!isLast && (
+              <span
+                aria-hidden="true"
+                class="hidden lg:flex lg:items-center lg:justify-center lg:absolute lg:top-1/2 lg:-right-4 lg:z-10 lg:-translate-y-1/2 lg:font-mono lg:text-xs lg:text-cyan"
+              >
+                →
+              </span>
+            )}
+          </li>
+        );
+      })}
+    </ol>
+
+    <figcaption class="visually-hidden">
+      Diagrama de flujo técnico de {project.title}: {spec.steps.map((s) => `${s.title} (${s.lines.join(', ')})`).join(' → ')}.
+    </figcaption>
+  </figure>
+</section>
