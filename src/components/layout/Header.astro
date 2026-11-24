@@ -103,20 +103,20 @@ const navItems = [
       </nav>
     )}
 
-    <!-- Right: Phase 2 Audio HUD control placeholder -->
+    <!-- Right: Phase 2 Audio HUD control -->
     <div class="flex items-center">
       <button
         type="button"
         data-audio-toggle
         aria-pressed="false"
-        aria-label="Audio ambiental desactivado (disponible en Fase 2)"
-        class="inline-flex min-h-9 items-center gap-2 px-2 font-mono text-xs tracking-[0.14em] text-muted uppercase transition-colors hover:text-bone"
+        class="inline-flex min-h-9 cursor-pointer items-center gap-2 px-2 font-mono text-xs tracking-[0.14em] text-muted uppercase transition-colors hover:text-bone"
       >
         <span>AUDIO:</span>
         <span data-audio-state class="text-bone">OFF</span>
         <span
           aria-hidden="true"
-          class="inline-block h-2 w-2 rounded-full bg-muted/60"
+          data-audio-dot
+          class="inline-block h-2 w-2 rounded-full bg-muted/60 transition-colors"
         />
       </button>
     </div>

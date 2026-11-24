@@ -85,6 +85,12 @@ const canonicalUrl = new URL(Astro.url.pathname, Astro.site ?? 'https://example.
     />
 
     <script>
+      import { initHudAudio } from '../lib/audio/sfx';
+
+      document.addEventListener('astro:page-load', () => {
+        initHudAudio();
+      });
+
       document.addEventListener('astro:after-swap', () => {
         const main = document.getElementById('main-content');
         if (main instanceof HTMLElement) {
