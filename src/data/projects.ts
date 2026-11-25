@@ -17,6 +17,13 @@ export interface ProjectMetric {
   value: string;
 }
 
+export interface ProjectLinks {
+  /** Public source repository. */
+  repo?: string;
+  /** Live demo, video or store listing. */
+  demo?: string;
+}
+
 export interface Project {
   code: string;
   slug: string;
@@ -32,6 +39,7 @@ export interface Project {
   statusAndNextSteps: string;
   disclaimer?: string;
   metrics: readonly ProjectMetric[];
+  links?: ProjectLinks;
 }
 
 export const PROJECT_STATUSES: readonly ProjectStatus[] = [
@@ -48,7 +56,7 @@ export const PROJECTS: readonly Project[] = [
     title: 'Facturación electrónica CR',
     status: 'En desarrollo',
     summary:
-      'Motor de facturación electrónica (Hacienda v4.4) en monolito modular: generación XML validada por XSD, firma XAdES-EPES, cola idempotente y consecutivo transaccional en PostgreSQL.',
+      'Sistema de facturación electrónica para Hacienda (v4.4): genera el XML, lo valida contra los esquemas oficiales, lo firma digitalmente (XAdES-EPES) y lo envía con reintentos seguros, sin duplicar ni saltarse consecutivos.',
     categories: ['facturación', 'backend', 'normativa', 'calidad'],
     technologies: [
       'Node 24',
@@ -67,7 +75,7 @@ export const PROJECTS: readonly Project[] = [
       'Monolito modular, con fronteras entre módulos verificables por herramienta.',
       'Aritmética decimal para el dinero y consecutivo transaccional en la base de datos.',
       'Firma en un módulo aislado, y cola con idempotencia para los envíos.',
-      'Cada decisión queda en un ADR; hay más de veinte.',
+      'Cada decisión queda en un registro de decisión de arquitectura (ADR); hay más de veinte.',
     ],
     verification: {
       tested: [
@@ -80,12 +88,12 @@ export const PROJECTS: readonly Project[] = [
       ],
     },
     statusAndNextSteps:
-      'En desarrollo. Hecho: dominio, XML de factura y tiquete, firma, cliente con simulador, consecutivo transaccional, archivo inmutable, cola y consulta del estado. El primer envío real está bloqueado: Hacienda entrega credenciales de pruebas solo con inscripción en el RUT, que aún no existe.',
+      'En desarrollo. Hecho: dominio, XML de factura y tiquete, firma, cliente con simulador, consecutivo transaccional, archivo inmutable, cola y consulta del estado. El primer envío real está bloqueado: Hacienda entrega credenciales de pruebas solo con inscripción en el Registro Único Tributario (RUT), que aún no existe.',
     disclaimer: 'Nada de esto es asesoría legal o tributaria.',
     metrics: [
       { label: 'NORMATIVA', value: 'Hacienda v4.4' },
       { label: 'FIRMA', value: 'XAdES-EPES' },
-      { label: 'ADRs', value: '20+ documentados' },
+      { label: 'DECISIONES', value: '20+ ADRs documentados' },
       { label: 'ENVÍO REAL', value: 'Bloqueado (RUT)' },
     ],
   },
@@ -95,36 +103,36 @@ export const PROJECTS: readonly Project[] = [
     title: 'App de cobros de alquiler',
     status: 'En desarrollo',
     summary:
-      'App Android para gestionar propiedades, inquilinos y cobros de alquiler sin conexión, con recordatorios locales y asistente de voz opcional en español vía proxy.',
+      'App Android para que un arrendador gestione propiedades, inquilinos y cobros sin Internet, con recordatorios automáticos de pago y un asistente de voz opcional en español.',
     categories: ['alquileres', 'móvil', 'android', 'sin conexión'],
     technologies: ['Kotlin', 'Jetpack Compose', 'Material 3', 'Cloudflare Workers'],
     problem:
       'Un arrendador necesita llevar el control de propiedades, inquilinos y cobros de alquiler con recordatorios puntuales sin depender de Internet ni exponer datos sensibles en la nube.',
     solution:
-      'App Android nativa con Room (SQLite) que calcula cobros mensuales, dispara alarmas exactas (3, 2, 1 y 0 días), ofrece resumen semanal, calendario, contacto por WhatsApp/llamada y respaldo JSON versionado. Incorpora además un asistente de voz opcional en español (CHG-005) mediante proxy en Cloudflare Workers (K2-CF) y confirmación visual obligatoria.',
+      'App Android nativa con una base de datos local (Room/SQLite) que calcula los cobros de cada mes y avisa 3, 2, 1 y 0 días antes de cada pago. Incluye resumen semanal, calendario, contacto directo por WhatsApp o llamada y respaldo en JSON. Un asistente de voz opcional en español permite hacer consultas hablando; cualquier cambio que proponga requiere confirmación en pantalla.',
     keyDecisions: [
-      'Android nativo en Kotlin (Android 13+), Jetpack Compose y Material 3.',
-      'Room (SQLite) como única fuente de verdad local, con respaldo JSON versionado y backup de Android bloqueado.',
-      'Recordatorios con alarmas exactas reconstruidas tras reinicio, cambios y permisos.',
-      'Asistente de voz opcional aislado tras proxy Cloudflare Workers (K2-CF) y Tink/Keystore/DataStore, sin exponer la API key en el APK.',
+      'Android nativo en Kotlin (Android 13+), con Jetpack Compose y Material 3.',
+      'Todos los datos viven solo en el teléfono: la copia automática de Android está desactivada y el respaldo es un archivo JSON versionado que controla el usuario.',
+      'Recordatorios con alarmas exactas que se reprograman solas tras reiniciar el teléfono o cambiar permisos.',
+      'El asistente de voz pasa por un proxy propio en Cloudflare Workers, así la clave de la API de IA nunca viaja dentro de la app.',
     ],
     verification: {
       tested: [
-        'H0–H6 y CHG-003 verificados en moto g72 (Android 13): reinicio reconstruye alarmas tras el primer desbloqueo, modo avión, deep idle y respaldo JSON.',
-        'Suite automatizada (22 nov 2026): 106 pruebas unitarias JVM pasando (2 spike online omitidas sin clave), 0 errores de Lint y 65/65 pruebas instrumentadas en moto g72 (2 omitidas por diseño).',
-        'Worker K2-CF en vivo verificado (403, 413 y 200 con gemini-3.1-flash-lite) y app-release.apk firmado auditado (5 permisos exactos, 0 fugas de clave).',
+        'Probado en un teléfono real (Android 13): los recordatorios se reprograman solos tras reiniciar, en modo avión y con el ahorro de batería más agresivo del sistema; el respaldo en JSON funciona.',
+        '171 pruebas automatizadas pasando (22 nov 2026): 106 unitarias y 65 ejecutadas en el teléfono, con 0 errores de análisis estático (Lint). Otras 4 se omiten a propósito; 2 de ellas requieren una clave de API.',
+        'Proxy de voz verificado en producción: rechaza peticiones no autorizadas o demasiado grandes y responde a las válidas con Gemini 3.1 Flash-Lite. La versión firmada de la app se auditó: pide solo 5 permisos y no contiene ninguna clave.',
       ],
       notTested: [
-        'Pendiente: veredicto final de Gate G5 QA, instalación del nuevo app-release.apk firmado en el teléfono del dueño y pruebas interactivas de voz/CHG-003 (TC-025, TC-035, TC-036–TC-038, TC-043).',
+        'Pendiente: la revisión final de calidad antes de instalar la versión firmada en el teléfono del dueño, y seis casos de prueba manuales del asistente de voz y de cambios recientes.',
       ],
     },
     statusAndNextSteps:
-      'Hitos H0–H6 y asistente de voz v1 (CHG-005) implementados y verificados en compilación debug. En Gate G5 QA previo a instalar el APK release firmado; en paralelo avanza el plan CHG-006 (chat de texto) y la documentación del sistema web en Django/PostgreSQL (borradores Fases 1–5).',
+      'Funciones principales y asistente de voz terminados y verificados en la versión de desarrollo. Falta la revisión final antes de instalar la versión firmada. En paralelo se planifica un chat de texto y se documenta una versión web en Django y PostgreSQL.',
     metrics: [
-      { label: 'PLATAFORMA', value: 'Android 13+' },
-      { label: 'PRUEBAS', value: '106 JVM · 65 disp.' },
-      { label: 'ALERTAS', value: '3, 2, 1 y 0 días' },
-      { label: 'VOZ (CHG-005)', value: 'K2-CF + Flash-Lite' },
+      { label: 'PRUEBAS', value: '171 automatizadas' },
+      { label: 'CONEXIÓN', value: 'Funciona sin Internet' },
+      { label: 'AVISOS', value: '3, 2, 1 y 0 días antes' },
+      { label: 'CLAVES EN LA APP', value: 'Ninguna (auditado)' },
     ],
   },
   {
@@ -143,27 +151,27 @@ export const PROJECTS: readonly Project[] = [
     keyDecisions: [
       'Solo Android, en Kotlin nativo; OCR local y gratuito.',
       'Arquitectura por capas con puertos y adaptadores, para cambiar de motor OCR sin tocar el resto.',
-      'DOCX y PDF generados a mano, sin librerías, según el orden de prioridad del dueño (DOCX, PDF, Markdown opcional).',
+      'DOCX y PDF generados con código propio, sin librerías externas, en el orden de prioridad que pidió el usuario (DOCX, PDF y Markdown opcional).',
       'Se propone que el usuario ajuste la región de texto, porque en las primeras pruebas (emulador, 5 fotos) el error de carácter fue de 11 a 26 % en páginas inclinadas.',
     ],
     verification: {
       tested: [
-        'Medido en un único teléfono Android 13 y en una sola ejecución, con 25 fotos ya vistas y región propuesta automáticamente: 6,4 s por página de media (máximo 9,1 s, 0 de 25 por encima de 10 s) y error de carácter (CER) medio de 13,0 %, con 13 de 25 fotos en 5 % o menos.',
-        'Fotos nuevas del 9 de noviembre de 2026, con la cámara del sistema y no la de la app, de un solo libro, con referencias escritas por el agente y región propuesta: CER de 0,24 % a 1,62 % en 4 fotos de una página densa, y 5,27 % en otra foto de un segundo lote, que tenía una sola referencia.',
-        'Correcciones del 9 nov 2026: RotationPolicy.score restringido a líneas horizontales (foto problemática pasó de CER 85 % a 4,4 %); retirado el umbral de Otsu en esquinas que cortaba texto; plan de calidad OI-045 elevó cobertura de 13 % a 62 %.',
+        'Medido en un único teléfono Android 13, en una sola ejecución, con 25 fotos de prueba y la región de texto detectada automáticamente: 6,4 s por página de media (máximo 9,1 s) y un error de carácter (CER) medio de 13,0 %; 13 de las 25 fotos quedaron en 5 % o menos.',
+        'Fotos nuevas del 9 de noviembre de 2026 (tomadas con la cámara del sistema, de un solo libro, con textos de referencia transcritos por un agente de IA): error de 0,24 % a 1,62 % en 4 fotos de una página densa, y 5,27 % en una foto de un segundo lote.',
+        'Correcciones del 9 nov 2026: se mejoró la detección de la rotación de la página (una foto problemática bajó de 85 % a 4,4 % de error), se eliminó un ajuste que recortaba texto en las esquinas y la cobertura de pruebas subió de 13 % a 62 %.',
       ],
       notTested: [
         'No medido: el error con la región ajustada por el usuario en el flujo completo y el funcionamiento en modo avión. Tampoco se probó en otros dispositivos.',
       ],
-      notes: ['La elección de la pila (ADR-0001) sigue en estado «Propuesto».'],
+      notes: ['La elección de tecnologías está documentada (ADR-0001) y pendiente de aprobación formal.'],
     },
     statusAndNextSteps:
-      'Prototipo construido y probado en parte (hitos M1 a M4). Siguen pendientes la validación con fotos nuevas tomadas con la app, el cierre de requisitos y la aprobación formal.',
+      'Prototipo construido y probado en parte (las cuatro primeras etapas del plan). Siguen pendientes la validación con fotos nuevas tomadas con la app, el cierre de requisitos y la aprobación formal.',
     metrics: [
+      { label: 'OCR', value: '100 % en el teléfono' },
+      { label: 'PERMISOS', value: 'Solo cámara' },
       { label: 'VELOCIDAD', value: '6,4 s / página' },
-      { label: 'CER MEDIO', value: '13,0 % (25 fotos)' },
-      { label: 'LOTE NUEVO', value: '0,24 %–1,62 %' },
-      { label: 'PERMISO', value: 'Solo cámara' },
+      { label: 'EXPORTA', value: 'DOCX · PDF · MD' },
     ],
   },
   {
@@ -197,12 +205,12 @@ export const PROJECTS: readonly Project[] = [
       ],
     },
     statusAndNextSteps:
-      'Fase 0 (investigación). Siguen la consulta sobre la licencia de los datos, una prueba de calidad de los resúmenes en español con licitaciones reales, los requisitos y la arquitectura técnica.',
+      'Fase de investigación. Siguen la consulta sobre la licencia de los datos, una prueba de calidad de los resúmenes en español con licitaciones reales, los requisitos y la arquitectura técnica.',
     metrics: [
-      { label: 'FASE', value: 'Fase 0 (Inv.)' },
-      { label: 'DATOS OCT 2026', value: '25 CSV / 549 MB' },
-      { label: 'PROCEDIMIENTOS', value: '3 625 analizados' },
-      { label: 'CÓDIGO', value: 'Sin código aún' },
+      { label: 'DATOS REALES', value: '3 625 procedimientos' },
+      { label: 'FUENTE', value: 'Datos abiertos verificados' },
+      { label: 'VOLUMEN', value: '25 CSV / 549 MB' },
+      { label: 'FASE', value: 'Investigación' },
     ],
   },
 ] as const;

@@ -1,5 +1,6 @@
 ---
 import { withBase } from '../../lib/url';
+import { PROFILE } from '../../data/profile';
 
 const highlights = [
   'Migración de WooCommerce a Medusa.js mediante ingeniería inversa de datos y contratos.',
@@ -20,7 +21,7 @@ const stack = ['Node.js', 'TypeScript', 'Next.js', 'MySQL', 'Redis', 'Medusa.js'
         id="experience-heading"
         class="font-display text-xl tracking-[0.05em] text-bone uppercase sm:text-2xl"
       >
-        Full-Stack Developer — <span class="text-brass">tobipets.com</span>
+        Full-Stack Developer — <a href={PROFILE.employer.url} target="_blank" rel="noopener noreferrer" class="text-brass underline decoration-brass/40 underline-offset-4 transition-colors hover:text-cyan">{PROFILE.employer.name}</a>
       </h2>
       <ul role="list" class="flex flex-wrap gap-1.5 pt-2">
         {stack.map((tech) => (

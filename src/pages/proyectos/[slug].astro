@@ -67,6 +67,20 @@ const sectionLinks = [
         <p class="max-w-3xl text-base leading-relaxed text-muted sm:text-lg">
           {project.summary}
         </p>
+        {(project.links?.repo || project.links?.demo) && (
+          <div class="flex flex-wrap items-center gap-3 pt-1">
+            {project.links?.repo && (
+              <a href={project.links.repo} target="_blank" rel="noopener noreferrer" class="bevel-action bevel-action--cyan">
+                Ver código ↗
+              </a>
+            )}
+            {project.links?.demo && (
+              <a href={project.links.demo} target="_blank" rel="noopener noreferrer" class="bevel-action bevel-action--subtle">
+                Ver demo ↗
+              </a>
+            )}
+          </div>
+        )}
       </div>
 
       <!-- Brass-framed metadata bar -->

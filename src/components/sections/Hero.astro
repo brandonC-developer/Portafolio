@@ -1,6 +1,7 @@
 ---
 import { withBase } from '../../lib/url';
 import { PROFILE } from '../../data/profile';
+import { cvHref } from '../../lib/cv';
 import { PROJECTS } from '../../data/projects';
 
 const projectCount = String(PROJECTS.length).padStart(2, '0');
@@ -20,7 +21,7 @@ const projectCount = String(PROJECTS.length).padStart(2, '0');
 
     <p class="max-w-[54ch] text-base leading-relaxed text-muted sm:text-lg">
       Desarrollo sistemas en producción con <strong class="font-medium text-bone">Node.js, TypeScript y Python</strong>
-      (actualmente en <strong class="font-medium text-bone">tobipets.com</strong>). Especializado en monolitos
+      (actualmente en <a href={PROFILE.employer.url} target="_blank" rel="noopener noreferrer" class="font-medium text-bone underline decoration-cyan/50 underline-offset-4 transition-colors hover:text-cyan">{PROFILE.employer.name}</a>). Especializado en monolitos
       modulares, reglas de negocio documentadas por ADRs y pruebas exigentes con Stryker.
     </p>
 
@@ -31,6 +32,11 @@ const projectCount = String(PROJECTS.length).padStart(2, '0');
       <a href={withBase('/sobre-mi')} class="bevel-action bevel-action--cyan">
         Sobre mí / CV
       </a>
+      {cvHref && (
+        <a href={cvHref} download class="bevel-action bevel-action--subtle">
+          Descargar CV
+        </a>
+      )}
       <a href="#contacto" class="bevel-action bevel-action--subtle">
         Contactar
       </a>
@@ -133,7 +139,7 @@ const projectCount = String(PROJECTS.length).padStart(2, '0');
           <dl class="space-y-2 border border-border-subtle bg-void/70 p-3">
             <div class="flex items-baseline justify-between gap-2">
               <dt class="text-muted">Producción:</dt>
-              <dd class="text-right text-cyan">tobipets.com</dd>
+              <dd class="text-right"><a href={PROFILE.employer.url} target="_blank" rel="noopener noreferrer" class="text-cyan transition-colors hover:text-bone">{PROFILE.employer.name}</a></dd>
             </div>
             <div class="flex items-baseline justify-between gap-2">
               <dt class="text-muted">Core Stack:</dt>

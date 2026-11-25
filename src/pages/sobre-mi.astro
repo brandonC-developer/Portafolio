@@ -1,5 +1,7 @@
 ---
 import { withBase } from '../lib/url';
+import { cvHref } from '../lib/cv';
+import { PROFILE } from '../data/profile';
 import BaseLayout from '../layouts/BaseLayout.astro';
 
 
@@ -21,6 +23,7 @@ const timeline = [
   {
     period: 'Dic 2025 – Presente',
     role: 'Full-Stack Developer — tobipets.com',
+    href: PROFILE.employer.url,
     summary:
       'Arquitecté y mantuve módulos clave en producción con Node.js, TypeScript, Next.js, MySQL y Redis: sistema mascota–hogar, rediseño del mapa operativo de pedidos en Google Maps, migración de WooCommerce a Medusa mediante ingeniería inversa e integración de flujos con agentes de IA.',
   },
@@ -115,6 +118,11 @@ const stackGroups = [
           >
             <span>Imprimir / Guardar PDF</span>
           </button>
+          {cvHref && (
+            <a href={cvHref} download class="bevel-action bevel-action--brass">
+              <span>Descargar CV (PDF)</span>
+            </a>
+          )}
           <a href={withBase('/proyectos')} class="bevel-action bevel-action--cyan">
             <span>Explorar expedientes</span>
           </a>
@@ -167,7 +175,13 @@ const stackGroups = [
                 {entry.period}
               </p>
               <h3 class="font-display text-lg tracking-[0.05em] text-bone uppercase sm:text-xl">
-                {entry.role}
+                {'href' in entry ? (
+                  <a href={entry.href} target="_blank" rel="noopener noreferrer" class="underline decoration-brass/40 underline-offset-4 transition-colors hover:text-cyan">
+                    {entry.role}
+                  </a>
+                ) : (
+                  entry.role
+                )}
               </h3>
               <p class="max-w-[46ch] text-base leading-relaxed text-muted">
                 {entry.summary}
