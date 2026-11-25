@@ -105,7 +105,7 @@ export const PROJECTS: readonly Project[] = [
     summary:
       'Gestión de alquileres en dos partes: una app Android que funciona sin Internet (hecha, 171 pruebas automatizadas) y una versión web en Django y PostgreSQL, que es la siguiente fase.',
     categories: ['alquileres', 'móvil', 'android', 'sin conexión', 'web'],
-    technologies: ['Kotlin', 'Jetpack Compose', 'Django', 'PostgreSQL', 'Cloudflare Workers'],
+    technologies: ['Kotlin', 'Jetpack Compose', 'Cloudflare Workers', 'Django', 'PostgreSQL'],
     problem:
       'Un arrendador necesita llevar el control de propiedades, inquilinos y cobros de alquiler con recordatorios puntuales sin depender de Internet ni exponer datos sensibles en la nube.',
     solution:
@@ -115,7 +115,7 @@ export const PROJECTS: readonly Project[] = [
       'Todos los datos viven solo en el teléfono: la copia automática de Android está desactivada y el respaldo es un archivo JSON versionado que controla el usuario.',
       'Recordatorios con alarmas exactas que se reprograman solas tras reiniciar el teléfono o cambiar permisos.',
       'El asistente de voz pasa por un proxy propio en Cloudflare Workers, así la clave de la API de IA nunca viaja dentro de la app.',
-      'La versión web delega las reglas críticas en PostgreSQL (restricción de exclusión y roles) para que ningún error de la aplicación las pueda saltar.',
+      'La versión web (en desarrollo) está diseñada para delegar las reglas críticas en PostgreSQL (restricción de exclusión y roles), para que ningún error de la aplicación las pueda saltar.',
       'Metodología de trabajo con agentes documentada en 6 fases.',
     ],
     verification: {
