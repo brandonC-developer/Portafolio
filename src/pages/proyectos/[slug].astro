@@ -2,6 +2,7 @@
 import { withBase } from '../../lib/url';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import ArchitectureDiagram from '../../components/projects/ArchitectureDiagram.astro';
+import ProjectMethodology from '../../components/projects/ProjectMethodology.astro';
 import {
   PROJECTS,
   getNextProject,
@@ -28,9 +29,10 @@ const nextProject = getNextProject(project.slug);
 const sectionLinks = [
   { id: 'problema', label: '01 / Problema' },
   { id: 'solucion', label: '02 / Solución' },
-  { id: 'decisiones', label: '03 / Decisiones clave' },
-  { id: 'pruebas', label: '04 / Pruebas' },
-  { id: 'estado', label: '05 / Estado' },
+  { id: 'metodologia', label: '03 / Cómo guié a los agentes' },
+  { id: 'decisiones', label: '04 / Decisiones clave' },
+  { id: 'pruebas', label: '05 / Pruebas' },
+  { id: 'estado', label: '06 / Estado' },
 ] as const;
 ---
 
@@ -140,7 +142,7 @@ const sectionLinks = [
         </section>
       </aside>
 
-      <!-- Column 2: 01 / Problema & 02 / Solución -->
+      <!-- Column 2: 01 / Problema, 02 / Solución, 03 / Metodología -->
       <div class="space-y-8">
         <section id="problema" tabindex="-1" class="scroll-mt-24 space-y-3 focus:outline-none">
           <h2 class="font-display text-xl tracking-[0.06em] text-bone uppercase">
@@ -159,13 +161,20 @@ const sectionLinks = [
             {project.solution}
           </p>
         </section>
+
+        <section id="metodologia" tabindex="-1" class="scroll-mt-24 space-y-3 border-t border-border-subtle pt-6 focus:outline-none">
+          <h2 class="font-display text-xl tracking-[0.06em] text-bone uppercase">
+            03 / Cómo guié a los agentes
+          </h2>
+          <ProjectMethodology methodology={project.methodology} />
+        </section>
       </div>
 
-      <!-- Column 3: 03 / Decisiones clave, 04 / Pruebas, 05 / Estado -->
+      <!-- Column 3: 04 / Decisiones clave, 05 / Pruebas, 06 / Estado -->
       <div class="space-y-8">
         <section id="decisiones" tabindex="-1" class="scroll-mt-24 space-y-3 focus:outline-none">
           <h2 class="font-display text-xl tracking-[0.06em] text-bone uppercase">
-            03 / Decisiones clave
+            04 / Decisiones clave
           </h2>
           <ol role="list" class="space-y-2.5 text-base leading-relaxed text-bone/90">
             {project.keyDecisions.map((decision, idx) => (
@@ -182,7 +191,7 @@ const sectionLinks = [
         <section id="pruebas" tabindex="-1" class="scroll-mt-24 space-y-3 border-t border-border-subtle pt-6 focus:outline-none">
           <div class="space-y-1">
             <h2 class="font-display text-xl tracking-[0.06em] text-bone uppercase">
-              04 / Pruebas
+              05 / Pruebas
             </h2>
             <p class="font-mono text-xs tracking-[0.14em] text-cyan uppercase">
               Verificado y pendiente
@@ -226,7 +235,7 @@ const sectionLinks = [
 
         <section id="estado" tabindex="-1" class="scroll-mt-24 space-y-3 border-t border-border-subtle pt-6 focus:outline-none">
           <h2 class="font-display text-xl tracking-[0.06em] text-bone uppercase">
-            05 / Estado y próximos pasos
+            06 / Estado y próximos pasos
           </h2>
           <p class="text-base leading-relaxed text-bone/90">
             {project.statusAndNextSteps}

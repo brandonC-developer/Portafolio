@@ -24,6 +24,29 @@ export interface ProjectLinks {
   demo?: string;
 }
 
+export interface MethodologyStep {
+  name: string;
+  detail: string;
+}
+
+export interface MethodologyAgent {
+  name: string;
+  kind: 'agente' | 'skill' | 'regla';
+  role: string;
+}
+
+/** How the AI agents that wrote the code were guided. Every item must come from the project's own repo. */
+export interface ProjectMethodology {
+  /** One or two sentences: the approach and its recognizable name. */
+  approach: string;
+  /** What Brandon did (decide, approve, verify). */
+  myRole: string;
+  steps: readonly MethodologyStep[];
+  agents: readonly MethodologyAgent[];
+  guardrails: readonly string[];
+  evidence: readonly string[];
+}
+
 export interface Project {
   code: string;
   slug: string;
@@ -39,6 +62,7 @@ export interface Project {
   statusAndNextSteps: string;
   disclaimer?: string;
   metrics: readonly ProjectMetric[];
+  methodology: ProjectMethodology;
   links?: ProjectLinks;
 }
 
@@ -96,6 +120,37 @@ export const PROJECTS: readonly Project[] = [
       { label: 'DECISIONES', value: '20+ ADRs documentados' },
       { label: 'DATOS', value: 'PostgreSQL 18' },
     ],
+    methodology: {
+      approach:
+        'Desarrollo guiado por especificación con revisión independiente: requisitos y ADR primero, un plan dividido en tareas pequeñas que ejecutan agentes con pruebas primero (TDD) y un revisor distinto que decide si cada tarea está terminada.',
+      myRole:
+        'Definí los requisitos y las reglas de los agentes, decidí cada ADR con la evidencia que me presentaron y solo acepté tareas con commit y CI en verde.',
+      steps: [
+        { name: 'Investigar con fuentes', detail: 'un agente investiga en cuatro niveles (normativa de Hacienda, documentación oficial, expertos y proyectos abiertos) y marca si leyó cada fuente.' },
+        { name: 'Decidir', detail: 'cada decisión queda en un ADR (29 en total) que yo apruebo.' },
+        { name: 'Planificar', detail: 'un plan de implementación por tareas, con archivos, interfaces y pruebas definidos.' },
+        { name: 'Implementar', detail: 'los agentes ejecutan tarea por tarea, con la prueba escrita antes del código.' },
+        { name: 'Verificar', detail: 'un agente revisor de solo lectura ejecuta la CI y da un veredicto (LISTA o NO LISTA) antes del commit.' },
+      ],
+      agents: [
+        { name: 'investigador-con-fuentes', kind: 'agente', role: 'Investiga y entrega opciones con fuentes leídas; no puede editar archivos.' },
+        { name: 'revisor-de-tarea', kind: 'agente', role: 'Revisa de forma independiente si una tarea está terminada; solo lectura.' },
+        { name: 'gestor-roadmap', kind: 'agente', role: 'Actualiza el avance; una tarea pasa a «Hecha» solo con commit y CI.' },
+        { name: 'recomendar-con-fuentes', kind: 'skill', role: 'Obliga a fundamentar cada recomendación y a decidir una por una conmigo.' },
+      ],
+      guardrails: [
+        'Ningún agente da consejo legal ni tributario: señala qué consultar a Hacienda o a un contador.',
+        'Prohibido inventar URLs, cifras o autores; se separa el hecho del supuesto.',
+        'Solo datos sintéticos: la CI falla si aparece una cédula real.',
+        'Un agente no puede contradecir un ADR: si choca con el plan, me lo señala.',
+      ],
+      evidence: [
+        'CI que bloquea: tipos, lint, fronteras de módulos (dependency-cruiser), datos sintéticos y cobertura mínima del 90 % en el dominio.',
+        'Pruebas de mutación (Stryker): 97,8 % en el módulo XML.',
+        'Corpus dorado de XML validado contra los XSD oficiales.',
+        '29 ADR con estado, fecha y quién decidió.',
+      ],
+    },
   },
   {
     code: 'INV-002',
@@ -137,6 +192,36 @@ export const PROJECTS: readonly Project[] = [
       { label: 'AVISOS', value: '3, 2, 1 y 0 días antes' },
       { label: 'PARTES', value: 'Android + web' },
     ],
+    methodology: {
+      approach:
+        'Metodología de seis fases basada en estándares (requisitos ISO/IEC/IEEE 29148, arquitectura 42010, pruebas 29119), aplicada como versiones revisables y no como cascada. Los agentes trabajan con una jerarquía de fuentes y no pueden aprobar nada.',
+      myRole:
+        'Diseñé las seis fases y comprobé con fuentes si la secuencia era correcta. Respondí los requisitos, autoricé cada entrega (en la web, solo E0 a E2 por ahora) y validé la app en un teléfono real.',
+      steps: [
+        { name: 'Requisitos (ERS v1.16)', detail: 'cada requisito lleva un ID (RF, RN, RNF, CA) y su origen: pregunta, respuesta y decisión.' },
+        { name: 'Arquitectura (DAS v0.15) y diseño técnico', detail: 'con ADR y las reglas críticas llevadas a PostgreSQL.' },
+        { name: 'Estrategia de pruebas', detail: 'a partir de los criterios de aceptación, antes de implementar.' },
+        { name: 'Implementación por entregas autorizadas', detail: 'la app Android está terminada; la web, con las entregas E0 a E2, sigue en desarrollo.' },
+        { name: 'Control de cambios', detail: 'cada actualización tiene su CAMBIOS.md con motivo, evidencia y aprobación (151 registradas).' },
+      ],
+      agents: [
+        { name: 'AGENTS.md', kind: 'regla', role: 'Una sola fuente de reglas para cualquier agente, con jerarquía de autoridad: instrucción del dueño, luego documentos aprobados, luego borradores.' },
+        { name: 'recomendacion-buenas-practicas', kind: 'skill', role: 'Recomendaciones con fuentes validadas, haciendo las preguntas una por una.' },
+        { name: 'tech-fit-assessment', kind: 'skill', role: 'Evalúa si una tecnología encaja (costo, licencia, peso, batería, pruebas) antes de adoptarla.' },
+        { name: 'actualizar-roadmap', kind: 'skill', role: 'Mantiene el avance sincronizado con la evidencia.' },
+      ],
+      guardrails: [
+        'Ningún documento se da por aprobado sin responsable, fecha y aceptación formal.',
+        'Cada afirmación se etiqueta: hecho verificado, recomendación, decisión aprobada, decisión pendiente, supuesto o desconocido.',
+        'Si una instrucción contradice un documento aprobado, el agente lo dice y propone un cambio formal (CHG o ADR).',
+        'No se edita una versión ya reemplazada: se crea una versión nueva.',
+      ],
+      evidence: [
+        'App Android: 171 pruebas automatizadas y prueba en teléfono real tras reiniciar, en modo avión y con ahorro de batería.',
+        'Proxy de voz y versión firmada auditados: 5 permisos y ninguna clave dentro de la app.',
+        'Web: script verificar_coherencia que comprueba los IDs y enlaces entre documentos.',
+      ],
+    },
   },
   {
     code: 'INV-003',
@@ -176,6 +261,32 @@ export const PROJECTS: readonly Project[] = [
       { label: 'VELOCIDAD', value: '6,4 s / página' },
       { label: 'EXPORTA', value: 'DOCX · PDF · MD' },
     ],
+    methodology: {
+      approach:
+        'Gobernanza ligera para agentes: requisitos y ADR aprobados por el dueño, decisiones de tecnología evaluadas con una skill propia antes de construir y la regla de no afirmar que algo funciona sin mostrar la evidencia.',
+      myRole:
+        'Fijé las prioridades (DOCX, luego PDF y Markdown opcional), aprobé o rechacé las tecnologías y validé las mediciones de error del OCR con fotos reales.',
+      steps: [
+        { name: 'Requisitos y ADR con estado', detail: 'solo cuenta como aprobado lo que figura en APROBACIONES.md, que edito solo yo.' },
+        { name: 'Evaluar cada tecnología', detail: 'OpenCV, UVDoc y Tesseract pasaron por tech-fit-assessment: precio, licencia, peso, batería y plan de pruebas.' },
+        { name: 'Construir por hitos', detail: 'de M1 a M4, con arquitectura de puertos y adaptadores.' },
+        { name: 'Medir', detail: 'error de carácter (CER) y tiempo por página en un teléfono real, con resultados publicados aunque no sean buenos.' },
+      ],
+      agents: [
+        { name: 'AGENTS.md', kind: 'regla', role: 'Jerarquía de fuentes; si dos fuentes chocan, el agente no elige y me pide resolver.' },
+        { name: 'tech-fit-assessment', kind: 'skill', role: 'La ficha de decisión de cada tecnología.' },
+      ],
+      guardrails: [
+        'Prohibido elegir una tecnología no aprobada o contradecir un ADR aprobado.',
+        'Verificar antes de afirmar: compilar y pasar las pruebas, y mostrar la evidencia.',
+        'Los cambios de documentación se presentan como diff revisable, nunca como aprobados.',
+      ],
+      evidence: [
+        '25 fotos medidas en un teléfono: 6,4 s por página y CER medio del 13,0 %.',
+        'El plan de calidad subió la cobertura de pruebas del 13 % al 62 %.',
+        'El APK pide solo permiso de cámara.',
+      ],
+    },
   },
   {
     code: 'INV-004',
@@ -215,6 +326,30 @@ export const PROJECTS: readonly Project[] = [
       { label: 'VOLUMEN', value: '25 CSV / 549 MB' },
       { label: 'FASE', value: 'Investigación' },
     ],
+    methodology: {
+      approach:
+        'Investigación antes que código: ninguna suposición sobre fuentes externas sin una cita oficial, y cada decisión técnica documentada como ADR antes de implementarla.',
+      myRole:
+        'Planteé el problema y las preguntas, pedí la confirmación por escrito a SICOP y decido cada ADR.',
+      steps: [
+        { name: 'Verificar la fuente en origen', detail: 'SICOP confirmó por escrito que no ofrece API.' },
+        { name: 'Analizar datos reales', detail: '25 CSV y 3 625 procedimientos.' },
+        { name: 'Comparar opciones', detail: 'tres proveedores de IA y siete proyectos abiertos, antes de proponer una arquitectura.' },
+      ],
+      agents: [
+        { name: 'investigador-fuentes', kind: 'agente', role: 'Investiga con documentación oficial y cita la URL.' },
+        { name: 'revisor-de-docs', kind: 'agente', role: 'Busca contradicciones, afirmaciones sin fuente e información inventada; no edita.' },
+        { name: 'sin-suposiciones', kind: 'regla', role: 'Prohíbe afirmar que existe una API o un permiso sin una fuente oficial.' },
+      ],
+      guardrails: [
+        'No afirmar que existe una API, integración o permiso de scraping de SICOP sin una fuente oficial citada.',
+        'Toda decisión técnica se documenta como ADR antes de implementarse.',
+      ],
+      evidence: [
+        'Confirmación escrita de SICOP (2 de noviembre de 2026).',
+        'Análisis del archivo de octubre de 2026 con datos reales.',
+      ],
+    },
   },
 ] as const;
 
