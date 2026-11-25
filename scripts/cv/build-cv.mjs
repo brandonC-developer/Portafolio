@@ -84,6 +84,82 @@ const EDUCATION = [
 const COURSES = 'Software Development with Claude Code · Introduction to AI Agents · Introduction to Agent Skills · Elicitación de requisitos para el análisis empresarial';
 const LANGUAGES = 'Español nativo · Inglés profesional · Alemán elemental';
 
+// ---------- English content (same structure) ----------
+const LANG = process.argv[4] === 'en' ? 'en' : 'es';
+const H = {
+  es: { profile: 'Perfil profesional', skills: 'Habilidades técnicas', experience: 'Experiencia', projects: 'Proyectos', education: 'Educación', courses: 'Formación complementaria', languages: 'Idiomas', htmlLang: 'es', docLang: 'es-CR' },
+  en: { profile: 'Professional summary', skills: 'Technical skills', experience: 'Experience', projects: 'Projects', education: 'Education', courses: 'Additional training', languages: 'Languages', htmlLang: 'en', docLang: 'en-US' },
+};
+const EN = {
+  TITLE,
+  AVAILABILITY: 'Available for employment: on-site in Cartago, hybrid in the GAM (San José metro area) or remote.',
+  PROFILE:
+    'Full-stack developer with 1 year at tobipets.com (Node.js, TypeScript, React, Next.js, MySQL, Redis), where I started the use of AI agents in the IT department. I lead development with AI agents: I design the method and the research, review and verification agents, and I check every result with tests. Computer Engineering student (UNED).',
+  SKILLS: [
+    ['Day-to-day technologies', 'Node.js, TypeScript, JavaScript, React, Next.js, MySQL, Redis, Google Maps API, Medusa.js, WooCommerce, Git, Docker.'],
+    ['Development with AI agents', 'Claude Code, Cursor, Antigravity; research, review and verification agents; agent skills; best-practice research with sources.'],
+    ['Technologies in AI-directed projects', 'Python, Django, PostgreSQL, Kotlin, Android, Jetpack Compose, OpenCV, Tesseract OCR, XML and XSD, XAdES-EPES signatures, Astro, Blender, Vitest, Playwright, Stryker (mutation testing), dependency-cruiser.'],
+    ['Analysis', 'requirements elicitation, business-rule reverse engineering, use cases.'],
+  ],
+  EXPERIENCE: {
+    head: 'Full-Stack Developer — tobipets.com',
+    meta: 'Costa Rica · December 2025 – present',
+    bullets: [
+      'First assignment: for a month I researched AI-agent development tools, including Cursor and Antigravity, and designed the agent stack and working method for the IT department.',
+      'That stack is how the IT staff started using AI agents; I supported the team in adopting them.',
+      'I build web and backend features with Node.js, React, Next.js, MySQL and Redis using AI agents, with a thorough code review before every merge.',
+      'Built the system that links each pet to its household in the customer account (age, breed, conditions and other traits), to make decisions based on each user\'s and pet\'s data.',
+      'Redesigned the interactive Google Maps view to manage orders directly on the delivery address.',
+      'I take part in the WooCommerce to Medusa migration: I analyze current behavior, extract business rules by reverse engineering and document specifications and use cases.',
+    ],
+  },
+  PROJECTS_INTRO:
+    'Built with AI agents: the agents wrote the code; my role was to design the method, define and constrain the research, review and verification agents, make the decisions and verify the results.',
+  PROJECTS: [
+    {
+      head: 'Costa Rica e-invoicing',
+      meta: 'in development · Node.js 24, TypeScript, PostgreSQL 18',
+      bullets: [
+        'v4.4 receipts in XML that validate against the official XSD schemas of Costa Rica\'s tax authority (Hacienda; 2024 and 2026 revisions), with XAdES-EPES signatures and a submission client tested against a simulator.',
+        'Verification: an independent read-only reviewer, blocking CI (types, lint, module boundaries with dependency-cruiser, 90% minimum coverage on the domain), mutation testing with Stryker (97.8% on the XML module) and 29 documented architecture decision records (ADRs).',
+      ],
+    },
+    {
+      head: 'Rental management system',
+      meta: 'in development · Kotlin, Android, Django, PostgreSQL',
+      bullets: [
+        'Offline Android app with its core features done: payments, automatic reminders and a voice assistant; 171 automated tests (106 unit tests and 65 on the device).',
+        'Web version in development with Django and PostgreSQL: an exclusion constraint prevents overlapping leases and database roles protect the history. Agent-driven method documented in 6 phases based on ISO/IEC/IEEE standards.',
+      ],
+    },
+    {
+      head: 'App Scan — document scanner',
+      meta: 'prototype · Kotlin, Android',
+      bullets: [
+        'Cropping and perspective correction (OpenCV), page flattening (UVDoc) and on-device OCR (Tesseract), offline and with the camera permission only.',
+        'Exports to DOCX, PDF and Markdown with its own generators, without external libraries.',
+      ],
+    },
+    {
+      head: 'Bilingual portfolio illustrated in 3D',
+      meta: 'in development · Astro 7, TypeScript, Blender',
+      bullets: [
+        'A static site in Spanish and English whose home page is a workstation modeled in Blender; 538 unit tests (99.57% line coverage on the logic) and 9 defined quality gates, including WCAG 2.2 AA accessibility.',
+      ],
+    },
+  ],
+  EDUCATION: [
+    ['B.Sc. in Computer Engineering', ' — Universidad Estatal a Distancia (UNED) · May 2026 – December 2028 (in progress)'],
+    ['IT Associate Degree', ' — Colegio Universitario de Cartago (CUC) · April 2022 – December 2026'],
+    ['Electronics Engineering (not completed)', ' — Instituto Tecnológico de Costa Rica (TEC). Background in electronics and printed circuit board (PCB) design.'],
+  ],
+  COURSES: 'Software Development with Claude Code · Introduction to AI Agents · Introduction to Agent Skills · Requirements Elicitation for Business Analysis',
+  LANGUAGES: 'Spanish (native) · English (professional) · German (basic)',
+};
+const ES = { TITLE, AVAILABILITY, PROFILE, SKILLS, EXPERIENCE, PROJECTS_INTRO, PROJECTS, EDUCATION, COURSES, LANGUAGES };
+const D = LANG === 'en' ? EN : ES;
+const HD = H[LANG];
+
 // ---------- XML helpers ----------
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const run = (text, { b = false, color, size } = {}) =>
@@ -103,34 +179,34 @@ const sep = run('  ·  ', { color: '7A7A7A' });
 // ---------- body ----------
 const body = [];
 body.push(p(run(NAME), { style: 'Title' }));
-body.push(p(run(TITLE, { b: true }), { style: 'Subtitle' }));
+body.push(p(run(D.TITLE, { b: true }), { style: 'Subtitle' }));
 body.push(p(CONTACT.map((c) => (c.url ? link(c.text, c.url) : run(c.text))).join(sep), { style: 'Contact' }));
-body.push(p(run(AVAILABILITY), { style: 'Contact' }));
+body.push(p(run(D.AVAILABILITY), { style: 'Contact' }));
 
-body.push(heading('Perfil profesional'));
-body.push(p(run(PROFILE)));
+body.push(heading(HD.profile));
+body.push(p(run(D.PROFILE)));
 
-body.push(heading('Habilidades técnicas'));
-for (const [k, v] of SKILLS) body.push(p(run(`${k}: `, { b: true }) + run(v), { spacingAfter: 60 }));
+body.push(heading(HD.skills));
+for (const [k, v] of D.SKILLS) body.push(p(run(`${k}: `, { b: true }) + run(v), { spacingAfter: 60 }));
 
-body.push(heading('Experiencia'));
-body.push(p(run(EXPERIENCE.head, { b: true }) + run(` · ${EXPERIENCE.meta}`, { color: '555555' }), { keepNext: true, spacingAfter: 60 }));
-for (const b of EXPERIENCE.bullets) body.push(bullet(run(b)));
+body.push(heading(HD.experience));
+body.push(p(run(D.EXPERIENCE.head, { b: true }) + run(` · ${D.EXPERIENCE.meta}`, { color: '555555' }), { keepNext: true, spacingAfter: 60 }));
+for (const b of D.EXPERIENCE.bullets) body.push(bullet(run(b)));
 
-body.push(heading('Proyectos'));
-body.push(p(run(PROJECTS_INTRO, { color: '333333' })));
-for (const pr of PROJECTS) {
+body.push(heading(HD.projects));
+body.push(p(run(D.PROJECTS_INTRO, { color: '333333' })));
+for (const pr of D.PROJECTS) {
   body.push(p(run(pr.head, { b: true }) + run(` · ${pr.meta}`, { color: '555555' }), { keepNext: true, spacingAfter: 60 }));
   for (const b of pr.bullets) body.push(bullet(run(b)));
 }
 
-body.push(heading('Educación'));
-for (const [k, v] of EDUCATION) body.push(bullet(run(k, { b: true }) + run(v)));
+body.push(heading(HD.education));
+for (const [k, v] of D.EDUCATION) body.push(bullet(run(k, { b: true }) + run(v)));
 
-body.push(heading('Formación complementaria'));
-body.push(p(run(COURSES)));
-body.push(heading('Idiomas'));
-body.push(p(run(LANGUAGES)));
+body.push(heading(HD.courses));
+body.push(p(run(D.COURSES)));
+body.push(heading(HD.languages));
+body.push(p(run(D.LANGUAGES)));
 
 const NS = 'xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"';
 const documentXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
@@ -139,7 +215,7 @@ const documentXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 const FONT = 'Calibri';
 const stylesXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <w:styles ${NS}>
-<w:docDefaults><w:rPrDefault><w:rPr><w:rFonts w:ascii="${FONT}" w:hAnsi="${FONT}" w:cs="${FONT}" w:eastAsia="${FONT}"/><w:sz w:val="22"/><w:szCs w:val="22"/><w:lang w:val="es-CR"/></w:rPr></w:rPrDefault>
+<w:docDefaults><w:rPrDefault><w:rPr><w:rFonts w:ascii="${FONT}" w:hAnsi="${FONT}" w:cs="${FONT}" w:eastAsia="${FONT}"/><w:sz w:val="22"/><w:szCs w:val="22"/><w:lang w:val="${HD.docLang}"/></w:rPr></w:rPrDefault>
 <w:pPrDefault><w:pPr><w:spacing w:after="100" w:line="264" w:lineRule="auto"/></w:pPr></w:pPrDefault></w:docDefaults>
 <w:style w:type="paragraph" w:default="1" w:styleId="Normal"><w:name w:val="Normal"/><w:qFormat/></w:style>
 <w:style w:type="paragraph" w:styleId="Title"><w:name w:val="Title"/><w:basedOn w:val="Normal"/><w:qFormat/><w:pPr><w:spacing w:before="0" w:after="40"/></w:pPr><w:rPr><w:rFonts w:ascii="${FONT}" w:hAnsi="${FONT}"/><w:b/><w:sz w:val="40"/><w:szCs w:val="40"/><w:color w:val="1F2A30"/></w:rPr></w:style>
@@ -181,7 +257,7 @@ const rootRels = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 
 const core = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <cp:coreProperties xmlns:cp="http://schemas.openxmlformats.org/package/2006/metadata/core-properties" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
-<dc:title>CV — ${esc(NAME)}</dc:title><dc:creator>${esc(NAME)}</dc:creator><dc:language>es-CR</dc:language>
+<dc:title>CV — ${esc(NAME)}</dc:title><dc:creator>${esc(NAME)}</dc:creator><dc:language>${HD.docLang}</dc:language>
 </cp:coreProperties>`;
 
 // ---------- minimal ZIP writer (deflate, forward-slash names) ----------
@@ -227,7 +303,7 @@ if (process.argv[3]) {
   const li = (s) => `<li>${s}</li>`;
   const projectBlock = (pr) => `<div class="item"><p class="head"><strong>${h(pr.head)}</strong> <span class="meta">· ${h(pr.meta)}</span></p><ul>${pr.bullets.map((b) => li(h(b))).join('')}</ul></div>`;
   const contact = CONTACT.map((c) => (c.url ? `<a href="${h(c.url)}">${h(c.text)}</a>` : h(c.text))).join('<span class="sep"> · </span>');
-  const html = `<!doctype html><html lang="es"><head><meta charset="utf-8"><title>CV — ${h(NAME)}</title><style>
+  const html = `<!doctype html><html lang="${HD.htmlLang}"><head><meta charset="utf-8"><title>CV — ${h(NAME)}</title><style>
 @page { size: letter; margin: 0.75in 0.8in; }
 * { box-sizing: border-box; }
 body { font-family: Calibri, Carlito, 'Segoe UI', Arial, sans-serif; font-size: 11pt; line-height: 1.32; color: #1a1a1a; margin: 0; }
@@ -248,17 +324,17 @@ li::marker { color: #0B6E5F; }
 .intro { color: #333; }
 </style></head><body>
 <h1>${h(NAME)}</h1>
-<p class="sub">${h(TITLE)}</p>
+<p class="sub">${h(D.TITLE)}</p>
 <p class="contact">${contact}</p>
-<p class="contact">${h(AVAILABILITY)}</p>
-<h2>Perfil profesional</h2><p>${h(PROFILE)}</p>
-<h2>Habilidades técnicas</h2>${SKILLS.map(([k, v]) => `<p><strong>${h(k)}:</strong> ${h(v)}</p>`).join('')}
-<h2>Experiencia</h2><div class="item"><p class="head"><strong>${h(EXPERIENCE.head)}</strong> <span class="meta">· ${h(EXPERIENCE.meta)}</span></p><ul>${EXPERIENCE.bullets.map((b) => li(h(b))).join('')}</ul></div>
-<div class="keep"><h2>Proyectos</h2><p class="intro">${h(PROJECTS_INTRO)}</p>${projectBlock(PROJECTS[0])}</div>
-${PROJECTS.slice(1).map((pr) => `<div class="item"><p class="head"><strong>${h(pr.head)}</strong> <span class="meta">· ${h(pr.meta)}</span></p><ul>${pr.bullets.map((b) => li(h(b))).join('')}</ul></div>`).join('')}
-<h2>Educación</h2><ul>${EDUCATION.map(([k, v]) => li(`<strong>${h(k)}</strong>${h(v)}`)).join('')}</ul>
-<h2>Formación complementaria</h2><p>${h(COURSES)}</p>
-<h2>Idiomas</h2><p>${h(LANGUAGES)}</p>
+<p class="contact">${h(D.AVAILABILITY)}</p>
+<h2>${HD.profile}</h2><p>${h(D.PROFILE)}</p>
+<h2>${HD.skills}</h2>${D.SKILLS.map(([k, v]) => `<p><strong>${h(k)}:</strong> ${h(v)}</p>`).join('')}
+<h2>${HD.experience}</h2><div class="item"><p class="head"><strong>${h(D.EXPERIENCE.head)}</strong> <span class="meta">· ${h(D.EXPERIENCE.meta)}</span></p><ul>${D.EXPERIENCE.bullets.map((b) => li(h(b))).join('')}</ul></div>
+<div class="keep"><h2>${HD.projects}</h2><p class="intro">${h(D.PROJECTS_INTRO)}</p>${projectBlock(D.PROJECTS[0])}</div>
+${D.PROJECTS.slice(1).map((pr) => `<div class="item"><p class="head"><strong>${h(pr.head)}</strong> <span class="meta">· ${h(pr.meta)}</span></p><ul>${pr.bullets.map((b) => li(h(b))).join('')}</ul></div>`).join('')}
+<h2>${HD.education}</h2><ul>${D.EDUCATION.map(([k, v]) => li(`<strong>${h(k)}</strong>${h(v)}`)).join('')}</ul>
+<h2>${HD.courses}</h2><p>${h(D.COURSES)}</p>
+<h2>${HD.languages}</h2><p>${h(D.LANGUAGES)}</p>
 </body></html>`;
   fs.writeFileSync(process.argv[3], html);
   console.log('wrote', process.argv[3]);
