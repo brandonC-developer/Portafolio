@@ -16,7 +16,8 @@ export default defineConfig({
     routing: { prefixDefaultLocale: false },
   },
   integrations: [
-    sitemap({ i18n: { defaultLocale: 'es', locales: { es: 'es-CR', en: 'en' } } }),
+    // Language pairs are declared with hreflang on every page; the sitemap i18n option cannot pair translated slugs.
+    sitemap(),
   ],
   vite: {
     plugins: [tailwindcss()],

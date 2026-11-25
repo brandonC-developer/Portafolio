@@ -21,9 +21,11 @@ const { backHref, backLabel = tr('nav.allProjects'), dossierCode, switchHref, sw
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 
 const currentPath = Astro.url.pathname.replace(/\/+$/, '') || '/';
+// Home pages match exactly, never as a prefix of the other pages of their language.
+const homePaths = new Set(['/', '/en']);
 const isActive = (targetPath: string) => {
   const normalizedTarget = withBase(targetPath).replace(/\/+$/, '') || '/';
-  if (normalizedTarget === base || normalizedTarget === '/') {
+  if (normalizedTarget === base || homePaths.has(targetPath)) {
     return currentPath === normalizedTarget;
   }
   return currentPath === normalizedTarget || currentPath.startsWith(`${normalizedTarget}/`);

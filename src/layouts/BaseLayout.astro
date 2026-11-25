@@ -45,7 +45,8 @@ const tr = t(lang);
 const pageDescription = description ?? tr('meta.defaultDescription');
 const self = route ? path(lang, route.key, route.slug) : undefined;
 const other = route ? alternate(lang, route.key, route.slug) : alternate(lang, 'home');
-const hrefOf = (p: string) => new URL(p, Astro.site ?? 'https://brandonc-developer.github.io').href;
+// Canonical trailing-slash form: GitHub Pages serves directories, so slashless URLs redirect.
+const hrefOf = (p: string) => new URL(p.endsWith('/') ? p : `${p}/`, Astro.site ?? 'https://brandonc-developer.github.io').href;
 const alternates = route && self
   ? [
       { hreflang: lang, href: hrefOf(self) },

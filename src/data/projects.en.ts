@@ -16,7 +16,7 @@ export const PROJECTS_EN: Record<ProjectSlug, ProjectText> = {
     solution:
       "A modular monolith in Node and TypeScript that builds the invoice and receipt XML, signs it with XAdES-EPES, sends it through a Hacienda client and keeps a transactional sequence number in PostgreSQL. It has an immutable archive of signed documents and a queue with retries and idempotency.",
     keyDecisions: [
-      "Modular monolith, with module boundaries verified by a tool.",
+      "Modular monolith, with module boundaries verifiable by a tool.",
       "Decimal arithmetic for money and a transactional sequence number in the database.",
       "Signing in an isolated module, and an idempotent queue for submissions.",
       "Every decision is recorded as an architecture decision record (ADR); there are 29.",

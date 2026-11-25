@@ -48,7 +48,8 @@ for (const url of set) {
   const self = url;
   const expectEs = isEn ? twin : self;
   const expectEn = isEn ? self : twin;
-  const norm = (p) => (p && !p.endsWith('/') ? p + '/' : p);
+  // hreflang must already be in canonical trailing-slash form, so it is compared as-is.
+  const norm = (p) => p;
   if (norm(alts.es) !== expectEs) problems.push(`${url}: hreflang es → ${alts.es} (expected ${expectEs})`);
   if (norm(alts.en) !== expectEn) problems.push(`${url}: hreflang en → ${alts.en} (expected ${expectEn})`);
   if (norm(alts['x-default']) !== expectEs) problems.push(`${url}: hreflang x-default → ${alts['x-default']}`);
