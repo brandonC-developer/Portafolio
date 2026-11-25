@@ -8,9 +8,10 @@ export interface Props {
 const { project } = Astro.props;
 ---
 
-<div class="space-y-4">
+<section aria-labelledby="resultados-title" class="space-y-4">
   <!-- Results strip: the scannable, verifiable numbers -->
-  <dl class="grid grid-cols-2 gap-3 md:grid-cols-4" aria-label="Resultados del proyecto">
+  <h2 id="resultados-title" class="visually-hidden">Resultados del proyecto</h2>
+  <dl class="grid grid-cols-2 gap-3 md:grid-cols-4" aria-labelledby="resultados-title">
     {project.metrics.map((metric) => (
       <div class="flex flex-col-reverse justify-end gap-1 border border-border-subtle bg-surface/60 p-3">
         <dt class="font-mono text-xs tracking-[0.1em] text-muted uppercase">{metric.label}</dt>
@@ -25,4 +26,4 @@ const { project } = Astro.props;
     <p class="text-base leading-relaxed text-bone">{transparencyText(project)}</p>
     <p class="text-sm leading-relaxed text-bone/90 sm:text-base">{project.methodology.myRole}</p>
   </section>
-</div>
+</section>
