@@ -52,7 +52,7 @@ for (const url of set) {
   if (norm(alts.es) !== expectEs) problems.push(`${url}: hreflang es → ${alts.es} (expected ${expectEs})`);
   if (norm(alts.en) !== expectEn) problems.push(`${url}: hreflang en → ${alts.en} (expected ${expectEn})`);
   if (norm(alts['x-default']) !== expectEs) problems.push(`${url}: hreflang x-default → ${alts['x-default']}`);
-  for (const m of html.matchAll(/<a\s[^>]*href="([^"#][^"]*)"/g)) {
+  for (const m of html.matchAll(/<a\s[^>]*href="([^"#][^"]*)"[^>]*>/g)) {
     const href = m[1];
     if (/^(https?:|mailto:|tel:)/.test(href) || href.startsWith('#')) continue;
     const p = href.split('#')[0].split('?')[0];

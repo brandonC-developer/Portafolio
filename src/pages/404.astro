@@ -1,53 +1,43 @@
 ---
-import { withBase } from '../lib/url';
 import BaseLayout from '../layouts/BaseLayout.astro';
-
+import { path } from '../i18n/routes';
 ---
 
+<!-- One 404 for both languages (GitHub Pages serves a single 404.html), so it speaks both. -->
 <BaseLayout
-  title="404 — Página no encontrada"
-  description="Esta página no existe."
-  footerActionHref={withBase('/')}
+  title="404 — Página no encontrada · Page not found"
+  description="Esta página no existe. This page does not exist."
+  footerActionHref={path('es', 'home')}
   footerActionLabel="Volver al inicio"
 >
   <section aria-labelledby="error-404-title" class="mx-auto max-w-[760px] py-8 sm:py-14">
     <div class="hud-panel space-y-7 p-6 sm:p-10">
       <div class="space-y-3">
-        <p class="font-mono text-xs tracking-[0.16em] text-cyan uppercase">
-          Error 404
-        </p>
+        <p class="font-mono text-xs tracking-[0.16em] text-cyan uppercase">Error 404</p>
         <h1
           id="error-404-title"
           class="font-display text-[clamp(1.85rem,1.35rem+2vw,2.75rem)] tracking-[0.06em] text-bone uppercase"
         >
           Página no encontrada
+          <span lang="en" class="mt-2 block text-[clamp(1.1rem,0.95rem+0.8vw,1.5rem)] text-brass">Page not found</span>
         </h1>
         <p class="max-w-[54ch] text-base leading-relaxed text-muted sm:text-lg">
           Esta página no existe o cambió de dirección. Puedes volver al inicio o ver los proyectos.
         </p>
+        <p lang="en" class="max-w-[54ch] text-base leading-relaxed text-muted sm:text-lg">
+          This page does not exist or has moved. You can go back to the home page or see the projects.
+        </p>
       </div>
 
-      <dl class="grid grid-cols-1 gap-3 border-y border-[var(--accent-brass-dim)] py-4 font-mono text-xs tracking-[0.12em] uppercase sm:grid-cols-3">
-        <div class="space-y-1">
-          <dt class="text-muted">Estado</dt>
-          <dd class="text-cyan tabular-nums">404_NOT_FOUND</dd>
-        </div>
-        <div class="space-y-1">
-          <dt class="text-muted">Página</dt>
-          <dd class="text-bone">No existe</dd>
-        </div>
-        <div class="space-y-1">
-          <dt class="text-muted">Recuperación</dt>
-          <dd class="text-brass">Rutas verificadas</dd>
-        </div>
-      </dl>
-
       <div class="flex flex-wrap items-center gap-4">
-        <a href={withBase('/')} class="bevel-action bevel-action--brass">
+        <a href={path('es', 'home')} class="bevel-action bevel-action--brass">
           <span>Volver al inicio</span>
         </a>
-        <a href={withBase('/proyectos')} class="bevel-action bevel-action--cyan">
+        <a href={path('es', 'projects')} class="bevel-action bevel-action--cyan">
           <span>Ver proyectos</span>
+        </a>
+        <a href={path('en', 'home')} hreflang="en" lang="en" class="bevel-action bevel-action--subtle">
+          <span>English home</span>
         </a>
       </div>
     </div>
