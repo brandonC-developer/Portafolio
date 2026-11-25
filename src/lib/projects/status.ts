@@ -5,7 +5,7 @@ export const STATUS_TONE: Record<ProjectStatus, ProjectStatusTone> = {
   'En desarrollo': 'cyan',
   'Diseño aprobado': 'brass',
   Prototipo: 'brass',
-  Documentado: 'muted',
+  'En investigación': 'muted',
 };
 
 export const STATUS_BADGE_CLASSES: Record<ProjectStatusTone, string> = {

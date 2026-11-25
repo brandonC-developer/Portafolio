@@ -153,8 +153,8 @@ export function initArchiveFilters(root: Document | HTMLElement = document): voi
     if (liveCount) {
       liveCount.textContent =
         visibleCount === 0
-          ? 'Ningún expediente coincide con los filtros activos.'
-          : `Mostrando ${visibleCount} de ${rows.length} expedientes.`;
+          ? 'Ningún proyecto coincide con los filtros activos.'
+          : `Mostrando ${visibleCount} de ${rows.length} proyectos.`;
     }
 
     if (shouldSyncUrl) {

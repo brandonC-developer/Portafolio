@@ -6,7 +6,7 @@ export interface Props {
   dossierCode?: string;
 }
 
-const { backHref, backLabel = 'Volver al índice', dossierCode } = Astro.props;
+const { backHref, backLabel = 'Todos los proyectos', dossierCode } = Astro.props;
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 

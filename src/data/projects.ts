@@ -12,7 +12,7 @@ export type ProjectStatus =
   | 'En desarrollo'
   | 'Diseño aprobado'
   | 'Prototipo'
-  | 'Documentado';
+  | 'En investigación';
 
 export type ProjectStatusTone = 'cyan' | 'brass' | 'muted';
 
@@ -104,7 +104,7 @@ export const PROJECT_STATUSES: readonly ProjectStatus[] = [
   'En desarrollo',
   'Diseño aprobado',
   'Prototipo',
-  'Documentado',
+  'En investigación',
 ] as const;
 
 export const PROJECTS: readonly Project[] = [
@@ -466,7 +466,7 @@ export const PROJECTS: readonly Project[] = [
     code: 'INV-004',
     slug: 'sicop-it',
     title: 'SICOP IT',
-    status: 'Documentado',
+    status: 'En investigación',
     summary:
       'Plataforma web gratuita para descubrir licitaciones públicas de Costa Rica, con resúmenes hechos por IA. En investigación: fuente de datos verificada, sin código todavía.',
     categories: ['contratación pública', 'web', 'ia', 'documentación'],
@@ -542,7 +542,7 @@ export const PROJECTS: readonly Project[] = [
 ] as const;
 
 /** Status of projects that are still research only (no code yet). */
-export const RESEARCH_STATUS: ProjectStatus = 'Documentado';
+export const RESEARCH_STATUS: ProjectStatus = 'En investigación';
 
 /** Projects with working code, featured on the home page. */
 export const BUILT_PROJECTS: readonly Project[] = PROJECTS.filter((project) => project.status !== RESEARCH_STATUS);
@@ -581,7 +581,7 @@ export function getProjectCounts(): {
     'En desarrollo': 0,
     'Diseño aprobado': 0,
     Prototipo: 0,
-    Documentado: 0,
+    'En investigación': 0,
   };
 
   for (const project of PROJECTS) {
