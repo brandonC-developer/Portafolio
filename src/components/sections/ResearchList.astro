@@ -1,0 +1,43 @@
+---
+import { withBase } from '../../lib/url';
+import { RESEARCH_PROJECTS } from '../../data/projects';
+---
+
+{RESEARCH_PROJECTS.length > 0 && (
+  <section aria-labelledby="research-heading" class="space-y-4">
+    <div class="space-y-1 border-b border-border-subtle/80 pb-3">
+      <p class="font-mono text-xs tracking-[0.16em] text-cyan uppercase">En investigación</p>
+      <h2
+        id="research-heading"
+        class="font-display text-[clamp(1.15rem,1rem+0.6vw,1.4rem)] tracking-[0.05em] text-bone uppercase"
+      >
+        Proyectos en fase de investigación
+      </h2>
+    </div>
+
+    <ul role="list" class="space-y-3">
+      {RESEARCH_PROJECTS.map((project) => {
+        const metric = project.metrics[0];
+        return (
+          <li class="flex flex-col gap-3 border border-border-subtle bg-void/60 p-4 sm:flex-row sm:items-center sm:justify-between sm:gap-6">
+            <div class="min-w-0 space-y-1.5">
+              <h3 class="font-display text-lg tracking-[0.04em] text-bone uppercase">{project.title}</h3>
+              <p class="max-w-[70ch] text-sm leading-relaxed text-muted">{project.summary}</p>
+              {metric && (
+                <p class="font-mono text-xs tracking-[0.1em] text-cyan uppercase tabular-nums">
+                  {metric.label}: {metric.value}
+                </p>
+              )}
+            </div>
+            <a
+              href={withBase(`/proyectos/${project.slug}`)}
+              class="bevel-action bevel-action--subtle shrink-0 self-start sm:self-center"
+            >
+              Ver investigación<span class="visually-hidden"> de {project.title}</span>
+            </a>
+          </li>
+        );
+      })}
+    </ul>
+  </section>
+)}

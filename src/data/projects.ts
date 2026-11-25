@@ -218,6 +218,15 @@ export const PROJECTS: readonly Project[] = [
   },
 ] as const;
 
+/** Status of projects that are still research only (no code yet). */
+export const RESEARCH_STATUS: ProjectStatus = 'Documentado';
+
+/** Projects with working code, featured on the home page. */
+export const BUILT_PROJECTS: readonly Project[] = PROJECTS.filter((project) => project.status !== RESEARCH_STATUS);
+
+/** Research-only projects, listed separately so they don't dilute the featured ones. */
+export const RESEARCH_PROJECTS: readonly Project[] = PROJECTS.filter((project) => project.status === RESEARCH_STATUS);
+
 export function getProjectBySlug(slug: string): Project | undefined {
   return PROJECTS.find((project) => project.slug === slug);
 }
