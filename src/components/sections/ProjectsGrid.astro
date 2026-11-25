@@ -1,9 +1,8 @@
 ---
+import { withBase } from '../../lib/url';
 import { PROJECTS } from '../../data/projects';
 import ProjectCard from '../ui/ProjectCard.astro';
 
-const base = import.meta.env.BASE_URL.replace(/\/$/, '');
-const withBase = (path: string) => `${base}${path === '/' ? '/' : path}`;
 ---
 
 <section class="space-y-6">

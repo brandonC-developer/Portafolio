@@ -22,7 +22,6 @@ export interface Project {
   slug: string;
   title: string;
   status: ProjectStatus;
-  statusTone: ProjectStatusTone;
   summary: string;
   categories: readonly string[];
   technologies: readonly string[];
@@ -48,9 +47,8 @@ export const PROJECTS: readonly Project[] = [
     slug: 'facturacion-electronica-cr',
     title: 'Facturación electrónica CR',
     status: 'En desarrollo',
-    statusTone: 'cyan',
     summary:
-      'Facturación electrónica v4.4 de Hacienda de Costa Rica: XML que cumple los XSD oficiales, firma XAdES-EPES, cliente con simulador y consecutivo transaccional. Probado contra un simulador; nunca enviado a Hacienda.',
+      'Motor de facturación electrónica (Hacienda v4.4) en monolito modular: generación XML validada por XSD, firma XAdES-EPES, cola idempotente y consecutivo transaccional en PostgreSQL.',
     categories: ['facturación', 'backend', 'normativa', 'calidad'],
     technologies: [
       'Node 24',
@@ -92,48 +90,48 @@ export const PROJECTS: readonly Project[] = [
     ],
   },
   {
-    code: 'INV-003',
+    code: 'INV-002',
     slug: 'app-apart',
     title: 'App de cobros de alquiler',
-    status: 'Diseño aprobado',
-    statusTone: 'brass',
+    status: 'En desarrollo',
     summary:
-      'App Android sin conexión para que un arrendador vea y recuerde los cobros de alquiler.',
+      'App Android para gestionar propiedades, inquilinos y cobros de alquiler sin conexión, con recordatorios locales y asistente de voz opcional en español vía proxy.',
     categories: ['alquileres', 'móvil', 'android', 'sin conexión'],
-    technologies: ['Kotlin', 'Jetpack Compose', 'Material 3'],
+    technologies: ['Kotlin', 'Jetpack Compose', 'Material 3', 'Cloudflare Workers'],
     problem:
-      'Un arrendador necesita llevar el control de los cobros de alquiler y que se los recuerden a tiempo, sin depender de Internet.',
+      'Un arrendador necesita llevar el control de propiedades, inquilinos y cobros de alquiler con recordatorios puntuales sin depender de Internet ni exponer datos sensibles en la nube.',
     solution:
-      'Una app Android nativa que guarda propiedades, inquilinos y alquileres en el teléfono y calcula cada fecha de cobro mensual a partir del alquiler. Avisa con recordatorios locales 3, 2 y 1 días antes y el mismo día. Incluye un resumen semanal, un calendario, contacto con el inquilino por WhatsApp o llamada, y respaldo en un archivo JSON.',
+      'App Android nativa con Room (SQLite) que calcula cobros mensuales, dispara alarmas exactas (3, 2, 1 y 0 días), ofrece resumen semanal, calendario, contacto por WhatsApp/llamada y respaldo JSON versionado. Incorpora además un asistente de voz opcional en español (CHG-005) mediante proxy en Cloudflare Workers (K2-CF) y confirmación visual obligatoria.',
     keyDecisions: [
-      'Android nativo en Kotlin, solo para Android 13 o superior.',
-      'Base de datos local con Room (SQLite) como única fuente de verdad, sin servidor.',
-      'Recordatorios con alarmas exactas, reconstruidos ante cada evento relevante.',
-      'Pantallas con Jetpack Compose y Material 3.',
+      'Android nativo en Kotlin (Android 13+), Jetpack Compose y Material 3.',
+      'Room (SQLite) como única fuente de verdad local, con respaldo JSON versionado y backup de Android bloqueado.',
+      'Recordatorios con alarmas exactas reconstruidas tras reinicio, cambios y permisos.',
+      'Asistente de voz opcional aislado tras proxy Cloudflare Workers (K2-CF) y Tink/Keystore/DataStore, sin exponer la API key en el APK.',
     ],
     verification: {
       tested: [
-        'Probado en un solo teléfono (1 de noviembre de 2026): tras reiniciar, los recordatorios se recuperan después del primer desbloqueo; un cierre forzado los cancela hasta abrir la app de nuevo.',
+        'H0–H6 y CHG-003 verificados en moto g72 (Android 13): reinicio reconstruye alarmas tras el primer desbloqueo, modo avión, deep idle y respaldo JSON.',
+        'Suite automatizada (22 nov 2026): 106 pruebas unitarias JVM pasando (2 spike online omitidas sin clave), 0 errores de Lint y 65/65 pruebas instrumentadas en moto g72 (2 omitidas por diseño).',
+        'Worker K2-CF en vivo verificado (403, 413 y 200 con gemini-3.1-flash-lite) y app-release.apk firmado auditado (5 permisos exactos, 0 fugas de clave).',
       ],
       notTested: [
-        'No probado: otros dispositivos ni la app completa. Los indicadores de éxito de la visión son propuestas por confirmar.',
+        'Pendiente: veredicto final de Gate G5 QA, instalación del nuevo app-release.apk firmado en el teléfono del dueño y pruebas interactivas de voz/CHG-003 (TC-025, TC-035, TC-036–TC-038, TC-043).',
       ],
     },
     statusAndNextSteps:
-      'Visión, requisitos y arquitectura aprobados en su versión 0.1; el desarrollo está en construcción. Queda fuera del alcance por ahora: estados de pago, avisos a inquilinos, copia en la nube e iOS.',
+      'Hitos H0–H6 y asistente de voz v1 (CHG-005) implementados y verificados en compilación debug. En Gate G5 QA previo a instalar el APK release firmado; en paralelo avanza el plan CHG-006 (chat de texto) y la documentación del sistema web en Django/PostgreSQL (borradores Fases 1–5).',
     metrics: [
       { label: 'PLATAFORMA', value: 'Android 13+' },
-      { label: 'PERSISTENCIA', value: 'Room (SQLite)' },
+      { label: 'PRUEBAS', value: '106 JVM · 65 disp.' },
       { label: 'ALERTAS', value: '3, 2, 1 y 0 días' },
-      { label: 'CONEXIÓN', value: '100% offline' },
+      { label: 'VOZ (CHG-005)', value: 'K2-CF + Flash-Lite' },
     ],
   },
   {
-    code: 'INV-004',
+    code: 'INV-003',
     slug: 'app-scan',
     title: 'App Scan',
     status: 'Prototipo',
-    statusTone: 'brass',
     summary:
       'Escáner de documentos para Android: recorte, corrección de perspectiva, OCR local y exportación a DOCX, PDF y Markdown.',
     categories: ['escáner', 'móvil', 'android', 'ocr'],
@@ -152,6 +150,7 @@ export const PROJECTS: readonly Project[] = [
       tested: [
         'Medido en un único teléfono Android 13 y en una sola ejecución, con 25 fotos ya vistas y región propuesta automáticamente: 6,4 s por página de media (máximo 9,1 s, 0 de 25 por encima de 10 s) y error de carácter (CER) medio de 13,0 %, con 13 de 25 fotos en 5 % o menos.',
         'Fotos nuevas del 9 de noviembre de 2026, con la cámara del sistema y no la de la app, de un solo libro, con referencias escritas por el agente y región propuesta: CER de 0,24 % a 1,62 % en 4 fotos de una página densa, y 5,27 % en otra foto de un segundo lote, que tenía una sola referencia.',
+        'Correcciones del 9 nov 2026: RotationPolicy.score restringido a líneas horizontales (foto problemática pasó de CER 85 % a 4,4 %); retirado el umbral de Otsu en esquinas que cortaba texto; plan de calidad OI-045 elevó cobertura de 13 % a 62 %.',
       ],
       notTested: [
         'No medido: el error con la región ajustada por el usuario en el flujo completo y el funcionamiento en modo avión. Tampoco se probó en otros dispositivos.',
@@ -168,11 +167,10 @@ export const PROJECTS: readonly Project[] = [
     ],
   },
   {
-    code: 'INV-005',
+    code: 'INV-004',
     slug: 'sicop-it',
     title: 'SICOP IT',
     status: 'Documentado',
-    statusTone: 'muted',
     summary:
       'Plataforma web gratuita para descubrir licitaciones públicas de Costa Rica, con resúmenes hechos por IA. En investigación: fuente de datos verificada, sin código todavía.',
     categories: ['contratación pública', 'web', 'ia', 'documentación'],

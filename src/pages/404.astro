@@ -1,8 +1,7 @@
 ---
+import { withBase } from '../lib/url';
 import BaseLayout from '../layouts/BaseLayout.astro';
 
-const base = import.meta.env.BASE_URL.replace(/\/$/, '');
-const withBase = (path: string) => `${base}${path === '/' ? '/' : path}`;
 ---
 
 <BaseLayout

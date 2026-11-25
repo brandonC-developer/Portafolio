@@ -1,22 +1,21 @@
 ---
-const base = import.meta.env.BASE_URL.replace(/\/$/, '');
-const withBase = (path: string) => `${base}${path === '/' ? '/' : path}`;
+import { withBase } from '../../lib/url';
 
 const specs = [
   {
-    discipline: 'Arquitectura',
-    primary: 'STACK: NODE 24 / TS / POSTGRESQL',
-    secondary: 'PATRÓN: MONOLITO MODULAR / ADRS',
+    discipline: 'Backend & Datos',
+    primary: 'NODE.JS 24 / TS / PYTHON / DJANGO',
+    secondary: 'POSTGRESQL / MYSQL / REDIS / REST',
   },
   {
     discipline: 'Frontend & Móvil',
-    primary: 'WEB: ASTRO SSG / TAILWIND CSS 4',
-    secondary: 'NATIVO: KOTLIN / JETPACK COMPOSE',
+    primary: 'REACT / NEXT.JS / ASTRO / TAILWIND',
+    secondary: 'KOTLIN / COMPOSE / OPENCV / TESSERACT',
   },
   {
-    discipline: 'Rendimiento',
-    primary: 'JS INICIAL: < 15 KB / STATIC SSG',
-    secondary: 'A11Y: WCAG AA+ / CONTRASTE >= 4.5:1',
+    discipline: 'Calidad & Normativa',
+    primary: 'STRYKER / DEPENDENCY-CRUISER / XSD',
+    secondary: 'XADES-EPES / HACIENDA V4.4 / MEDUSA',
   },
 ] as const;
 ---
@@ -26,7 +25,7 @@ const specs = [
   <div class="min-w-0 space-y-5">
     <div class="space-y-1">
       <p class="font-mono text-[11px] tracking-[0.16em] text-cyan uppercase">
-        Perfil técnico // Filosofía
+        Criterio de ingeniería // Método
       </p>
       <h2 class="font-display text-[clamp(1.35rem,1.05rem+1.2vw,1.85rem)] tracking-[0.05em] text-bone uppercase">
         Sobre mí y capacidades
@@ -35,14 +34,15 @@ const specs = [
 
     <div class="max-w-[58ch] space-y-4 text-base leading-relaxed text-muted">
       <p>
-        Diseño software con énfasis en fronteras verificables, trazabilidad por ADRs y
-        funcionamiento predecible incluso sin conexión. Cada expediente distingue de forma
-        explícita qué fue validado en pruebas reales y qué permanece pendiente o bloqueado.
+        Construyo software con <strong class="font-medium text-bone">fronteras de módulo verificables</strong>,
+        trazabilidad mediante ADRs y funcionamiento predecible incluso sin conexión. Cada expediente separa
+        con transparencia qué está <strong class="font-medium text-bone">verificado en pruebas reales</strong>
+        y qué permanece bloqueado o pendiente.
       </p>
       <p>
-        Desde facturación electrónica normativa y herramientas Android locales hasta sitios
-        estáticos ultrarrápidos sin frameworks innecesarios en el cliente, priorizo la
-        claridad estructural, la accesibilidad nativa y la durabilidad del código.
+        Desde <strong class="font-medium text-bone">facturación electrónica normativa (Hacienda v4.4)</strong> y
+        apps Android locales hasta plataformas web de alto rendimiento, priorizo la claridad estructural, la
+        accesibilidad WCAG y el código mantenible a largo plazo.
       </p>
     </div>
 

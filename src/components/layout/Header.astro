@@ -1,4 +1,5 @@
 ---
+import { withBase } from '../../lib/url';
 export interface Props {
   backHref?: string;
   backLabel?: string;
@@ -8,7 +9,6 @@ export interface Props {
 const { backHref, backLabel = 'Volver al índice', dossierCode } = Astro.props;
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
-const withBase = (path: string) => `${base}${path === '/' ? '/' : path}`;
 
 const currentPath = Astro.url.pathname.replace(/\/+$/, '') || '/';
 const isActive = (targetPath: string) => {
@@ -20,9 +20,9 @@ const isActive = (targetPath: string) => {
 };
 
 const navItems = [
+  { label: 'Inicio', href: withBase('/'), match: '/' },
   { label: 'Proyectos', href: withBase('/proyectos'), match: '/proyectos' },
   { label: 'Sobre mí', href: withBase('/sobre-mi'), match: '/sobre-mi' },
-  { label: 'Contacto', href: withBase('/#contacto'), match: '/#contacto' },
 ];
 ---
 
@@ -81,14 +81,14 @@ const navItems = [
       <nav aria-label="Principal" class="order-3 w-full sm:order-none sm:w-auto">
         <ul class="flex items-center justify-center gap-5 sm:gap-8">
           {navItems.map((item) => {
-            const active = item.match !== '/#contacto' && isActive(item.match);
+            const active = isActive(item.match);
             return (
               <li>
                 <a
                   href={item.href}
                   aria-current={active ? 'page' : undefined}
                   class:list={[
-                    'relative inline-flex min-h-9 items-center px-1 font-mono text-xs tracking-[0.14em] uppercase transition-colors',
+                    'relative inline-flex min-h-9 pointer-coarse:min-h-11 items-center px-1 font-mono text-xs tracking-[0.14em] uppercase transition-colors',
                     active
                       ? 'text-cyan after:absolute after:right-0 after:bottom-0 after:left-0 after:h-[2px] after:bg-cyan'
                       : 'text-muted hover:text-bone',
@@ -109,14 +109,15 @@ const navItems = [
         type="button"
         data-audio-toggle
         aria-pressed="false"
-        class="inline-flex min-h-9 cursor-pointer items-center gap-2 px-2 font-mono text-xs tracking-[0.14em] text-muted uppercase transition-colors hover:text-bone"
+        aria-label="Alternar audio ambiental de interfaz"
+        class="inline-flex min-h-9 pointer-coarse:min-h-11 cursor-pointer items-center gap-2 px-2 font-mono text-xs tracking-[0.14em] text-muted uppercase transition-colors hover:text-bone"
       >
         <span>AUDIO:</span>
         <span data-audio-state class="text-bone">OFF</span>
         <span
           aria-hidden="true"
           data-audio-dot
-          class="inline-block h-2 w-2 rounded-full bg-muted/60 transition-colors"
+          class="inline-block h-2 w-2 rounded-full border border-muted bg-muted/60 transition-colors"
         />
       </button>
     </div>

@@ -1,8 +1,7 @@
 ---
+import { withBase } from '../lib/url';
 import BaseLayout from '../layouts/BaseLayout.astro';
 
-const base = import.meta.env.BASE_URL.replace(/\/$/, '');
-const withBase = (path: string) => `${base}${path === '/' ? '/' : path}`;
 
 interface MetadataItem {
   label: string;
@@ -11,54 +10,63 @@ interface MetadataItem {
 }
 
 const metadata: MetadataItem[] = [
-  { label: 'Ubicación', value: 'Remoto / Global' },
-  { label: 'Enfoque', value: 'Arquitectura & Web' },
-  { label: 'Disponibilidad', value: 'Abierta', active: true },
+  { label: 'Nombre', value: 'Brandon Cárdenas Estrada' },
+  { label: 'Ubicación', value: 'Cartago, Costa Rica' },
+  { label: 'Enfoque', value: 'Backend & Full-Stack' },
+  { label: 'Idiomas', value: 'ES Nativo · EN Prof. · DE Elem.' },
+  { label: 'Disponibilidad', value: 'Presencial / Híbrido / Remoto', active: true },
 ];
 
 const timeline = [
   {
-    period: '2024 – Presente',
-    role: 'Arquitecto de Software',
+    period: 'Dic 2025 – Presente',
+    role: 'Full-Stack Developer — tobipets.com',
     summary:
-      'Sistemas local-first, apps nativas y plataformas estáticas de alto rendimiento.',
+      'Arquitecté y mantuve módulos clave en producción con Node.js, TypeScript, Next.js, MySQL y Redis: sistema mascota–hogar, rediseño del mapa operativo de pedidos en Google Maps, migración de WooCommerce a Medusa mediante ingeniería inversa e integración de flujos con agentes de IA.',
   },
   {
-    period: '2021 – 2024',
-    role: 'Ingeniero Senior',
+    period: 'May 2026 – Dic 2028 (En curso)',
+    role: 'Bachillerato en Ingeniería Informática — UNED',
     summary:
-      'Arquitectura frontend, sistemas de diseño y rendimiento web.',
+      'Formación universitaria en ingeniería de software, arquitectura de sistemas y fundamentos computacionales.',
   },
   {
-    period: '2018 – 2021',
-    role: 'Desarrollador Full-Stack',
+    period: 'Abr 2022 – Dic 2026',
+    role: 'Diplomado en TI — Colegio Universitario de Cartago (CUC)',
     summary:
-      'APIs, automatización CI/CD y herramientas internas.',
+      'Desarrollo de software, bases de datos relacionales y administración de tecnologías de la información.',
+  },
+  {
+    period: 'Base previa',
+    role: 'Ingeniería Electrónica (no concluida) — TEC',
+    summary:
+      'Fundamentos de electrónica y diseño de placas de circuito impreso (PCB).',
   },
 ] as const;
 
 const principles = [
-  'Verificación con evidencia',
-  'Cero dependencias innecesarias',
-  'Rendimiento y accesibilidad base',
+  'Reglas de negocio documentadas y verificables',
+  'Pruebas de mutación (Stryker) y basadas en propiedades',
+  'Monolito modular con fronteras validadas (dependency-cruiser)',
+  'Elicitación de requisitos e ingeniería inversa documentada',
 ] as const;
 
 const stackGroups = [
   {
-    discipline: 'Arquitectura',
-    items: ['Astro', 'TypeScript', 'Kotlin'],
+    discipline: 'Backend & Integraciones',
+    items: ['Node.js 24', 'TypeScript', 'Python / Django', 'APIs REST', 'XML / XAdES-EPES', 'Hacienda v4.4'],
   },
   {
-    discipline: 'Frontend',
-    items: ['HTML5 / CSS4', 'Tailwind CSS', 'Web Audio'],
+    discipline: 'Frontend & Móvil',
+    items: ['React', 'Next.js', 'Google Maps API', 'Kotlin / Compose', 'OpenCV', 'Tesseract OCR'],
   },
   {
-    discipline: 'Móvil & Sistemas',
-    items: ['Android SDK', 'OpenCV', 'Tesseract'],
+    discipline: 'Datos & Comercio',
+    items: ['PostgreSQL', 'MySQL', 'Redis', 'Medusa.js', 'WooCommerce', 'Astro SSG'],
   },
   {
-    discipline: 'Calidad & CI',
-    items: ['Playwright', 'GitHub Actions', 'Docker'],
+    discipline: 'Calidad & Herramientas',
+    items: ['Stryker Mutación', 'Property Testing', 'dependency-cruiser', 'Git / Docker', 'Claude Code', 'Elicitación'],
   },
 ] as const;
 ---
@@ -85,7 +93,7 @@ const stackGroups = [
       <div class="min-w-0 space-y-5">
         <div class="space-y-2">
           <p class="font-mono text-xs tracking-[0.16em] text-cyan uppercase">
-            Dossier personal // Perfil de ingeniería
+            Dossier personal // Brandon Cárdenas Estrada
           </p>
           <h1
             id="sobre-mi-title"
@@ -96,8 +104,7 @@ const stackGroups = [
         </div>
 
         <p class="max-w-[56ch] text-base leading-relaxed text-muted sm:text-lg">
-          Arquitecto de software enfocado en sistemas resilientes, rendimiento medible y
-          diseño industrial para la web.
+          Desarrollador Backend & Full-Stack (Node.js, TypeScript, Python/Django) con experiencia en producción en tobipets.com, sistemas con reglas de negocio documentadas y pruebas exigentes.
         </p>
 
         <div class="no-print flex flex-wrap items-center gap-4 pt-1">
@@ -106,15 +113,11 @@ const stackGroups = [
             data-print-dossier
             class="bevel-action bevel-action--brass cursor-pointer"
           >
-            <span>Descargar CV (PDF)</span>
+            <span>Imprimir / Guardar PDF</span>
           </button>
-          <button
-            type="button"
-            data-print-dossier
-            class="bevel-action bevel-action--cyan cursor-pointer"
-          >
-            <span>Imprimir dossier</span>
-          </button>
+          <a href={withBase('/proyectos')} class="bevel-action bevel-action--cyan">
+            <span>Explorar expedientes</span>
+          </a>
         </div>
       </div>
 

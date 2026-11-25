@@ -1,11 +1,11 @@
 ---
+import { withBase } from '../lib/url';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Hero from '../components/sections/Hero.astro';
+import ExperienceHighlight from '../components/sections/ExperienceHighlight.astro';
 import ProjectsGrid from '../components/sections/ProjectsGrid.astro';
 import About from '../components/sections/About.astro';
 
-const base = import.meta.env.BASE_URL.replace(/\/$/, '');
-const withBase = (path: string) => `${base}${path === '/' ? '/' : path}`;
 ---
 
 <BaseLayout
@@ -16,6 +16,7 @@ const withBase = (path: string) => `${base}${path === '/' ? '/' : path}`;
 >
   <div class="space-y-16 sm:space-y-20 lg:space-y-24">
     <Hero />
+    <ExperienceHighlight />
     <ProjectsGrid />
     <About />
   </div>

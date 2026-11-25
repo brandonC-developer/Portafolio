@@ -193,7 +193,7 @@
 
 .bevel-action--brass:hover::before,
 .bevel-action--brass:hover::after {
-  background-color: #d8ac4e;
+  background-color: color-mix(in srgb, var(--accent-brass) 85%, #ffffff);
 }
 
 .bevel-action--cyan {

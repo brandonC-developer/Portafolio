@@ -1,36 +1,16 @@
 ---
+import { withBase } from '../../lib/url';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import {
   PROJECTS,
   PROJECT_STATUSES,
   getProjectCounts,
-  type ProjectStatus,
-  type ProjectStatusTone,
 } from '../../data/projects';
-
-const base = import.meta.env.BASE_URL.replace(/\/$/, '');
-const withBase = (path: string) => `${base}${path === '/' ? '/' : path}`;
+import { STATUS_DOT_CLASSES, STATUS_TONE, statusBadgeClass } from '../../lib/projects/status';
 
 const counts = getProjectCounts();
-
-const statusToneMap: Record<ProjectStatus, ProjectStatusTone> = {
-  'En desarrollo': 'cyan',
-  'Diseño aprobado': 'brass',
-  Prototipo: 'brass',
-  Documentado: 'muted',
-};
-
-const statusBadgeClasses: Record<ProjectStatusTone, string> = {
-  cyan: 'border-cyan/70 bg-cyan/10 text-cyan',
-  brass: 'border-brass/75 bg-brass/15 text-brass',
-  muted: 'border-border-subtle bg-void/80 text-muted',
-};
-
-const statusDotClasses: Record<ProjectStatusTone, string> = {
-  cyan: 'bg-cyan',
-  brass: 'bg-brass',
-  muted: 'bg-muted/70',
-};
+// Only offer statuses that currently have at least one project.
+const activeStatuses = PROJECT_STATUSES.filter((status) => counts.byStatus[status] > 0);
 
 const FILTER_TECHNOLOGIES = [
   'TypeScript',
@@ -80,8 +60,8 @@ const formatCount = (value: number) => String(value).padStart(2, '0');
               <span aria-hidden="true" class="inline-block h-2 w-2 rounded-full bg-cyan" />
             </dd>
           </div>
-          {PROJECT_STATUSES.map((status) => {
-            const tone = statusToneMap[status];
+          {activeStatuses.map((status) => {
+            const tone = STATUS_TONE[status];
             return (
               <div class="flex items-center justify-between gap-6">
                 <dt class="text-muted">{status}:</dt>
@@ -89,7 +69,7 @@ const formatCount = (value: number) => String(value).padStart(2, '0');
                   <span>{formatCount(counts.byStatus[status])}</span>
                   <span
                     aria-hidden="true"
-                    class:list={['inline-block h-2 w-2 rounded-full', statusDotClasses[tone]]}
+                    class:list={['inline-block h-2 w-2 rounded-full', STATUS_DOT_CLASSES[tone]]}
                   />
                 </dd>
               </div>
@@ -105,7 +85,13 @@ const formatCount = (value: number) => String(value).padStart(2, '0');
       class="border border-[var(--accent-brass-dim)] bg-surface/90 p-3 sm:px-4"
     >
       <div class="flex flex-wrap items-center gap-2.5">
-        <div role="group" aria-label="Filtrar por estado" class="flex flex-wrap items-center gap-2">
+        <div role="group" aria-labelledby="filter-status-label" class="flex flex-wrap items-center gap-2">
+          <span
+            id="filter-status-label"
+            class="mr-1 font-mono text-[10px] tracking-[0.14em] text-muted uppercase"
+          >
+            Estado:
+          </span>
           <button
             type="button"
             data-filter-status="all"
@@ -114,7 +100,7 @@ const formatCount = (value: number) => String(value).padStart(2, '0');
           >
             Todos
           </button>
-          {PROJECT_STATUSES.map((status) => (
+          {activeStatuses.map((status) => (
             <button
               type="button"
               data-filter-status={status}
@@ -131,7 +117,13 @@ const formatCount = (value: number) => String(value).padStart(2, '0');
           class="hidden h-6 w-px bg-[var(--accent-brass-dim)] md:inline-block"
         />
 
-        <div role="group" aria-label="Filtrar por tecnología" class="flex flex-wrap items-center gap-2">
+        <div role="group" aria-labelledby="filter-tech-label" class="flex flex-wrap items-center gap-2">
+          <span
+            id="filter-tech-label"
+            class="mr-1 font-mono text-[10px] tracking-[0.14em] text-muted uppercase"
+          >
+            Stack:
+          </span>
           {FILTER_TECHNOLOGIES.map((tech) => (
             <button
               type="button"
@@ -170,58 +162,59 @@ const formatCount = (value: number) => String(value).padStart(2, '0');
         aria-labelledby="archive-table-caption"
         class="archive-table-wrapper"
       >
-        <table class="archive-table">
+        <table class="archive-table" role="table">
           <caption id="archive-table-caption" class="visually-hidden">
             Registro técnico de expedientes
           </caption>
-          <thead>
-            <tr>
-              <th scope="col">Código</th>
-              <th scope="col">Proyecto</th>
-              <th scope="col">Resumen técnico</th>
-              <th scope="col">Tecnologías</th>
-              <th scope="col">Estado</th>
-              <th scope="col">Acción</th>
+          <thead role="rowgroup">
+            <tr role="row">
+              <th scope="col" role="columnheader">Código</th>
+              <th scope="col" role="columnheader">Proyecto</th>
+              <th scope="col" role="columnheader">Resumen técnico</th>
+              <th scope="col" role="columnheader">Tecnologías</th>
+              <th scope="col" role="columnheader">Estado</th>
+              <th scope="col" role="columnheader">Acción</th>
             </tr>
           </thead>
-          <tbody>
+          <tbody role="rowgroup">
             {PROJECTS.map((project) => {
               const detailHref = withBase(`/proyectos/${project.slug}`);
               const visibleTechs = project.technologies.slice(0, 3).join(' · ');
 
               return (
                 <tr
+                  role="row"
                   data-project-row
                   data-status={project.status}
                   data-techs={project.technologies.join('|')}
                   class="archive-row"
                 >
-                  <th scope="row" class="archive-cell-code">
+                  <th scope="row" role="rowheader" class="archive-cell-code">
                     {project.code}
                   </th>
-                  <td data-label="Proyecto" class="archive-cell-title">
+                  <td role="cell" data-label="Proyecto" class="archive-cell-title">
                     {project.title}
                   </td>
-                  <td data-label="Resumen técnico" class="archive-cell-summary">
+                  <td role="cell" data-label="Resumen técnico" class="archive-cell-summary">
                     {project.summary}
                   </td>
-                  <td data-label="Tecnologías" class="archive-cell-techs">
+                  <td role="cell" data-label="Tecnologías" class="archive-cell-techs">
                     {visibleTechs}
                   </td>
-                  <td data-label="Estado" class="archive-cell-status">
+                  <td role="cell" data-label="Estado" class="archive-cell-status">
                     <span
                       class:list={[
                         'clip-bevel-sm inline-flex items-center border px-2.5 py-0.5 font-mono text-[10px] tracking-[0.12em] uppercase',
-                        statusBadgeClasses[project.statusTone],
+                        statusBadgeClass(project.status),
                       ]}
                     >
                       {project.status}
                     </span>
                   </td>
-                  <td data-label="Acción" class="archive-cell-action">
+                  <td role="cell" data-label="Acción" class="archive-cell-action">
                     <a
                       href={detailHref}
-                      class="inline-flex min-h-9 items-center gap-1.5 font-mono text-xs tracking-[0.12em] text-cyan uppercase transition-colors hover:text-bone"
+                      class="inline-flex min-h-9 pointer-coarse:min-h-11 items-center gap-1.5 font-mono text-xs tracking-[0.12em] text-cyan uppercase transition-colors hover:text-bone"
                     >
                       <span>Abrir</span>
                       <span aria-hidden="true">→</span>
@@ -232,8 +225,8 @@ const formatCount = (value: number) => String(value).padStart(2, '0');
               );
             })}
 
-            <tr data-archive-empty hidden>
-              <td colspan="6" class="px-6 py-10 text-center">
+            <tr role="row" data-archive-empty hidden>
+              <td role="cell" colspan="6" class="px-6 py-10 text-center">
                 <div class="mx-auto flex max-w-md flex-col items-center gap-4">
                   <p class="font-mono text-xs tracking-[0.12em] text-muted uppercase">
                     No hay expedientes que coincidan con la combinación de filtros seleccionada.
@@ -273,12 +266,18 @@ const formatCount = (value: number) => String(value).padStart(2, '0');
     cursor: pointer;
   }
 
+  @media (pointer: coarse) {
+    .archive-pill {
+      min-block-size: 2.75rem;
+    }
+  }
+
   .archive-pill::before {
     background-color: var(--border-subtle);
   }
 
   .archive-pill::after {
-    background-color: rgba(11, 14, 17, 0.85);
+    background-color: color-mix(in srgb, var(--bg-void) 85%, transparent);
   }
 
   .archive-pill:hover {
@@ -298,7 +297,7 @@ const formatCount = (value: number) => String(value).padStart(2, '0');
   }
 
   .archive-pill.is-active::after {
-    background-color: rgba(0, 229, 195, 0.12);
+    background-color: color-mix(in srgb, var(--accent-cyan) 14%, var(--bg-void));
   }
 
   .archive-table-wrapper {
@@ -416,13 +415,13 @@ const formatCount = (value: number) => String(value).padStart(2, '0');
     .archive-row {
       margin: 0.75rem;
       border: 1px solid var(--border-subtle);
-      background-color: rgba(11, 14, 17, 0.55);
+      background-color: color-mix(in srgb, var(--bg-void) 55%, transparent);
     }
 
     .archive-row > th,
     .archive-row > td {
       padding: 0.625rem 0.875rem;
-      border-bottom: 1px solid rgba(36, 45, 55, 0.6);
+      border-bottom: 1px solid color-mix(in srgb, var(--border-subtle) 60%, transparent);
       max-inline-size: none;
       min-inline-size: 0;
       white-space: normal;

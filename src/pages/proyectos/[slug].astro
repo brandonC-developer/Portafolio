@@ -1,12 +1,13 @@
 ---
+import { withBase } from '../../lib/url';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import ArchitectureDiagram from '../../components/projects/ArchitectureDiagram.astro';
 import {
   PROJECTS,
   getNextProject,
   type Project,
-  type ProjectStatusTone,
 } from '../../data/projects';
+import { statusBadgeClass } from '../../lib/projects/status';
 
 export function getStaticPaths() {
   return PROJECTS.map((project) => ({
@@ -22,14 +23,6 @@ interface Props {
 const { project } = Astro.props;
 const nextProject = getNextProject(project.slug);
 
-const base = import.meta.env.BASE_URL.replace(/\/$/, '');
-const withBase = (path: string) => `${base}${path === '/' ? '/' : path}`;
-
-const statusBadgeClasses: Record<ProjectStatusTone, string> = {
-  cyan: 'border-cyan/70 bg-cyan/10 text-cyan',
-  brass: 'border-brass/75 bg-brass/15 text-brass',
-  muted: 'border-border-subtle bg-void/80 text-muted',
-};
 
 const sectionLinks = [
   { id: 'problema', label: '01 / Problema' },
@@ -60,7 +53,7 @@ const sectionLinks = [
         <span
           class:list={[
             'clip-bevel-sm border px-3 py-1 font-mono text-xs tracking-[0.14em] uppercase',
-            statusBadgeClasses[project.statusTone],
+            statusBadgeClass(project.status),
           ]}
         >
           {project.status}

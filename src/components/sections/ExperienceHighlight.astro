@@ -1,0 +1,55 @@
+---
+import { withBase } from '../../lib/url';
+
+const highlights = [
+  'Migración de WooCommerce a Medusa.js mediante ingeniería inversa de datos y contratos.',
+  'Rediseño del mapa operativo de pedidos sobre Google Maps API y caché en Redis.',
+  'Desarrollo de sistema mascota–hogar e integración de flujos con agentes de IA.',
+] as const;
+
+const stack = ['Node.js', 'TypeScript', 'Next.js', 'MySQL', 'Redis', 'Medusa.js'] as const;
+---
+
+<section aria-labelledby="experience-heading" class="hud-panel p-5 sm:p-6">
+  <div class="flex flex-col gap-5 lg:flex-row lg:items-start lg:justify-between lg:gap-10">
+    <div class="min-w-0 space-y-2 lg:max-w-sm">
+      <p class="font-mono text-[11px] tracking-[0.16em] text-cyan uppercase">
+        Experiencia en producción // Dic 2025 – Presente
+      </p>
+      <h2
+        id="experience-heading"
+        class="font-display text-xl tracking-[0.05em] text-bone uppercase sm:text-2xl"
+      >
+        Full-Stack Developer — <span class="text-brass">tobipets.com</span>
+      </h2>
+      <ul role="list" class="flex flex-wrap gap-1.5 pt-2">
+        {stack.map((tech) => (
+          <li class="border border-border-subtle bg-void/80 px-2 py-0.5 font-mono text-[10px] tracking-[0.1em] text-muted uppercase">
+            {tech}
+          </li>
+        ))}
+      </ul>
+    </div>
+
+    <div class="min-w-0 flex-1 space-y-4">
+      <ul class="space-y-2.5 text-sm leading-relaxed text-muted sm:text-base">
+        {highlights.map((item) => (
+          <li class="flex items-start gap-3">
+            <span aria-hidden="true" class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-cyan" />
+            <span>{item}</span>
+          </li>
+        ))}
+      </ul>
+
+      <div class="pt-1">
+        <a
+          href={withBase('/sobre-mi')}
+          class="inline-flex min-h-9 pointer-coarse:min-h-11 items-center gap-1.5 font-mono text-xs tracking-[0.14em] text-cyan uppercase transition-colors hover:text-bone"
+        >
+          <span>Ver trayectoria y formación completa</span>
+          <span aria-hidden="true">→</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
