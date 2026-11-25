@@ -139,7 +139,7 @@ const PROJECTS = getProjects(lang);
           {FILTER_TECHNOLOGIES.map((tech) => (
             <button
               type="button"
-              data-filter-tech={tech}
+              data-filter-tech={techLabel(tech)}
               aria-pressed="false"
               class="archive-pill bevel-action"
             >

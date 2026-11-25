@@ -286,7 +286,7 @@ const spec = localized ?? {
     </ol>
 
     <figcaption class="visually-hidden">
-      Diagrama de flujo técnico de {project.title}: {spec.steps.map((s) => `${s.title} (${s.lines.join(', ')})`).join(' → ')}.
+      {lang === 'en' ? 'Technical flow diagram of' : 'Diagrama de flujo técnico de'} {project.title}: {spec.steps.map((s) => `${s.title} (${s.lines.join(', ')})`).join(' → ')}.
     </figcaption>
   </figure>
 </section>
