@@ -4,6 +4,9 @@ import sicopEstados from '../assets/projects/sicop-it/estados.svg';
 import apartSemana from '../assets/projects/app-apart/semana.png';
 import apartCalendario from '../assets/projects/app-apart/calendario.png';
 import portafolioPortada from '../assets/projects/portafolio-3d/portada.jpg';
+import scanAntes from '../assets/projects/app-scan/antes.jpg';
+import scanDespues from '../assets/projects/app-scan/despues.png';
+import scanPoster from '../assets/projects/app-scan/poster.jpg';
 
 export type ProjectStatus =
   | 'En desarrollo'
@@ -324,6 +327,34 @@ export const PROJECTS: readonly Project[] = [
       { label: 'VELOCIDAD', value: '6,4 s / página' },
       { label: 'EXPORTA', value: 'DOCX · PDF · MD' },
     ],
+    cover: {
+      src: scanAntes,
+      alt: 'Foto de una hoja impresa, un acta de reunión de ejemplo, sobre un escritorio de madera: la hoja está inclinada, vista en perspectiva y con el papel algo curvado.',
+      caption: 'Antes: la foto tal como llega a la app.',
+    },
+    coverAfter: {
+      src: scanDespues,
+      alt: 'La misma acta después de procesarla en la app: página recortada, enderezada y aplanada, con el título, los acuerdos y la tabla de seguimiento legibles.',
+      caption: 'Después: página recortada, enderezada y aplanada en el teléfono.',
+    },
+    gallery: [
+      {
+        src: scanAntes,
+        alt: 'Foto de una hoja impresa, un acta de reunión de ejemplo, sobre un escritorio de madera: la hoja está inclinada, vista en perspectiva y con el papel algo curvado.',
+        caption: 'Antes: la foto tal como llega a la app.',
+      },
+      {
+        src: scanDespues,
+        alt: 'La misma acta después de procesarla en la app: página recortada, enderezada y aplanada, con el título, los acuerdos y la tabla de seguimiento legibles.',
+        caption: 'Después: página recortada, enderezada y aplanada en el teléfono.',
+      },
+    ],
+    clip: {
+      webm: '/media/app-scan-demo.webm',
+      poster: scanPoster,
+      caption: 'De la foto al texto: elegir la foto, ajustar las esquinas, aplanar la página y reconocer el texto, todo en el teléfono y sin conexión.',
+      durationSeconds: 14,
+    },
     methodology: {
       approach:
         'Gobernanza ligera para agentes: requisitos y ADR que solo el dueño puede aprobar (hoy todos siguen propuestos), tecnologías evaluadas antes de construir y la regla de no afirmar que algo funciona sin mostrar la evidencia.',
