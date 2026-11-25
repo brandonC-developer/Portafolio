@@ -94,27 +94,29 @@ export const PROJECTS: readonly Project[] = [
       { label: 'NORMATIVA', value: 'Hacienda v4.4' },
       { label: 'FIRMA', value: 'XAdES-EPES' },
       { label: 'DECISIONES', value: '20+ ADRs documentados' },
-      { label: 'ENVÍO REAL', value: 'Bloqueado (RUT)' },
+      { label: 'DATOS', value: 'PostgreSQL 18' },
     ],
   },
   {
     code: 'INV-002',
     slug: 'app-apart',
-    title: 'App de cobros de alquiler',
+    title: 'Sistema de gestión de alquileres',
     status: 'En desarrollo',
     summary:
-      'App Android para que un arrendador gestione propiedades, inquilinos y cobros sin Internet, con recordatorios automáticos de pago y un asistente de voz opcional en español.',
-    categories: ['alquileres', 'móvil', 'android', 'sin conexión'],
-    technologies: ['Kotlin', 'Jetpack Compose', 'Material 3', 'Cloudflare Workers'],
+      'Gestión de alquileres en dos partes: una app Android que funciona sin Internet (hecha, 171 pruebas automatizadas) y una versión web en Django y PostgreSQL, que es la siguiente fase.',
+    categories: ['alquileres', 'móvil', 'android', 'sin conexión', 'web'],
+    technologies: ['Kotlin', 'Jetpack Compose', 'Django', 'PostgreSQL', 'Cloudflare Workers'],
     problem:
       'Un arrendador necesita llevar el control de propiedades, inquilinos y cobros de alquiler con recordatorios puntuales sin depender de Internet ni exponer datos sensibles en la nube.',
     solution:
-      'App Android nativa con una base de datos local (Room/SQLite) que calcula los cobros de cada mes y avisa 3, 2, 1 y 0 días antes de cada pago. Incluye resumen semanal, calendario, contacto directo por WhatsApp o llamada y respaldo en JSON. Un asistente de voz opcional en español permite hacer consultas hablando; cualquier cambio que proponga requiere confirmación en pantalla.',
+      'Parte 1, app Android (hecha): app nativa con una base de datos local (Room/SQLite) que calcula los cobros de cada mes y avisa 3, 2, 1 y 0 días antes de cada pago. Incluye resumen semanal, calendario, contacto directo por WhatsApp o llamada y respaldo en JSON. Un asistente de voz opcional en español permite hacer consultas hablando; cualquier cambio que proponga requiere confirmación en pantalla. Parte 2, versión web (en desarrollo): Django y PostgreSQL, con una restricción de exclusión que impide contratos solapados desde la base de datos, roles que impiden borrar el historial y un chat de texto y voz para gestionar usuarios y recordatorios.',
     keyDecisions: [
       'Android nativo en Kotlin (Android 13+), con Jetpack Compose y Material 3.',
       'Todos los datos viven solo en el teléfono: la copia automática de Android está desactivada y el respaldo es un archivo JSON versionado que controla el usuario.',
       'Recordatorios con alarmas exactas que se reprograman solas tras reiniciar el teléfono o cambiar permisos.',
       'El asistente de voz pasa por un proxy propio en Cloudflare Workers, así la clave de la API de IA nunca viaja dentro de la app.',
+      'La versión web delega las reglas críticas en PostgreSQL (restricción de exclusión y roles) para que ningún error de la aplicación las pueda saltar.',
+      'Metodología de trabajo con agentes documentada en 6 fases.',
     ],
     verification: {
       tested: [
@@ -124,15 +126,16 @@ export const PROJECTS: readonly Project[] = [
       ],
       notTested: [
         'Pendiente: la revisión final de calidad antes de instalar la versión firmada en el teléfono del dueño, y seis casos de prueba manuales del asistente de voz y de cambios recientes.',
+        'Versión web: en desarrollo; todavía no tiene pruebas automatizadas publicadas en este portafolio.',
       ],
     },
     statusAndNextSteps:
-      'Funciones principales y asistente de voz terminados y verificados en la versión de desarrollo. Falta la revisión final antes de instalar la versión firmada. En paralelo se planifica un chat de texto y se documenta una versión web en Django y PostgreSQL.',
+      'App Android: funciones principales y asistente de voz terminados y verificados; falta la revisión final antes de instalar la versión firmada. Versión web (Django y PostgreSQL): en desarrollo, siguiendo la metodología de 6 fases.',
     metrics: [
       { label: 'PRUEBAS', value: '171 automatizadas' },
       { label: 'CONEXIÓN', value: 'Funciona sin Internet' },
       { label: 'AVISOS', value: '3, 2, 1 y 0 días antes' },
-      { label: 'CLAVES EN LA APP', value: 'Ninguna (auditado)' },
+      { label: 'PARTES', value: 'Android + web' },
     ],
   },
   {
