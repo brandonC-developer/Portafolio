@@ -136,24 +136,24 @@ const projectCount = String(BUILT_PROJECTS.length).padStart(2, '0');
           <p class="text-muted">Perfil operativo</p>
 
           <dl class="space-y-2 border border-border-subtle bg-void/70 p-3">
-            <div class="flex items-baseline justify-between gap-2">
+            <div class="flex flex-col gap-0.5">
               <dt class="text-muted">Producción:</dt>
-              <dd class="text-right"><a href={PROFILE.employer.url} target="_blank" rel="noopener noreferrer" class="text-cyan transition-colors hover:text-bone">{PROFILE.employer.name}</a></dd>
+              <dd><a href={PROFILE.employer.url} target="_blank" rel="noopener noreferrer" class="text-cyan transition-colors hover:text-bone">{PROFILE.employer.name}</a></dd>
             </div>
-            <div class="flex items-baseline justify-between gap-2">
+            <div class="flex flex-col gap-0.5">
               <dt class="text-muted">Stack:</dt>
-              <dd class="text-right text-bone">Node · TS · React</dd>
+              <dd class="text-bone">Node · TS · React</dd>
             </div>
           </dl>
 
           <dl class="space-y-2 border border-border-subtle bg-void/70 p-3">
-            <div class="flex items-baseline justify-between gap-2">
+            <div class="flex flex-col gap-0.5">
               <dt class="text-muted">Método:</dt>
-              <dd class="text-right text-cyan">Agentes de IA</dd>
+              <dd class="text-cyan">Agentes de IA</dd>
             </div>
-            <div class="flex items-baseline justify-between gap-2">
+            <div class="flex flex-col gap-0.5">
               <dt class="text-muted">Proyectos:</dt>
-              <dd class="text-right text-bone">{projectCount} con código</dd>
+              <dd class="text-bone">{projectCount} con código</dd>
             </div>
           </dl>
         </div>
