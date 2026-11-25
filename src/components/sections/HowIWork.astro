@@ -1,0 +1,32 @@
+---
+const steps = [
+  { name: 'Especificar antes de programar', detail: 'requisitos con ID, criterios de aceptación y decisiones en ADR.' },
+  { name: 'Investigar con fuentes leídas', detail: 'un agente investigador propone opciones y yo decido.' },
+  { name: 'Implementar por tareas con pruebas primero', detail: 'los agentes ejecutan un plan pequeño y comprobable.' },
+  { name: 'Verificar de forma independiente', detail: 'un agente revisor de solo lectura, CI que bloquea y pruebas de mutación.' },
+] as const;
+---
+
+<section aria-labelledby="how-heading" class="space-y-5">
+  <div class="space-y-1">
+    <p class="font-mono text-xs tracking-[0.16em] text-cyan uppercase">Cómo trabajo</p>
+    <h2 id="how-heading" class="font-display text-[clamp(1.35rem,1.05rem+1.2vw,1.85rem)] tracking-[0.05em] text-bone uppercase">
+      Dirijo el desarrollo con agentes de IA
+    </h2>
+  </div>
+
+  <ol role="list" class="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
+    {steps.map((step, idx) => (
+      <li class="space-y-1.5 border border-border-subtle bg-surface/60 p-4">
+        <span class="font-mono text-xs text-cyan tabular-nums">{String(idx + 1).padStart(2, '0')}</span>
+        <p class="text-sm leading-relaxed text-bone/90">
+          <strong class="font-medium text-bone">{step.name}:</strong> {step.detail}
+        </p>
+      </li>
+    ))}
+  </ol>
+
+  <p class="max-w-[70ch] text-sm leading-relaxed text-muted sm:text-base">
+    En mis proyectos el código lo escriben agentes de IA; cada ficha explica cómo los guié y qué está verificado.
+  </p>
+</section>
