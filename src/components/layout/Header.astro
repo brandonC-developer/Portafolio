@@ -1,5 +1,6 @@
 ---
 import { withBase } from '../../lib/url';
+import { cvHref } from '../../lib/cv';
 export interface Props {
   backHref?: string;
   backLabel?: string;
@@ -103,23 +104,13 @@ const navItems = [
       </nav>
     )}
 
-    <!-- Right: Phase 2 Audio HUD control -->
+    <!-- Right: primary call to action (CV when the PDF exists, otherwise contact) -->
     <div class="flex items-center">
-      <button
-        type="button"
-        data-audio-toggle
-        aria-pressed="false"
-        aria-label="Alternar audio ambiental de interfaz"
-        class="inline-flex min-h-9 pointer-coarse:min-h-11 cursor-pointer items-center gap-2 px-2 font-mono text-xs tracking-[0.14em] text-muted uppercase transition-colors hover:text-bone"
-      >
-        <span>AUDIO:</span>
-        <span data-audio-state class="text-bone">OFF</span>
-        <span
-          aria-hidden="true"
-          data-audio-dot
-          class="inline-block h-2 w-2 rounded-full border border-muted bg-muted/60 transition-colors"
-        />
-      </button>
+      {cvHref ? (
+        <a href={cvHref} download class="bevel-action bevel-action--brass">Descargar CV</a>
+      ) : (
+        <a href="#contacto" class="bevel-action bevel-action--subtle">Contactar</a>
+      )}
     </div>
   </div>
 

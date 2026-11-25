@@ -42,12 +42,13 @@ const proofs = HERO_PROOFS.map(({ slug, metric, caption, anchor }) => {
       <a href={withBase('/proyectos')} class="bevel-action bevel-action--brass">
         Ver proyectos
       </a>
-      <a href={withBase('/sobre-mi')} class="bevel-action bevel-action--cyan">
-        Sobre mí / CV
-      </a>
-      {cvHref && (
-        <a href={cvHref} download class="bevel-action bevel-action--subtle">
-          Descargar CV
+      {cvHref ? (
+        <a href={cvHref} download class="bevel-action bevel-action--cyan">
+          Descargar CV (PDF)
+        </a>
+      ) : (
+        <a href={withBase('/sobre-mi')} class="bevel-action bevel-action--cyan">
+          Sobre mí
         </a>
       )}
       <a href="#contacto" class="bevel-action bevel-action--subtle">
