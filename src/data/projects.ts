@@ -99,7 +99,7 @@ export const PROJECTS: readonly Project[] = [
       'Monolito modular, con fronteras entre módulos verificables por herramienta.',
       'Aritmética decimal para el dinero y consecutivo transaccional en la base de datos.',
       'Firma en un módulo aislado, y cola con idempotencia para los envíos.',
-      'Cada decisión queda en un registro de decisión de arquitectura (ADR); hay más de veinte.',
+      'Cada decisión queda en un registro de decisión de arquitectura (ADR); hay 29.',
     ],
     verification: {
       tested: [
@@ -117,7 +117,7 @@ export const PROJECTS: readonly Project[] = [
     metrics: [
       { label: 'NORMATIVA', value: 'Hacienda v4.4' },
       { label: 'FIRMA', value: 'XAdES-EPES' },
-      { label: 'DECISIONES', value: '20+ ADRs documentados' },
+      { label: 'DECISIONES', value: '29 ADR documentados' },
       { label: 'DATOS', value: 'PostgreSQL 18' },
     ],
     methodology: {
