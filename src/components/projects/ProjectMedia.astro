@@ -72,11 +72,17 @@ const poster = clip ? await getImage({ src: clip.poster, width: 720, format: 'we
     for (const video of document.querySelectorAll<HTMLVideoElement>('[data-project-clip]')) {
       if (video.dataset.bound === 'true') continue;
       video.dataset.bound = 'true';
+      // Once the viewer pauses it by hand, scrolling never restarts it.
+      video.addEventListener('pause', (event) => {
+        if (event.isTrusted && video.dataset.autoPaused !== 'true') video.dataset.userPaused = 'true';
+        video.dataset.autoPaused = 'false';
+      });
       const observer = new IntersectionObserver((entries) => {
         for (const entry of entries) {
-          if (entry.isIntersecting && !reduce.matches) {
+          if (entry.isIntersecting && !reduce.matches && video.dataset.userPaused !== 'true') {
             void video.play().catch(() => {});
-          } else if (!entry.isIntersecting) {
+          } else if (!entry.isIntersecting && !video.paused) {
+            video.dataset.autoPaused = 'true';
             video.pause();
           }
         }
