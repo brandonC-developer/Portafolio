@@ -5,6 +5,7 @@ import {
   PROJECTS,
   PROJECT_STATUSES,
   getProjectCounts,
+  projectNumber,
 } from '../../data/projects';
 import { STATUS_DOT_CLASSES, STATUS_TONE, statusBadgeClass } from '../../lib/projects/status';
 
@@ -27,8 +28,8 @@ const formatCount = (value: number) => String(value).padStart(2, '0');
 ---
 
 <BaseLayout
-  title="Archivo de Expedientes"
-  description="Índice maestro y registro técnico de proyectos, prototipos y arquitecturas documentadas."
+  title="Proyectos"
+  description="Todos los proyectos de Brandon Cárdenas Estrada: qué hace cada uno, con qué tecnologías y qué está verificado."
   footerActionHref={withBase('/')}
   footerActionLabel="← Volver al índice"
 >
@@ -37,10 +38,10 @@ const formatCount = (value: number) => String(value).padStart(2, '0');
     <section class="grid grid-cols-1 items-start gap-6 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-center">
       <div class="space-y-3">
         <p class="font-mono text-xs tracking-[0.16em] text-cyan uppercase">
-          Índice maestro // Registro técnico
+          Todos los proyectos
         </p>
         <h1 class="font-display text-[clamp(2rem,1.4rem+2.5vw,3.25rem)] leading-[1.08] tracking-[0.04em] text-bone uppercase">
-          Archivo de <span class="text-brass">Expedientes</span>
+          <span class="text-brass">Proyectos</span>
         </h1>
         <p class="max-w-2xl text-base leading-relaxed text-muted sm:text-lg">
           Catálogo completo de sistemas, prototipos y arquitecturas documentadas.
@@ -49,7 +50,7 @@ const formatCount = (value: number) => String(value).padStart(2, '0');
 
       <!-- HUD Status Counters -->
       <aside
-        aria-label="Resumen de expedientes por estado"
+        aria-label="Resumen de proyectos por estado"
         class="hud-panel w-full p-4 sm:min-w-[17rem] lg:w-auto"
       >
         <dl class="space-y-2 font-mono text-xs tracking-[0.12em] uppercase tabular-nums">
@@ -81,14 +82,14 @@ const formatCount = (value: number) => String(value).padStart(2, '0');
 
     <!-- Filter Toolbar -->
     <section
-      aria-label="Filtros del archivo"
+      aria-label="Filtros de proyectos"
       class="border border-[var(--accent-brass-dim)] bg-surface/90 p-3 sm:px-4"
     >
       <div class="flex flex-wrap items-center gap-2.5">
         <div role="group" aria-labelledby="filter-status-label" class="flex flex-wrap items-center gap-2">
           <span
             id="filter-status-label"
-            class="mr-1 font-mono text-[10px] tracking-[0.14em] text-muted uppercase"
+            class="mr-1 font-mono text-xs tracking-[0.14em] text-muted uppercase"
           >
             Estado:
           </span>
@@ -120,7 +121,7 @@ const formatCount = (value: number) => String(value).padStart(2, '0');
         <div role="group" aria-labelledby="filter-tech-label" class="flex flex-wrap items-center gap-2">
           <span
             id="filter-tech-label"
-            class="mr-1 font-mono text-[10px] tracking-[0.14em] text-muted uppercase"
+            class="mr-1 font-mono text-xs tracking-[0.14em] text-muted uppercase"
           >
             Stack:
           </span>
@@ -140,7 +141,7 @@ const formatCount = (value: number) => String(value).padStart(2, '0');
           type="button"
           data-filter-reset
           hidden
-          class="bevel-action bevel-action--subtle ml-auto !px-3 !text-[11px]"
+          class="bevel-action bevel-action--subtle ml-auto !px-3 !text-xs"
         >
           Limpiar filtros
         </button>
@@ -148,9 +149,9 @@ const formatCount = (value: number) => String(value).padStart(2, '0');
     </section>
 
     <!-- Live region for screen readers + subtle status readout -->
-    <div class="flex items-center justify-between gap-4 font-mono text-[11px] tracking-[0.12em] text-muted uppercase">
+    <div class="flex items-center justify-between gap-4 font-mono text-xs tracking-[0.12em] text-muted uppercase">
       <p data-archive-count aria-live="polite" aria-atomic="true">
-        Mostrando {counts.total} de {counts.total} expedientes.
+        Mostrando {counts.total} de {counts.total} proyectos.
       </p>
     </div>
 
@@ -164,11 +165,11 @@ const formatCount = (value: number) => String(value).padStart(2, '0');
       >
         <table class="archive-table" role="table">
           <caption id="archive-table-caption" class="visually-hidden">
-            Registro técnico de expedientes
+            Lista de proyectos
           </caption>
           <thead role="rowgroup">
             <tr role="row">
-              <th scope="col" role="columnheader">Código</th>
+              <th scope="col" role="columnheader">N.º</th>
               <th scope="col" role="columnheader">Proyecto</th>
               <th scope="col" role="columnheader">Resumen técnico</th>
               <th scope="col" role="columnheader">Tecnologías</th>
@@ -190,7 +191,7 @@ const formatCount = (value: number) => String(value).padStart(2, '0');
                   class="archive-row"
                 >
                   <th scope="row" role="rowheader" class="archive-cell-code">
-                    {project.code}
+                    {projectNumber(project)}
                   </th>
                   <td role="cell" data-label="Proyecto" class="archive-cell-title">
                     {project.title}
@@ -204,7 +205,7 @@ const formatCount = (value: number) => String(value).padStart(2, '0');
                   <td role="cell" data-label="Estado" class="archive-cell-status">
                     <span
                       class:list={[
-                        'clip-bevel-sm inline-flex items-center border px-2.5 py-0.5 font-mono text-[10px] tracking-[0.12em] uppercase',
+                        'clip-bevel-sm inline-flex items-center border px-2.5 py-0.5 font-mono text-xs tracking-[0.12em] uppercase',
                         statusBadgeClass(project.status),
                       ]}
                     >
@@ -216,9 +217,9 @@ const formatCount = (value: number) => String(value).padStart(2, '0');
                       href={detailHref}
                       class="inline-flex min-h-9 pointer-coarse:min-h-11 items-center gap-1.5 font-mono text-xs tracking-[0.12em] text-cyan uppercase transition-colors hover:text-bone"
                     >
-                      <span>Abrir</span>
+                      <span>Ver proyecto</span>
                       <span aria-hidden="true">→</span>
-                      <span class="visually-hidden"> expediente de {project.title}</span>
+                      <span class="visually-hidden"> de {project.title}</span>
                     </a>
                   </td>
                 </tr>
@@ -229,7 +230,7 @@ const formatCount = (value: number) => String(value).padStart(2, '0');
               <td role="cell" colspan="6" class="px-6 py-10 text-center">
                 <div class="mx-auto flex max-w-md flex-col items-center gap-4">
                   <p class="font-mono text-xs tracking-[0.12em] text-muted uppercase">
-                    No hay expedientes que coincidan con la combinación de filtros seleccionada.
+                    No hay proyectos que coincidan con la combinación de filtros seleccionada.
                   </p>
                   <button
                     type="button"

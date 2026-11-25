@@ -5,8 +5,8 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 ---
 
 <BaseLayout
-  title="404 — Expediente no encontrado"
-  description="La ruta solicitada no corresponde a ningún expediente registrado en el archivo técnico."
+  title="404 — Página no encontrada"
+  description="Esta página no existe."
   footerActionHref={withBase('/')}
   footerActionLabel="Volver al inicio"
 >
@@ -14,16 +14,16 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     <div class="hud-panel space-y-7 p-6 sm:p-10">
       <div class="space-y-3">
         <p class="font-mono text-xs tracking-[0.16em] text-cyan uppercase">
-          Error de sistema // Código 404
+          Error 404
         </p>
         <h1
           id="error-404-title"
           class="font-display text-[clamp(1.85rem,1.35rem+2vw,2.75rem)] tracking-[0.06em] text-bone uppercase"
         >
-          Expediente no encontrado
+          Página no encontrada
         </h1>
         <p class="max-w-[54ch] text-base leading-relaxed text-muted sm:text-lg">
-          La ruta solicitada no corresponde a ningún registro activo o fue reubicada dentro del archivo técnico.
+          Esta página no existe o cambió de dirección. Puedes volver al inicio o ver los proyectos.
         </p>
       </div>
 
@@ -33,8 +33,8 @@ import BaseLayout from '../layouts/BaseLayout.astro';
           <dd class="text-cyan tabular-nums">404_NOT_FOUND</dd>
         </div>
         <div class="space-y-1">
-          <dt class="text-muted">Registro</dt>
-          <dd class="text-bone">No indexado</dd>
+          <dt class="text-muted">Página</dt>
+          <dd class="text-bone">No existe</dd>
         </div>
         <div class="space-y-1">
           <dt class="text-muted">Recuperación</dt>
@@ -47,7 +47,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
           <span>Volver al inicio</span>
         </a>
         <a href={withBase('/proyectos')} class="bevel-action bevel-action--cyan">
-          <span>Explorar expedientes</span>
+          <span>Ver proyectos</span>
         </a>
       </div>
     </div>

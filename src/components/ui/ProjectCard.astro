@@ -1,6 +1,6 @@
 ---
 import { withBase } from '../../lib/url';
-import type { Project } from '../../data/projects';
+import { projectNumber, type Project } from '../../data/projects';
 import { statusBadgeClass } from '../../lib/projects/status';
 
 export interface Props {
@@ -10,7 +10,7 @@ export interface Props {
 
 const { project, index } = Astro.props;
 
-const orderLabel = String(index + 1).padStart(2, '0');
+const orderLabel = projectNumber(project);
 const detailHref = withBase(`/proyectos/${project.slug}`);
 const verificationHref = withBase(`/proyectos/${project.slug}#pruebas`);
 const visibleTechnologies = project.technologies.slice(0, 3);
@@ -117,11 +117,11 @@ const primaryMetric = project.metrics[0];
       <div class="space-y-2.5">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <span class="font-mono text-xs tracking-[0.14em] text-cyan uppercase tabular-nums">
-            {orderLabel} // {project.code}
+            Proyecto {orderLabel}
           </span>
           <span
             class:list={[
-              'clip-bevel-sm border px-2.5 py-0.5 font-mono text-[10px] tracking-[0.12em] uppercase',
+              'clip-bevel-sm border px-2.5 py-0.5 font-mono text-xs tracking-[0.12em] uppercase',
               statusBadgeClass(project.status),
             ]}
           >
@@ -139,12 +139,12 @@ const primaryMetric = project.metrics[0];
 
         <ul role="list" class="tag-cloud pt-0.5">
           {primaryMetric && (
-            <li class="border border-cyan/50 bg-cyan/10 px-2 py-0.5 font-mono text-[10px] tracking-[0.1em] text-cyan uppercase tabular-nums">
+            <li class="border border-cyan/50 bg-cyan/10 px-2 py-0.5 font-mono text-xs tracking-[0.1em] text-cyan uppercase tabular-nums">
               {primaryMetric.label}: {primaryMetric.value}
             </li>
           )}
           {visibleTechnologies.map((tech) => (
-            <li class="border border-border-subtle bg-void/70 px-2 py-0.5 font-mono text-[10px] tracking-[0.1em] text-muted uppercase">
+            <li class="border border-border-subtle bg-void/70 px-2 py-0.5 font-mono text-xs tracking-[0.1em] text-muted uppercase">
               {tech}
             </li>
           ))}
@@ -152,11 +152,11 @@ const primaryMetric = project.metrics[0];
       </div>
 
       <div class="flex flex-wrap items-center gap-2.5 pt-2">
-        <a href={detailHref} class="bevel-action bevel-action--brass !px-3.5 !text-[11px]">
-          Abrir expediente<span class="visually-hidden"> de {project.title}</span>
+        <a href={detailHref} class="bevel-action bevel-action--brass !px-3.5 !text-xs">
+          Ver proyecto<span class="visually-hidden"> de {project.title}</span>
         </a>
-        <a href={verificationHref} class="bevel-action bevel-action--subtle !px-3.5 !text-[11px]">
-          Pruebas<span class="visually-hidden"> de {project.title}</span>
+        <a href={verificationHref} class="bevel-action bevel-action--subtle !px-3.5 !text-xs">
+          Ver pruebas<span class="visually-hidden"> de {project.title}</span>
         </a>
       </div>
     </div>

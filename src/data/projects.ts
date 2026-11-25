@@ -227,6 +227,11 @@ export const BUILT_PROJECTS: readonly Project[] = PROJECTS.filter((project) => p
 /** Research-only projects, listed separately so they don't dilute the featured ones. */
 export const RESEARCH_PROJECTS: readonly Project[] = PROJECTS.filter((project) => project.status === RESEARCH_STATUS);
 
+/** Two-digit display number ("01", "02"…) by position in PROJECTS; replaces internal codes in the UI. */
+export function projectNumber(project: Project): string {
+  return String(PROJECTS.indexOf(project) + 1).padStart(2, '0');
+}
+
 export function getProjectBySlug(slug: string): Project | undefined {
   return PROJECTS.find((project) => project.slug === slug);
 }

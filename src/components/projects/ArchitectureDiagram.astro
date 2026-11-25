@@ -144,7 +144,7 @@ const DIAGRAMS: Record<string, DiagramSpec> = {
 };
 
 const spec = DIAGRAMS[project.slug] ?? {
-  heading: `Arquitectura // ${project.code}`,
+  heading: 'Arquitectura',
   subtitle: project.title,
   steps: project.technologies.slice(0, 4).map((tech, idx) => ({
     code: String(idx + 1).padStart(2, '0'),
@@ -170,7 +170,7 @@ const spec = DIAGRAMS[project.slug] ?? {
       >
         {spec.heading}
       </h2>
-      <p class="font-mono text-[11px] tracking-[0.1em] text-cyan/90 uppercase">
+      <p class="font-mono text-xs tracking-[0.1em] text-cyan/90 uppercase">
         {spec.subtitle}
       </p>
     </div>
@@ -193,7 +193,7 @@ const spec = DIAGRAMS[project.slug] ?? {
               <div class="mb-3 flex items-center justify-between gap-2">
                 <span
                   class:list={[
-                    'font-mono text-[11px] tracking-[0.14em] uppercase tabular-nums',
+                    'font-mono text-xs tracking-[0.14em] uppercase tabular-nums',
                     isBrass ? 'text-brass' : 'text-cyan',
                   ]}
                 >
@@ -212,7 +212,7 @@ const spec = DIAGRAMS[project.slug] ?? {
                 <p class="font-display text-base tracking-[0.04em] text-bone uppercase">
                   {step.title}
                 </p>
-                <ul role="list" class="space-y-1 font-mono text-[11px] leading-relaxed text-muted">
+                <ul role="list" class="space-y-1 font-mono text-xs leading-relaxed text-muted">
                   {step.lines.map((line) => (
                     <li>{line}</li>
                   ))}

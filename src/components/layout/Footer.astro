@@ -9,7 +9,7 @@ export interface Props {
 
 const {
   actionHref = withBase('/proyectos'),
-  actionLabel = 'Explorar expedientes',
+  actionLabel = 'Ver proyectos',
 } = Astro.props;
 
 const year = new Date().getFullYear();
@@ -67,8 +67,8 @@ const year = new Date().getFullYear();
             </li>
           </ul>
         </nav>
-        <p class="font-mono text-[11px] tracking-[0.12em] text-muted uppercase">
-          © {year} {PROFILE.name} · Archivo Técnico
+        <p class="font-mono text-xs tracking-[0.12em] text-muted uppercase">
+          © {year} {PROFILE.name} · Portafolio
         </p>
       </div>
     </div>
@@ -76,7 +76,7 @@ const year = new Date().getFullYear();
 
   <!-- Bottom HUD telemetry strip -->
   <div class="border-t border-border-subtle/80 bg-surface/60">
-    <div class="mx-auto flex w-full max-w-[1200px] flex-wrap items-center justify-between gap-2 px-4 py-2 font-mono text-[11px] tracking-[0.12em] text-muted uppercase sm:px-6">
+    <div class="mx-auto flex w-full max-w-[1200px] flex-wrap items-center justify-between gap-2 px-4 py-2 font-mono text-xs tracking-[0.12em] text-muted uppercase sm:px-6">
       <span class="tabular-nums">MODO: STATIC SSG · ASTRO</span>
       <span class="inline-flex items-center gap-2 tabular-nums">
         <span>AUDIO:</span>

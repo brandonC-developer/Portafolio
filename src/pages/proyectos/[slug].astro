@@ -5,6 +5,7 @@ import ArchitectureDiagram from '../../components/projects/ArchitectureDiagram.a
 import {
   PROJECTS,
   getNextProject,
+  projectNumber,
   type Project,
 } from '../../data/projects';
 import { statusBadgeClass } from '../../lib/projects/status';
@@ -34,12 +35,12 @@ const sectionLinks = [
 ---
 
 <BaseLayout
-  title={`${project.code} — ${project.title}`}
+  title={project.title}
   description={project.summary}
   ogType="article"
   backHref={withBase('/proyectos')}
   backLabel="Volver al índice"
-  dossierCode={project.code}
+  dossierCode={projectNumber(project)}
   footerActionHref={withBase(`/proyectos/${nextProject.slug}`)}
   footerActionLabel={`Siguiente proyecto → (${nextProject.title})`}
 >
@@ -48,7 +49,7 @@ const sectionLinks = [
     <header class="space-y-5">
       <div class="flex flex-wrap items-center gap-3">
         <span class="clip-bevel-sm border border-cyan/70 bg-cyan/10 px-3 py-1 font-mono text-xs tracking-[0.14em] text-cyan uppercase tabular-nums">
-          {project.code}
+          Proyecto {projectNumber(project)}
         </span>
         <span
           class:list={[
@@ -106,7 +107,7 @@ const sectionLinks = [
     <div class="grid grid-cols-1 items-start gap-8 lg:grid-cols-[minmax(0,0.68fr)_minmax(0,1fr)_minmax(0,1.08fr)] lg:gap-8">
       <!-- Column 1: Sticky Anchor Navigation + Metrics HUD Card -->
       <aside class="space-y-6 lg:sticky lg:top-24">
-        <nav aria-label="Índice del expediente" data-dossier-nav class="dossier-nav">
+        <nav aria-label="Índice del proyecto" data-dossier-nav class="dossier-nav">
           <ul role="list" class="space-y-1.5 border-l border-border-subtle">
             {sectionLinks.map((item) => (
               <li>
@@ -183,7 +184,7 @@ const sectionLinks = [
             <h2 class="font-display text-xl tracking-[0.06em] text-bone uppercase">
               04 / Pruebas
             </h2>
-            <p class="font-mono text-[11px] tracking-[0.14em] text-cyan uppercase">
+            <p class="font-mono text-xs tracking-[0.14em] text-cyan uppercase">
               Verificado y pendiente
             </p>
           </div>
