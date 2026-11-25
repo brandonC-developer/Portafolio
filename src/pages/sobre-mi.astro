@@ -48,6 +48,7 @@ const timeline = [
 ] as const;
 
 const principles = [
+  'Desarrollo dirigido con agentes de IA y verificación independiente',
   'Reglas de negocio documentadas y verificables',
   'Pruebas de mutación (Stryker) y basadas en propiedades',
   'Monolito modular con fronteras validadas (dependency-cruiser)',
@@ -56,27 +57,27 @@ const principles = [
 
 const stackGroups = [
   {
-    discipline: 'Backend & Integraciones',
-    items: ['Node.js 24', 'TypeScript', 'Python / Django', 'APIs REST', 'XML / XAdES-EPES', 'Hacienda v4.4'],
+    discipline: 'Tecnologías de trabajo',
+    items: ['Node.js', 'TypeScript', 'React', 'Next.js', 'MySQL', 'Redis', 'Google Maps API', 'Medusa.js', 'WooCommerce', 'Git / Docker'],
   },
   {
-    discipline: 'Frontend & Móvil',
-    items: ['React', 'Next.js', 'Google Maps API', 'Kotlin / Compose', 'OpenCV', 'Tesseract OCR'],
+    discipline: 'Desarrollo con agentes de IA',
+    items: ['Claude Code', 'Cursor', 'Antigravity', 'Agentes de investigación', 'Agentes de revisión', 'Agentes de verificación', 'Agent skills'],
   },
   {
-    discipline: 'Datos & Comercio',
-    items: ['PostgreSQL', 'MySQL', 'Redis', 'Medusa.js', 'WooCommerce', 'Astro SSG'],
+    discipline: 'Proyectos dirigidos con IA',
+    items: ['Python / Django', 'PostgreSQL', 'Kotlin / Android', 'OpenCV', 'Tesseract OCR', 'XML / XSD', 'XAdES-EPES', 'Stryker', 'dependency-cruiser'],
   },
   {
-    discipline: 'Calidad & Herramientas',
-    items: ['Stryker Mutación', 'Property Testing', 'dependency-cruiser', 'Git / Docker', 'Claude Code', 'Elicitación'],
+    discipline: 'Análisis',
+    items: ['Elicitación de requisitos', 'Ingeniería inversa de reglas', 'Casos de uso'],
   },
 ] as const;
 ---
 
 <BaseLayout
   title="Sobre mí"
-  description="Dossier personal y perfil de ingeniería: trayectoria profesional, principios de arquitectura, stack principal y versión imprimible."
+  description="Brandon Cárdenas Estrada, Backend & Full-Stack Developer: trayectoria, forma de trabajo con agentes de IA, tecnologías y hoja de vida imprimible."
   footerActionHref={withBase('/')}
   footerActionLabel="← Volver al índice"
 >
@@ -84,7 +85,7 @@ const stackGroups = [
     <!-- Print-only document header -->
     <div class="hidden border-b border-border-subtle pb-4 print:block">
       <p class="font-mono text-xs tracking-[0.14em] uppercase">
-        Archivo Técnico · Dossier Personal / Hoja de Vida
+        Hoja de vida
       </p>
     </div>
 
@@ -96,7 +97,7 @@ const stackGroups = [
       <div class="min-w-0 space-y-5">
         <div class="space-y-2">
           <p class="font-mono text-xs tracking-[0.16em] text-cyan uppercase">
-            Dossier personal // Brandon Cárdenas Estrada
+            Sobre mí // Brandon Cárdenas Estrada
           </p>
           <h1
             id="sobre-mi-title"
@@ -107,7 +108,7 @@ const stackGroups = [
         </div>
 
         <p class="max-w-[56ch] text-base leading-relaxed text-muted sm:text-lg">
-          Desarrollador Backend & Full-Stack (Node.js, TypeScript, Python/Django) con experiencia en producción en tobipets.com, sistemas con reglas de negocio documentadas y pruebas exigentes.
+          Backend & Full-Stack Developer (Node.js, TypeScript) en tobipets.com. Dirijo el desarrollo con agentes de IA: diseño la metodología y los agentes de investigación, revisión y verificación, y compruebo cada resultado. Estudiante de Ingeniería Informática (UNED).
         </p>
 
         <div class="no-print flex flex-wrap items-center gap-4 pt-1">
@@ -124,7 +125,7 @@ const stackGroups = [
             </a>
           )}
           <a href={withBase('/proyectos')} class="bevel-action bevel-action--cyan">
-            <span>Explorar expedientes</span>
+            <span>Ver proyectos</span>
           </a>
         </div>
       </div>
@@ -209,7 +210,7 @@ const stackGroups = [
                 id="principios-heading"
                 class="font-display text-[clamp(1.2rem,1rem+0.8vw,1.5rem)] tracking-[0.06em] text-bone uppercase"
               >
-                <span class="text-muted">02 //</span> Principios de arquitectura
+                <span class="text-muted">02 //</span> Principios de trabajo
               </h2>
             </div>
 
@@ -230,7 +231,7 @@ const stackGroups = [
             id="stack-heading"
             class="font-display text-[clamp(1.2rem,1rem+0.8vw,1.5rem)] tracking-[0.06em] text-bone uppercase"
           >
-            <span class="text-muted">03 //</span> Stack principal
+            <span class="text-muted">03 //</span> Tecnologías
           </h2>
 
           <div class="space-y-4">
