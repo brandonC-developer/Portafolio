@@ -29,11 +29,9 @@ const nextProject = getNextProject(project.slug);
 
 const hasMedia = Boolean(project.clip || (project.gallery && project.gallery.length > 0));
 
-// Section numbers are derived from the visible sections, so adding one never desyncs the index.
 const sectionDefs = [
   { id: 'problema', title: 'Problema' },
   { id: 'solucion', title: 'Solución' },
-  ...(hasMedia ? [{ id: 'evidencia-visual', title: 'En imágenes' }] : []),
   { id: 'metodologia', title: 'Cómo guié a los agentes' },
   { id: 'decisiones', title: 'Decisiones clave' },
   { id: 'pruebas', title: 'Pruebas' },
@@ -41,7 +39,6 @@ const sectionDefs = [
 ];
 const pad = (n: number) => String(n).padStart(2, '0');
 const num = (id: string) => pad(sectionDefs.findIndex((section) => section.id === id) + 1);
-const sectionLinks = sectionDefs.map((section, idx) => ({ id: section.id, label: `${pad(idx + 1)} / ${section.title}` }));
 ---
 
 <BaseLayout
@@ -108,49 +105,21 @@ const sectionLinks = sectionDefs.map((section, idx) => ({ id: section.id, label:
           </p>
         </div>
       </div>
+
+      <!-- Project Media / Gallery (Immediately below categories) -->
+      {hasMedia && (
+        <section aria-label="Galería y evidencia visual del proyecto" class="pt-2">
+          <ProjectMedia gallery={project.gallery} clip={project.clip} />
+        </section>
+      )}
     </header>
 
     <!-- Architecture Blueprint Diagram -->
     <ArchitectureDiagram project={project} />
 
-    <!-- 3-Column Dossier Body (1 column on mobile) -->
-    <div class="grid grid-cols-1 items-start gap-8 lg:grid-cols-[minmax(0,0.68fr)_minmax(0,1fr)_minmax(0,1.08fr)] lg:gap-8">
-      <!-- Column 1: Sticky Anchor Navigation + Metrics HUD Card -->
-      <aside class="space-y-6 lg:sticky lg:top-24">
-        <nav aria-label="Índice del proyecto" data-dossier-nav class="dossier-nav">
-          <ul role="list" class="space-y-1.5 border-l border-border-subtle">
-            {sectionLinks.map((item) => (
-              <li>
-                <a
-                  href={`#${item.id}`}
-                  class="dossier-nav-link block border-l-2 border-transparent py-1.5 pl-3.5 font-mono text-xs tracking-[0.12em] text-muted uppercase transition-colors hover:text-bone"
-                >
-                  {item.label}
-                </a>
-              </li>
-            ))}
-          </ul>
-        </nav>
-
-        <section aria-labelledby="dossier-metrics-title" class="hud-panel p-4">
-          <h2
-            id="dossier-metrics-title"
-            class="mb-3 border-b border-[var(--accent-brass-dim)] pb-2 font-mono text-xs tracking-[0.14em] text-brass uppercase"
-          >
-            Métricas y alcance
-          </h2>
-          <dl class="space-y-2.5 font-mono text-xs tracking-[0.1em] uppercase tabular-nums">
-            {project.metrics.map((metric) => (
-              <div class="flex items-baseline justify-between gap-3 border-b border-border-subtle/50 pb-1.5 last:border-b-0 last:pb-0">
-                <dt class="text-muted">{metric.label}:</dt>
-                <dd class="text-right text-bone">{metric.value}</dd>
-              </div>
-            ))}
-          </dl>
-        </section>
-      </aside>
-
-      <!-- Column 2: Problema, Solución, En imágenes (optional), Metodología -->
+    <!-- 2-Column Dossier Body (1 column on mobile) -->
+    <div class="grid grid-cols-1 items-start gap-8 lg:grid-cols-2 lg:gap-10">
+      <!-- Column 1: Problema, Solución, Metodología -->
       <div class="space-y-8">
         <section id="problema" tabindex="-1" class="scroll-mt-24 space-y-3 focus:outline-none">
           <h2 class="font-display text-xl tracking-[0.06em] text-bone uppercase">
@@ -169,15 +138,6 @@ const sectionLinks = sectionDefs.map((section, idx) => ({ id: section.id, label:
             {project.solution}
           </p>
         </section>
-
-        {hasMedia && (
-          <section id="evidencia-visual" tabindex="-1" class="scroll-mt-24 space-y-3 border-t border-border-subtle pt-6 focus:outline-none">
-            <h2 class="font-display text-xl tracking-[0.06em] text-bone uppercase">
-              {num('evidencia-visual')} / En imágenes
-            </h2>
-            <ProjectMedia gallery={project.gallery} clip={project.clip} />
-          </section>
-        )}
 
         <section id="metodologia" tabindex="-1" class="scroll-mt-24 space-y-3 border-t border-border-subtle pt-6 focus:outline-none">
           <h2 class="font-display text-xl tracking-[0.06em] text-bone uppercase">
@@ -266,33 +226,4 @@ const sectionLinks = sectionDefs.map((section, idx) => ({ id: section.id, label:
       </div>
     </div>
   </article>
-
-  <script>
-    import { initDossierScrollspy } from '../../lib/projects/scrollspy';
-
-    initDossierScrollspy();
-    document.addEventListener('astro:page-load', () => {
-      initDossierScrollspy();
-    });
-  </script>
 </BaseLayout>
-
-<style>
-  .dossier-nav {
-    scroll-target-group: auto;
-  }
-
-  /* Combine native :target-current with IntersectionObserver .target-current fallback */
-  .dossier-nav-link:is(:target-current, .target-current) {
-    color: var(--accent-cyan);
-    border-left-color: var(--accent-cyan);
-    font-weight: 600;
-  }
-
-  @media (forced-colors: active) {
-    .dossier-nav-link:is(:target-current, .target-current) {
-      color: Highlight;
-      border-left-color: Highlight;
-    }
-  }
-</style>

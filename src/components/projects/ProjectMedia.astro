@@ -38,24 +38,35 @@ const poster = clip ? await getImage({ src: clip.poster, width: 720, format: 'we
   )}
 
   {gallery.length > 0 && (
-    <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+    <div
+      class:list={[
+        'grid grid-cols-1 gap-4',
+        gallery.length > 1 ? 'sm:grid-cols-2' : 'max-w-4xl',
+      ]}
+    >
       {gallery.map((image) => (
         <figure class="space-y-2">
           <div
             class:list={[
-              'flex justify-center border border-border-subtle bg-void/70 p-2',
-              image.device === 'phone' && 'py-3',
+              'flex justify-center border border-border-subtle bg-void/70 p-2 sm:p-3',
+              image.device === 'phone' && 'py-4',
             ]}
           >
             <Image
               src={image.src}
               alt={image.alt}
-              widths={image.device === 'phone' ? [260, 390] : [480, 720, 960]}
-              sizes={image.device === 'phone' ? '260px' : '(min-width: 640px) 420px, 100vw'}
+              widths={image.device === 'phone' ? [260, 390] : [480, 720, 1080, 1440]}
+              sizes={
+                image.device === 'phone'
+                  ? '260px'
+                  : gallery.length > 1
+                    ? '(min-width: 640px) 50vw, 100vw'
+                    : '(min-width: 1024px) 960px, 100vw'
+              }
               class:list={[
                 image.device === 'phone'
                   ? 'max-h-[520px] w-auto rounded-[1.1rem] border-[5px] border-[#1c2327]'
-                  : 'h-auto w-full',
+                  : 'h-auto w-full object-contain',
               ]}
             />
           </div>
