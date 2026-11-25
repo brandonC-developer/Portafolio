@@ -1,6 +1,8 @@
 import type { ImageMetadata } from 'astro';
 import facturacionModulos from '../assets/projects/facturacion-electronica-cr/modulos.svg';
 import sicopEstados from '../assets/projects/sicop-it/estados.svg';
+import apartSemana from '../assets/projects/app-apart/semana.png';
+import apartCalendario from '../assets/projects/app-apart/calendario.png';
 
 export type ProjectStatus =
   | 'En desarrollo'
@@ -231,6 +233,26 @@ export const PROJECTS: readonly Project[] = [
       { label: 'CONEXIÓN', value: 'Funciona sin Internet' },
       { label: 'AVISOS', value: '3, 2, 1 y 0 días antes' },
       { label: 'PARTES', value: 'Android + web' },
+    ],
+    cover: {
+      src: apartSemana,
+      alt: 'Pantalla Semana de la app Android en modo avión: cobros del 23 al 29 de noviembre, Apartamento 1 por 225 000 colones el miércoles 25, Apartamento 2 por 210 000 colones el viernes 27 y un total de 435 000 colones.',
+      caption: 'Cobros de la semana, sin Internet (modo avión). Datos de ejemplo.',
+      device: 'phone',
+    },
+    gallery: [
+      {
+        src: apartSemana,
+        alt: 'Pantalla Semana de la app Android en modo avión: cobros del 23 al 29 de noviembre, Apartamento 1 por 225 000 colones el miércoles 25, Apartamento 2 por 210 000 colones el viernes 27 y un total de 435 000 colones.',
+        caption: 'Cobros de la semana, sin Internet (modo avión). Datos de ejemplo.',
+        device: 'phone',
+      },
+      {
+        src: apartCalendario,
+        alt: 'Pantalla Calendario de la app Android: noviembre de 2026 con los días de cobro 25, 27 y 30 marcados y el detalle del cobro del día seleccionado.',
+        caption: 'Calendario con los días de cobro marcados. Datos de ejemplo.',
+        device: 'phone',
+      },
     ],
     methodology: {
       approach:
