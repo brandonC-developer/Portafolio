@@ -1,4 +1,5 @@
 import type { ImageMetadata } from 'astro';
+import facturacionModulos from '../assets/projects/facturacion-electronica-cr/modulos.svg';
 
 export type ProjectStatus =
   | 'En desarrollo'
@@ -145,6 +146,18 @@ export const PROJECTS: readonly Project[] = [
       { label: 'FIRMA', value: 'XAdES-EPES' },
       { label: 'DECISIONES', value: '29 ADR documentados' },
       { label: 'DATOS', value: 'PostgreSQL 18' },
+    ],
+    cover: {
+      src: facturacionModulos,
+      alt: 'Grafo de dependencias entre los nueve módulos del sistema de facturación, generado con dependency-cruiser: entradas, cola y archivo dependen de firma, hacienda, persistencia y xml, que a su vez dependen de dominio y config; cero violaciones de frontera.',
+      caption: 'Generado del código actual con dependency-cruiser el 25 de noviembre de 2026.',
+    },
+    gallery: [
+      {
+        src: facturacionModulos,
+        alt: 'Grafo de dependencias entre los nueve módulos del sistema de facturación, generado con dependency-cruiser: entradas, cola y archivo dependen de firma, hacienda, persistencia y xml, que a su vez dependen de dominio y config; cero violaciones de frontera.',
+        caption: 'Generado del código actual con dependency-cruiser el 25 de noviembre de 2026.',
+      },
     ],
     methodology: {
       approach:
