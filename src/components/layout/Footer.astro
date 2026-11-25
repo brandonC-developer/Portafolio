@@ -2,15 +2,21 @@
 import { withBase } from '../../lib/url';
 import { PROFILE } from '../../data/profile';
 import { cvHref } from '../../lib/cv';
+import { langOf } from '../../i18n/lang';
+import { t } from '../../i18n/ui';
+import { path } from '../../i18n/routes';
 export interface Props {
   actionHref?: string;
   actionLabel?: string;
 }
 
 
+const lang = langOf(Astro);
+const tr = t(lang);
+const cv = cvHref(lang);
 const {
-  actionHref = withBase('/proyectos'),
-  actionLabel = 'Ver proyectos',
+  actionHref = path(lang, 'projects'),
+  actionLabel = tr('cta.viewProjects'),
 } = Astro.props;
 
 const year = new Date().getFullYear();
@@ -36,14 +42,14 @@ const year = new Date().getFullYear();
       </div>
 
       <div class="flex flex-col items-start gap-2 sm:items-end">
-        <nav aria-label="Enlaces externos">
+        <nav aria-label={tr('footer.external')}>
           <ul class="flex flex-wrap items-center gap-6 font-mono text-xs tracking-[0.14em] uppercase">
             <li>
               <a
                 href={`mailto:${PROFILE.email}`}
                 class="inline-flex min-h-9 items-center text-muted transition-colors hover:text-cyan"
               >
-                Email
+                {tr('footer.email')}
               </a>
             </li>
             <li>
@@ -56,10 +62,10 @@ const year = new Date().getFullYear();
                 GitHub
               </a>
             </li>
-            {cvHref && (
+            {cv && (
               <li>
-                <a href={cvHref} download class="inline-flex min-h-9 items-center text-brass transition-colors hover:text-cyan">
-                  CV (PDF)
+                <a href={cv} download class="inline-flex min-h-9 items-center text-brass transition-colors hover:text-cyan">
+                  {tr('footer.cv')}
                 </a>
               </li>
             )}
@@ -75,17 +81,17 @@ const year = new Date().getFullYear();
             </li>
           </ul>
         </nav>
-        <p class="text-sm text-bone/90">Disponible: {PROFILE.availability}</p>
+        <p class="text-sm text-bone/90">{tr('footer.available', { availability: PROFILE.availability[lang] })}</p>
         <div class="flex flex-wrap items-center gap-4 font-mono text-xs tracking-[0.12em] text-muted uppercase">
-          <span>© {year} {PROFILE.name} · Portafolio</span>
+          <span>© {year} {PROFILE.name} · {tr('footer.portfolio')}</span>
           <button
             type="button"
             data-audio-toggle
             aria-pressed="false"
-            aria-label="Alternar sonidos de la interfaz"
+            aria-label={tr('footer.soundAria')}
             class="inline-flex min-h-9 pointer-coarse:min-h-11 cursor-pointer items-center gap-2 text-muted transition-colors hover:text-bone"
           >
-            <span>Sonido:</span>
+            <span>{tr('footer.sound')}</span>
             <span data-audio-state class="text-bone">OFF</span>
             <span aria-hidden="true" data-audio-dot class="inline-block h-2 w-2 rounded-full border border-muted bg-muted/60 transition-colors" />
           </button>

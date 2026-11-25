@@ -1,23 +1,25 @@
 ---
 import { withBase } from '../../lib/url';
+import { langOf } from '../../i18n/lang';
+import { t } from '../../i18n/ui';
+import { path } from '../../i18n/routes';
 
-const specs = [
-  {
-    discipline: 'Producción',
-    primary: 'NODE.JS / TYPESCRIPT / REACT / NEXT.JS',
-    secondary: 'MYSQL / REDIS / MEDUSA.JS / GOOGLE MAPS',
-  },
-  {
-    discipline: 'Desarrollo con IA',
-    primary: 'CLAUDE CODE / CURSOR / ANTIGRAVITY',
-    secondary: 'AGENTES DE INVESTIGACIÓN · REVISIÓN · VERIFICACIÓN',
-  },
-  {
-    discipline: 'Proyectos dirigidos con IA',
-    primary: 'PYTHON / DJANGO / POSTGRESQL / KOTLIN',
-    secondary: 'STRYKER / DEPENDENCY-CRUISER / XSD / XADES-EPES',
-  },
-] as const;
+const lang = langOf(Astro);
+const tr = t(lang);
+
+const SPECS = {
+  es: [
+    { discipline: 'Producción', primary: 'NODE.JS / TYPESCRIPT / REACT / NEXT.JS', secondary: 'MYSQL / REDIS / MEDUSA.JS / GOOGLE MAPS' },
+    { discipline: 'Desarrollo con IA', primary: 'CLAUDE CODE / CURSOR / ANTIGRAVITY', secondary: 'AGENTES DE INVESTIGACIÓN · REVISIÓN · VERIFICACIÓN' },
+    { discipline: 'Proyectos dirigidos con IA', primary: 'PYTHON / DJANGO / POSTGRESQL / KOTLIN', secondary: 'STRYKER / DEPENDENCY-CRUISER / XSD / XADES-EPES' },
+  ],
+  en: [
+    { discipline: 'Production', primary: 'NODE.JS / TYPESCRIPT / REACT / NEXT.JS', secondary: 'MYSQL / REDIS / MEDUSA.JS / GOOGLE MAPS' },
+    { discipline: 'AI-driven development', primary: 'CLAUDE CODE / CURSOR / ANTIGRAVITY', secondary: 'RESEARCH · REVIEW · VERIFICATION AGENTS' },
+    { discipline: 'AI-directed projects', primary: 'PYTHON / DJANGO / POSTGRESQL / KOTLIN', secondary: 'STRYKER / DEPENDENCY-CRUISER / XSD / XADES-EPES' },
+  ],
+} as const;
+const specs = SPECS[lang];
 ---
 
 <section class="grid grid-cols-1 items-start gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] lg:gap-12">
@@ -25,25 +27,22 @@ const specs = [
   <div class="min-w-0 space-y-5">
     <div class="space-y-1">
       <p class="font-mono text-xs tracking-[0.16em] text-cyan uppercase">
-        Cómo trabajo
+        {tr('about.label')}
       </p>
       <h2 class="font-display text-[clamp(1.35rem,1.05rem+1.2vw,1.85rem)] tracking-[0.05em] text-bone uppercase">
-        Sobre mí y capacidades
+        {tr('about.title')}
       </h2>
     </div>
 
     <div class="max-w-[58ch] space-y-4 text-base leading-relaxed text-muted">
       <p>
-        Dirijo el desarrollo con <strong class="font-medium text-bone">agentes de IA</strong>: diseño la metodología
-        y los agentes de investigación, revisión y verificación, y compruebo cada resultado con pruebas reales.
-        Cada proyecto separa con transparencia qué está <strong class="font-medium text-bone">verificado</strong>
-        y qué sigue pendiente.
+        {tr('about.p1.a')} <strong class="font-medium text-bone">{tr('about.p1.agents')}</strong>{tr('about.p1.b')} <strong class="font-medium text-bone">{tr('about.p1.verified')}</strong> {tr('about.p1.c')}
       </p>
     </div>
 
     <div class="pt-1">
-      <a href={withBase('/sobre-mi')} class="bevel-action bevel-action--subtle">
-        <span>Ver trayectoria</span>
+      <a href={path(lang, 'about')} class="bevel-action bevel-action--subtle">
+        <span>{tr('about.more')}</span>
         <span aria-hidden="true">→</span>
       </a>
     </div>
@@ -53,7 +52,7 @@ const specs = [
   <div class="hud-panel min-w-0">
     <table class="w-full border-collapse text-left">
       <caption class="border-b border-[var(--accent-brass-dim)] px-5 py-3 text-left font-mono text-xs tracking-[0.16em] text-brass uppercase">
-        Especificación técnica
+        {tr('about.specCaption')}
       </caption>
       <tbody class="divide-y divide-[var(--accent-brass-dim)]">
         {specs.map((row) => (

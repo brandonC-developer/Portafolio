@@ -4,8 +4,9 @@ export const PROFILE = {
   linkedin: 'https://www.linkedin.com/in/brandon-cardenas-estrada',
   github: 'https://github.com/brandonC-developer',
   /** Same wording as the CV. */
-  availability: 'Presencial en Cartago · Híbrido en el GAM · Remoto',
+  availability: {
+    es: 'Presencial en Cartago · Híbrido en el GAM · Remoto',
+    en: 'On-site in Cartago · Hybrid in the GAM (San José metro area) · Remote',
+  },
   employer: { name: 'tobipets.com', url: 'https://tobipets.com' },
-  /** Drop the PDF at this path inside `public/` and the download buttons appear. */
-  cvFile: '/cv-brandon-cardenas-estrada.pdf',
 } as const;

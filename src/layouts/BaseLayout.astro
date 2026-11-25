@@ -11,6 +11,9 @@ import { withBase } from '../lib/url';
 import Header from '../components/layout/Header.astro';
 import Footer from '../components/layout/Footer.astro';
 import NoiseOverlay from '../components/ui/NoiseOverlay.astro';
+import { langOf } from '../i18n/lang';
+import { t } from '../i18n/ui';
+import { path, alternate, type RouteKey } from '../i18n/routes';
 
 export interface Props {
   title: string;
@@ -21,18 +24,35 @@ export interface Props {
   dossierCode?: string;
   footerActionHref?: string;
   footerActionLabel?: string;
+  /** Route of this page, used for hreflang and the language switcher. Omit on pages without a twin (404). */
+  route?: { key: RouteKey; slug?: string };
 }
 
 const {
   title,
-  description = 'Portafolio de arquitectura de software, sistemas offline-first y aplicaciones estáticas de alto rendimiento.',
+  description,
   ogType = 'website',
   backHref,
   backLabel,
   dossierCode,
   footerActionHref,
   footerActionLabel,
+  route,
 } = Astro.props;
+
+const lang = langOf(Astro);
+const tr = t(lang);
+const pageDescription = description ?? tr('meta.defaultDescription');
+const self = route ? path(lang, route.key, route.slug) : undefined;
+const other = route ? alternate(lang, route.key, route.slug) : alternate(lang, 'home');
+const hrefOf = (p: string) => new URL(p, Astro.site ?? 'https://brandonc-developer.github.io').href;
+const alternates = route && self
+  ? [
+      { hreflang: lang, href: hrefOf(self) },
+      { hreflang: other.lang, href: hrefOf(other.href) },
+      { hreflang: 'x-default', href: hrefOf(lang === 'es' ? self : other.href) },
+    ]
+  : [];
 
 const siteName = 'Brandon Cárdenas Estrada';
 const fullTitle = title.includes(siteName) ? title : `${title} | ${siteName}`;
@@ -42,39 +62,40 @@ const ogImageUrl = new URL(withBase('/og.png'), siteOrigin).href;
 ---
 
 <!doctype html>
-<html lang="es">
+<html lang={lang}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="generator" content={Astro.generator} />
     <title>{fullTitle}</title>
-    <meta name="description" content={description} />
+    <meta name="description" content={pageDescription} />
     <link rel="canonical" href={canonicalUrl.href} />
+    {alternates.map((alt) => <link rel="alternate" hreflang={alt.hreflang} href={alt.href} />)}
     <link rel="icon" type="image/svg+xml" href={withBase('/favicon.svg')} />
     <meta name="theme-color" content="#0B0E11" />
 
     <!-- Static Open Graph Metadata -->
     <meta property="og:type" content={ogType} />
-    <meta property="og:locale" content="es_CR" />
+    <meta property="og:locale" content={lang === 'en' ? 'en_US' : 'es_CR'} />
     <meta property="og:site_name" content={siteName} />
     <meta property="og:title" content={fullTitle} />
-    <meta property="og:description" content={description} />
+    <meta property="og:description" content={pageDescription} />
     <meta property="og:url" content={canonicalUrl.href} />
     <meta property="og:image" content={ogImageUrl} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Brandon Cárdenas Estrada — Backend & Full-Stack" />
+    <meta property="og:image:alt" content={tr('meta.ogImageAlt')} />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:image" content={ogImageUrl} />
     <meta name="twitter:title" content={fullTitle} />
-    <meta name="twitter:description" content={description} />
+    <meta name="twitter:description" content={pageDescription} />
 
     <ClientRouter />
   </head>
 
   <body class="relative flex min-h-dvh flex-col overflow-x-clip bg-void text-bone antialiased">
     <a href="#main-content" class="skip-link visually-hidden">
-      Saltar al contenido principal
+      {tr('a11y.skip')}
     </a>
 
     <NoiseOverlay />
@@ -83,6 +104,8 @@ const ogImageUrl = new URL(withBase('/og.png'), siteOrigin).href;
       backHref={backHref}
       backLabel={backLabel}
       dossierCode={dossierCode}
+      switchHref={other.href}
+      switchLang={other.lang}
     />
 
     <main id="main-content" tabindex="-1" class="mx-auto w-full max-w-[1200px] flex-1 px-4 py-8 sm:px-6 sm:py-12">

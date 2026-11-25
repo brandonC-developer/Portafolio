@@ -2,6 +2,8 @@
 import { Image, getImage } from 'astro:assets';
 import type { ProjectClip, ProjectImage } from '../../data/projects';
 import { withBase } from '../../lib/url';
+import { langOf } from '../../i18n/lang';
+import { t } from '../../i18n/ui';
 
 export interface Props {
   gallery?: readonly ProjectImage[];
@@ -9,6 +11,7 @@ export interface Props {
 }
 
 const { gallery = [], clip } = Astro.props;
+const tr = t(langOf(Astro));
 const poster = clip ? await getImage({ src: clip.poster, width: 720, format: 'webp' }) : undefined;
 // Full-size versions for the 'Ver en grande' link (non-phone images only).
 const fullSrc = await Promise.all(
@@ -81,7 +84,7 @@ const fullSrc = await Promise.all(
                 <>
                   {" "}
                   <a href={fullSrc[idx]} target="_blank" rel="noopener" class="text-cyan underline-offset-4 hover:underline">
-                    Ver en grande ↗<span class="visually-hidden"> (se abre en una pestaña nueva)</span>
+                    {tr('media.full')}<span class="visually-hidden">{tr('media.newTab')}</span>
                   </a>
                 </>
               )}

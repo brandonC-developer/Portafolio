@@ -1,7 +1,10 @@
 ---
 import { withBase } from '../../lib/url';
+import { langOf } from '../../i18n/lang';
+import { t } from '../../i18n/ui';
+import { path } from '../../i18n/routes';
 import { projectNumber, type Project } from '../../data/projects';
-import { statusBadgeClass } from '../../lib/projects/status';
+import { statusBadgeClass, statusLabel } from '../../lib/projects/status';
 import ProjectCover from './ProjectCover.astro';
 
 export interface Props {
@@ -12,8 +15,10 @@ export interface Props {
 const { project, index } = Astro.props;
 
 const orderLabel = projectNumber(project);
-const detailHref = withBase(`/proyectos/${project.slug}`);
-const verificationHref = withBase(`/proyectos/${project.slug}#pruebas`);
+const lang = langOf(Astro);
+const tr = t(lang);
+const detailHref = path(lang, 'project', project.slug);
+const verificationHref = `${detailHref}#pruebas`;
 const visibleTechnologies = project.technologies.slice(0, 3);
 const primaryMetric = project.metrics[0];
 ---
@@ -122,7 +127,7 @@ const primaryMetric = project.metrics[0];
       <div class="space-y-2.5">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <span class="font-mono text-xs tracking-[0.14em] text-cyan uppercase tabular-nums">
-            Proyecto {orderLabel}
+            {tr('header.project', { n: orderLabel })}
           </span>
           <span
             class:list={[
@@ -130,7 +135,7 @@ const primaryMetric = project.metrics[0];
               statusBadgeClass(project.status),
             ]}
           >
-            {project.status}
+            {statusLabel(project.status, lang)}
           </span>
         </div>
 
@@ -158,10 +163,10 @@ const primaryMetric = project.metrics[0];
 
       <div class="flex flex-wrap items-center gap-2.5 pt-2">
         <a href={detailHref} class="bevel-action bevel-action--brass !px-3.5 !text-xs">
-          Ver proyecto<span class="visually-hidden"> de {project.title}</span>
+          {tr('card.view')}<span class="visually-hidden">{tr('common.of', { title: project.title })}</span>
         </a>
         <a href={verificationHref} class="bevel-action bevel-action--subtle !px-3.5 !text-xs">
-          Ver pruebas<span class="visually-hidden"> de {project.title}</span>
+          {tr('card.tests')}<span class="visually-hidden">{tr('common.of', { title: project.title })}</span>
         </a>
       </div>
     </div>

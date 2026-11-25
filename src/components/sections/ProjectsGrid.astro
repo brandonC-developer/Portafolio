@@ -1,8 +1,13 @@
 ---
 import { withBase } from '../../lib/url';
+import { langOf } from '../../i18n/lang';
+import { t } from '../../i18n/ui';
+import { path } from '../../i18n/routes';
 import { BUILT_PROJECTS } from '../../data/projects';
 import ProjectCard from '../ui/ProjectCard.astro';
 
+const lang = langOf(Astro);
+const tr = t(lang);
 const rangeLabel = `01–${String(BUILT_PROJECTS.length).padStart(2, '0')}`;
 ---
 
@@ -10,18 +15,18 @@ const rangeLabel = `01–${String(BUILT_PROJECTS.length).padStart(2, '0')}`;
   <div class="flex flex-wrap items-end justify-between gap-4 border-b border-border-subtle/80 pb-3">
     <div class="space-y-1">
       <p class="font-mono text-xs tracking-[0.16em] text-cyan uppercase">
-        Proyectos con código // {rangeLabel}
+        {tr('grid.label', { range: rangeLabel })}
       </p>
       <h2 class="font-display text-[clamp(1.35rem,1.05rem+1.2vw,1.85rem)] tracking-[0.05em] text-bone uppercase">
-        Proyectos seleccionados
+        {tr('grid.title')}
       </h2>
     </div>
 
     <a
-      href={withBase('/proyectos')}
+      href={path(lang, 'projects')}
       class="inline-flex min-h-9 items-center gap-1.5 font-mono text-xs tracking-[0.14em] text-muted uppercase transition-colors hover:text-cyan"
     >
-      <span>Ver todos los proyectos</span>
+      <span>{tr('grid.all')}</span>
       <span aria-hidden="true">→</span>
     </a>
   </div>

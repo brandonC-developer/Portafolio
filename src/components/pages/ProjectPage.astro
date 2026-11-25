@@ -12,7 +12,9 @@ import {
   projectNumber,
   type Project,
 } from '../../data/projects';
-import { statusBadgeClass } from '../../lib/projects/status';
+import { statusBadgeClass, statusLabel } from '../../lib/projects/status';
+import { t } from '../../i18n/ui';
+import { path } from '../../i18n/routes';
 
 
 export interface Props {
@@ -22,17 +24,18 @@ export interface Props {
 
 const { project, lang } = Astro.props;
 const nextProject = getNextProject(project.slug);
+const tr = t(lang);
 
 
 const hasMedia = Boolean(project.clip || (project.gallery && project.gallery.length > 0));
 
 const sectionDefs = [
-  { id: 'problema', title: 'Problema' },
-  { id: 'solucion', title: 'Solución' },
-  { id: 'metodologia', title: 'Cómo guié a los agentes' },
-  { id: 'decisiones', title: 'Decisiones clave' },
-  { id: 'pruebas', title: 'Pruebas' },
-  { id: 'estado', title: 'Estado' },
+  { id: 'problema', title: tr('project.sec.problem') },
+  { id: 'solucion', title: tr('project.sec.solution') },
+  { id: 'metodologia', title: tr('project.sec.method') },
+  { id: 'decisiones', title: tr('project.sec.decisions') },
+  { id: 'pruebas', title: tr('project.sec.tests') },
+  { id: 'estado', title: tr('project.sec.status') },
 ];
 const pad = (n: number) => String(n).padStart(2, '0');
 const num = (id: string) => pad(sectionDefs.findIndex((section) => section.id === id) + 1);
@@ -43,18 +46,19 @@ const num = (id: string) => pad(sectionDefs.findIndex((section) => section.id ==
   title={project.title}
   description={project.summary}
   ogType="article"
-  backHref={withBase('/proyectos')}
-  backLabel="Todos los proyectos"
+  backHref={path(lang, 'projects')}
+  backLabel={tr('nav.allProjects')}
   dossierCode={projectNumber(project)}
-  footerActionHref={withBase(`/proyectos/${nextProject.slug}`)}
-  footerActionLabel={`Siguiente proyecto → (${nextProject.title})`}
+  footerActionHref={path(lang, 'project', nextProject.slug)}
+  footerActionLabel={tr('project.next', { title: nextProject.title })}
+  route={{ key: 'project', slug: project.slug }}
 >
   <article class="space-y-8 sm:space-y-10">
     <!-- Dossier Header -->
     <header class="space-y-5">
       <div class="flex flex-wrap items-center gap-3">
         <span class="clip-bevel-sm border border-cyan/70 bg-cyan/10 px-3 py-1 font-mono text-xs tracking-[0.14em] text-cyan uppercase tabular-nums">
-          Proyecto {projectNumber(project)}
+          {tr('header.project', { n: projectNumber(project) })}
         </span>
         <span
           class:list={[
@@ -62,7 +66,7 @@ const num = (id: string) => pad(sectionDefs.findIndex((section) => section.id ==
             statusBadgeClass(project.status),
           ]}
         >
-          {project.status}
+          {statusLabel(project.status, lang)}
         </span>
       </div>
 
@@ -93,11 +97,11 @@ const num = (id: string) => pad(sectionDefs.findIndex((section) => section.id ==
       <div class="border border-[var(--accent-brass-dim)] bg-surface/90 px-4 py-3 font-mono text-xs tracking-[0.1em] uppercase">
         <div class="flex flex-col gap-y-2">
           <p class="text-muted">
-            <span class="text-bone">Categorías:</span>{' '}
+            <span class="text-bone">{tr('project.categories')}</span>{' '}
             <span>{project.categories.join(' · ')}</span>
           </p>
           <p class="text-muted">
-            <span class="text-bone">Tecnologías:</span>{' '}
+            <span class="text-bone">{tr('project.technologies')}</span>{' '}
             <span class="text-cyan/95">{project.technologies.join(' · ')}</span>
           </p>
         </div>
@@ -108,7 +112,7 @@ const num = (id: string) => pad(sectionDefs.findIndex((section) => section.id ==
 
       <!-- Project Media / Gallery -->
       {hasMedia && (
-        <section aria-label="Galería y evidencia visual del proyecto" class="pt-2">
+        <section aria-label={tr('project.galleryAria')} class="pt-2">
           <ProjectMedia gallery={project.gallery} clip={project.clip} />
         </section>
       )}
@@ -123,7 +127,7 @@ const num = (id: string) => pad(sectionDefs.findIndex((section) => section.id ==
       <div class="space-y-8">
         <section id="problema" tabindex="-1" class="scroll-mt-24 space-y-3 focus:outline-none">
           <h2 class="font-display text-xl tracking-[0.06em] text-bone uppercase">
-            {num('problema')} / Problema
+            {num('problema')} / {tr('project.sec.problem')}
           </h2>
           <p class="text-base leading-relaxed text-bone/90">
             {project.problem}
@@ -132,7 +136,7 @@ const num = (id: string) => pad(sectionDefs.findIndex((section) => section.id ==
 
         <section id="solucion" tabindex="-1" class="scroll-mt-24 space-y-3 border-t border-border-subtle pt-6 focus:outline-none">
           <h2 class="font-display text-xl tracking-[0.06em] text-bone uppercase">
-            {num('solucion')} / Solución
+            {num('solucion')} / {tr('project.sec.solution')}
           </h2>
           <p class="text-base leading-relaxed text-bone/90">
             {project.solution}
@@ -141,7 +145,7 @@ const num = (id: string) => pad(sectionDefs.findIndex((section) => section.id ==
 
         <section id="metodologia" tabindex="-1" class="scroll-mt-24 space-y-3 border-t border-border-subtle pt-6 focus:outline-none">
           <h2 class="font-display text-xl tracking-[0.06em] text-bone uppercase">
-            {num('metodologia')} / Cómo guié a los agentes
+            {num('metodologia')} / {tr('project.sec.method')}
           </h2>
           <ProjectMethodology methodology={project.methodology} />
         </section>
@@ -151,7 +155,7 @@ const num = (id: string) => pad(sectionDefs.findIndex((section) => section.id ==
       <div class="space-y-8">
         <section id="decisiones" tabindex="-1" class="scroll-mt-24 space-y-3 focus:outline-none">
           <h2 class="font-display text-xl tracking-[0.06em] text-bone uppercase">
-            {num('decisiones')} / Decisiones clave
+            {num('decisiones')} / {tr('project.sec.decisions')}
           </h2>
           <ol role="list" class="space-y-2.5 text-base leading-relaxed text-bone/90">
             {project.keyDecisions.map((decision, idx) => (
@@ -168,10 +172,10 @@ const num = (id: string) => pad(sectionDefs.findIndex((section) => section.id ==
         <section id="pruebas" tabindex="-1" class="scroll-mt-24 space-y-3 border-t border-border-subtle pt-6 focus:outline-none">
           <div class="space-y-1">
             <h2 class="font-display text-xl tracking-[0.06em] text-bone uppercase">
-              {num('pruebas')} / Pruebas
+              {num('pruebas')} / {tr('project.sec.tests')}
             </h2>
             <p class="font-mono text-xs tracking-[0.14em] text-cyan uppercase">
-              Verificado y pendiente
+              {tr('project.testsSub')}
             </p>
           </div>
 
@@ -179,7 +183,7 @@ const num = (id: string) => pad(sectionDefs.findIndex((section) => section.id ==
             <!-- Verified block -->
             <div class="clip-bevel-sm border border-cyan/70 bg-surface p-4">
               <h3 class="mb-2.5 font-mono text-xs tracking-[0.14em] text-cyan uppercase">
-                Verificado
+                {tr('project.verified')}
               </h3>
               <ul role="list" class="space-y-2 text-sm leading-relaxed text-bone/90">
                 {project.verification.tested.map((item) => (
@@ -191,7 +195,7 @@ const num = (id: string) => pad(sectionDefs.findIndex((section) => section.id ==
             <!-- Not tested / pending block -->
             <div class="clip-bevel-sm border border-brass/75 bg-surface p-4">
               <h3 class="mb-2.5 font-mono text-xs tracking-[0.14em] text-brass uppercase">
-                Pendiente / No probado
+                {tr('project.pending')}
               </h3>
               <ul role="list" class="space-y-2 text-sm leading-relaxed text-bone/90">
                 {project.verification.notTested.map((item) => (
@@ -212,7 +216,7 @@ const num = (id: string) => pad(sectionDefs.findIndex((section) => section.id ==
 
         <section id="estado" tabindex="-1" class="scroll-mt-24 space-y-3 border-t border-border-subtle pt-6 focus:outline-none">
           <h2 class="font-display text-xl tracking-[0.06em] text-bone uppercase">
-            {num('estado')} / Estado y próximos pasos
+            {num('estado')} / {tr('project.sec.statusLong')}
           </h2>
           <p class="text-base leading-relaxed text-bone/90">
             {project.statusAndNextSteps}

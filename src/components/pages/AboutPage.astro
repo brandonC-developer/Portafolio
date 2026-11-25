@@ -3,8 +3,15 @@ import type { Lang } from '../../i18n/lang';
 import { withBase } from '../../lib/url';
 import { cvHref } from '../../lib/cv';
 import { PROFILE } from '../../data/profile';
+import { t } from '../../i18n/ui';
+import { path } from '../../i18n/routes';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 
+
+export interface Props { lang: Lang }
+const { lang } = Astro.props;
+const tr = t(lang);
+const cv = cvHref(lang);
 
 interface MetadataItem {
   label: string;
@@ -12,84 +19,95 @@ interface MetadataItem {
   active?: boolean;
 }
 
-const metadata: MetadataItem[] = [
-  { label: 'Nombre', value: 'Brandon Cárdenas Estrada' },
-  { label: 'Ubicación', value: 'Cartago, Costa Rica' },
-  { label: 'Enfoque', value: 'Backend & Full-Stack' },
-  { label: 'Idiomas', value: 'ES Nativo · EN Prof. · DE Elem.' },
-  { label: 'Disponibilidad', value: PROFILE.availability, active: true },
-];
+const CONTENT = {
+  es: {
+    metadata: [
+      { label: 'Nombre', value: 'Brandon Cárdenas Estrada' },
+      { label: 'Ubicación', value: 'Cartago, Costa Rica' },
+      { label: 'Enfoque', value: 'Backend & Full-Stack' },
+      { label: 'Idiomas', value: 'ES Nativo · EN Prof. · DE Elem.' },
+      { label: 'Disponibilidad', value: PROFILE.availability.es, active: true },
+    ],
+    timeline: [
+      {
+        period: 'Dic 2025 – Presente',
+        role: 'Full-Stack Developer — tobipets.com',
+        href: PROFILE.employer.url,
+        summary:
+          'Primer encargo: investigar herramientas de desarrollo con agentes de IA y diseñar el stack y la metodología del departamento de TI, con lo que empezó el uso de agentes en el equipo. Desarrollo con Node.js, TypeScript, React, Next.js, MySQL y Redis usando agentes de IA y reviso cada cambio antes de integrarlo: sistema mascota–hogar, mapa de pedidos en Google Maps y migración de WooCommerce a Medusa.',
+      },
+      { period: 'May 2026 – Dic 2028 (En curso)', role: 'Bachillerato en Ingeniería Informática — UNED', summary: 'Formación universitaria en ingeniería de software, arquitectura de sistemas y fundamentos computacionales.' },
+      { period: 'Abr 2022 – Dic 2026', role: 'Diplomado en TI — Colegio Universitario de Cartago (CUC)', summary: 'Desarrollo de software, bases de datos relacionales y administración de tecnologías de la información.' },
+      { period: 'Base previa', role: 'Ingeniería Electrónica (no concluida) — TEC', summary: 'Fundamentos de electrónica y diseño de placas de circuito impreso (PCB).' },
+    ],
+    principles: [
+      'Desarrollo dirigido con agentes de IA y verificación independiente',
+      'Reglas de negocio documentadas y verificables',
+      'Pruebas de mutación (Stryker) y basadas en propiedades',
+      'Monolito modular con fronteras validadas (dependency-cruiser)',
+      'Elicitación de requisitos e ingeniería inversa documentada',
+    ],
+    stackGroups: [
+      { discipline: 'Tecnologías de trabajo', items: ['Node.js', 'TypeScript', 'React', 'Next.js', 'MySQL', 'Redis', 'Google Maps API', 'Medusa.js', 'WooCommerce', 'Git / Docker'] },
+      { discipline: 'Desarrollo con agentes de IA', items: ['Claude Code', 'Cursor', 'Antigravity', 'Agentes de investigación', 'Agentes de revisión', 'Agentes de verificación', 'Agent skills'] },
+      { discipline: 'Proyectos dirigidos con IA', items: ['Python / Django', 'PostgreSQL', 'Kotlin / Android', 'OpenCV', 'Tesseract OCR', 'XML / XSD', 'XAdES-EPES', 'Stryker', 'dependency-cruiser'] },
+      { discipline: 'Análisis', items: ['Elicitación de requisitos', 'Ingeniería inversa de reglas', 'Casos de uso'] },
+    ],
+  },
+  en: {
+    metadata: [
+      { label: 'Name', value: 'Brandon Cárdenas Estrada' },
+      { label: 'Location', value: 'Cartago, Costa Rica' },
+      { label: 'Focus', value: 'Backend & Full-Stack' },
+      { label: 'Languages', value: 'ES Native · EN Professional · DE Basic' },
+      { label: 'Availability', value: PROFILE.availability.en, active: true },
+    ],
+    timeline: [
+      {
+        period: 'Dec 2025 – Present',
+        role: 'Full-Stack Developer — tobipets.com',
+        href: PROFILE.employer.url,
+        summary:
+          'First assignment: research AI-agent development tools and design the IT department\'s agent stack and method, which is how the team started using agents. I build with Node.js, TypeScript, React, Next.js, MySQL and Redis using AI agents and review every change before it is merged: the pet–household system, the Google Maps order view and the WooCommerce to Medusa migration.',
+      },
+      { period: 'May 2026 – Dec 2028 (in progress)', role: 'B.Sc. in Computer Engineering — UNED', summary: 'University studies in software engineering, systems architecture and computing fundamentals.' },
+      { period: 'Apr 2022 – Dec 2026', role: 'IT Associate Degree — Colegio Universitario de Cartago (CUC)', summary: 'Software development, relational databases and IT administration.' },
+      { period: 'Earlier', role: 'Electronics Engineering (not completed) — TEC', summary: 'Electronics fundamentals and printed circuit board (PCB) design.' },
+    ],
+    principles: [
+      'Development directed through AI agents, with independent verification',
+      'Business rules documented and verifiable',
+      'Mutation testing (Stryker) and property-based testing',
+      'Modular monolith with validated module boundaries (dependency-cruiser)',
+      'Requirements elicitation and documented reverse engineering',
+    ],
+    stackGroups: [
+      { discipline: 'Day-to-day technologies', items: ['Node.js', 'TypeScript', 'React', 'Next.js', 'MySQL', 'Redis', 'Google Maps API', 'Medusa.js', 'WooCommerce', 'Git / Docker'] },
+      { discipline: 'Development with AI agents', items: ['Claude Code', 'Cursor', 'Antigravity', 'Research agents', 'Review agents', 'Verification agents', 'Agent skills'] },
+      { discipline: 'AI-directed projects', items: ['Python / Django', 'PostgreSQL', 'Kotlin / Android', 'OpenCV', 'Tesseract OCR', 'XML / XSD', 'XAdES-EPES', 'Stryker', 'dependency-cruiser'] },
+      { discipline: 'Analysis', items: ['Requirements elicitation', 'Business-rule reverse engineering', 'Use cases'] },
+    ],
+  },
+} as const;
 
-const timeline = [
-  {
-    period: 'Dic 2025 – Presente',
-    role: 'Full-Stack Developer — tobipets.com',
-    href: PROFILE.employer.url,
-    summary:
-      'Primer encargo: investigar herramientas de desarrollo con agentes de IA y diseñar el stack y la metodología del departamento de TI, con lo que empezó el uso de agentes en el equipo. Desarrollo con Node.js, TypeScript, React, Next.js, MySQL y Redis usando agentes de IA y reviso cada cambio antes de integrarlo: sistema mascota–hogar, mapa de pedidos en Google Maps y migración de WooCommerce a Medusa.',
-  },
-  {
-    period: 'May 2026 – Dic 2028 (En curso)',
-    role: 'Bachillerato en Ingeniería Informática — UNED',
-    summary:
-      'Formación universitaria en ingeniería de software, arquitectura de sistemas y fundamentos computacionales.',
-  },
-  {
-    period: 'Abr 2022 – Dic 2026',
-    role: 'Diplomado en TI — Colegio Universitario de Cartago (CUC)',
-    summary:
-      'Desarrollo de software, bases de datos relacionales y administración de tecnologías de la información.',
-  },
-  {
-    period: 'Base previa',
-    role: 'Ingeniería Electrónica (no concluida) — TEC',
-    summary:
-      'Fundamentos de electrónica y diseño de placas de circuito impreso (PCB).',
-  },
-] as const;
-
-const principles = [
-  'Desarrollo dirigido con agentes de IA y verificación independiente',
-  'Reglas de negocio documentadas y verificables',
-  'Pruebas de mutación (Stryker) y basadas en propiedades',
-  'Monolito modular con fronteras validadas (dependency-cruiser)',
-  'Elicitación de requisitos e ingeniería inversa documentada',
-] as const;
-
-const stackGroups = [
-  {
-    discipline: 'Tecnologías de trabajo',
-    items: ['Node.js', 'TypeScript', 'React', 'Next.js', 'MySQL', 'Redis', 'Google Maps API', 'Medusa.js', 'WooCommerce', 'Git / Docker'],
-  },
-  {
-    discipline: 'Desarrollo con agentes de IA',
-    items: ['Claude Code', 'Cursor', 'Antigravity', 'Agentes de investigación', 'Agentes de revisión', 'Agentes de verificación', 'Agent skills'],
-  },
-  {
-    discipline: 'Proyectos dirigidos con IA',
-    items: ['Python / Django', 'PostgreSQL', 'Kotlin / Android', 'OpenCV', 'Tesseract OCR', 'XML / XSD', 'XAdES-EPES', 'Stryker', 'dependency-cruiser'],
-  },
-  {
-    discipline: 'Análisis',
-    items: ['Elicitación de requisitos', 'Ingeniería inversa de reglas', 'Casos de uso'],
-  },
-] as const;
-
-export interface Props { lang: Lang }
-const { lang } = Astro.props;
+const metadata: readonly MetadataItem[] = CONTENT[lang].metadata;
+const timeline = CONTENT[lang].timeline;
+const principles = CONTENT[lang].principles;
+const stackGroups = CONTENT[lang].stackGroups;
 ---
 
 <BaseLayout
-  title="Sobre mí"
-  description="Brandon Cárdenas Estrada, Backend & Full-Stack Developer: trayectoria, forma de trabajo con agentes de IA, tecnologías y hoja de vida imprimible."
-  footerActionHref={withBase('/')}
-  footerActionLabel="← Volver al índice"
+  title={tr('about.page.title')}
+  description={tr('about.page.description')}
+  footerActionHref={path(lang, 'home')}
+  footerActionLabel={tr('about.page.back')}
+  route={{ key: 'about' }}
 >
   <div class="space-y-12 sm:space-y-16">
     <!-- Print-only document header -->
     <div class="hidden border-b border-border-subtle pb-4 print:block">
       <p class="font-mono text-xs tracking-[0.14em] uppercase">
-        Hoja de vida
+        {tr('about.page.print')}
       </p>
     </div>
 
@@ -101,18 +119,18 @@ const { lang } = Astro.props;
       <div class="min-w-0 space-y-5">
         <div class="space-y-2">
           <p class="font-mono text-xs tracking-[0.16em] text-cyan uppercase">
-            Sobre mí // Brandon Cárdenas Estrada
+            {tr('about.page.eyebrow')}
           </p>
           <h1
             id="sobre-mi-title"
             class="font-display text-[clamp(2rem,1.4rem+2.5vw,3.5rem)] tracking-[0.06em] text-bone uppercase"
           >
-            Sobre mí
+            {tr('about.page.h1')}
           </h1>
         </div>
 
         <p class="max-w-[56ch] text-base leading-relaxed text-muted sm:text-lg">
-          Backend & Full-Stack Developer (Node.js, TypeScript) en tobipets.com. Dirijo el desarrollo con agentes de IA: diseño la metodología y los agentes de investigación, revisión y verificación, y compruebo cada resultado. Estudiante de Ingeniería Informática (UNED).
+          {tr('about.page.intro')}
         </p>
 
         <div class="no-print flex flex-wrap items-center gap-4 pt-1">
@@ -121,24 +139,24 @@ const { lang } = Astro.props;
             data-print-dossier
             class="bevel-action bevel-action--brass cursor-pointer"
           >
-            <span>Imprimir / Guardar PDF</span>
+            <span>{tr('about.page.printBtn')}</span>
           </button>
-          {cvHref && (
-            <a href={cvHref} download class="bevel-action bevel-action--brass">
-              <span>Descargar CV (PDF)</span>
+          {cv && (
+            <a href={cv} download class="bevel-action bevel-action--brass">
+              <span>{tr('cta.downloadCvPdf')}</span>
             </a>
           )}
-          <a href={withBase('/proyectos')} class="bevel-action bevel-action--cyan">
-            <span>Ver proyectos</span>
+          <a href={path(lang, 'projects')} class="bevel-action bevel-action--cyan">
+            <span>{tr('cta.viewProjects')}</span>
           </a>
           <a href="#contacto" class="bevel-action bevel-action--subtle">
-            <span>Contactar</span>
+            <span>{tr('cta.contact')}</span>
           </a>
         </div>
       </div>
 
       <!-- Right HUD metadata card -->
-      <aside aria-label="Metadatos del perfil" class="hud-panel print-avoid-break min-w-0">
+      <aside aria-label={tr('about.page.metaAria')} class="hud-panel print-avoid-break min-w-0">
         <dl class="divide-y divide-[var(--accent-brass-dim)]">
           {metadata.map((item) => (
             <div class="flex flex-wrap items-center justify-between gap-2 px-5 py-4 font-mono text-xs tracking-[0.12em] uppercase">
@@ -166,7 +184,7 @@ const { lang } = Astro.props;
           id="trayectoria-heading"
           class="font-display text-[clamp(1.25rem,1.05rem+0.9vw,1.65rem)] tracking-[0.06em] text-bone uppercase"
         >
-          <span class="text-muted">01 //</span> Trayectoria
+          <span class="text-muted">01 //</span> {tr('about.page.timeline')}
         </h2>
 
         <ol class="relative ml-2.5 space-y-8 border-l border-[var(--accent-brass-dim)] pl-7 print:border-border-subtle">
@@ -217,7 +235,7 @@ const { lang } = Astro.props;
                 id="principios-heading"
                 class="font-display text-[clamp(1.2rem,1rem+0.8vw,1.5rem)] tracking-[0.06em] text-bone uppercase"
               >
-                <span class="text-muted">02 //</span> Principios de trabajo
+                <span class="text-muted">02 //</span> {tr('about.page.principles')}
               </h2>
             </div>
 
@@ -238,7 +256,7 @@ const { lang } = Astro.props;
             id="stack-heading"
             class="font-display text-[clamp(1.2rem,1rem+0.8vw,1.5rem)] tracking-[0.06em] text-bone uppercase"
           >
-            <span class="text-muted">03 //</span> Tecnologías
+            <span class="text-muted">03 //</span> {tr('about.page.tech')}
           </h2>
 
           <div class="space-y-4">

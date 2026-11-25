@@ -151,10 +151,12 @@ export function initArchiveFilters(root: Document | HTMLElement = document): voi
     }
 
     if (liveCount) {
+      const empty = liveCount.dataset.msgEmpty ?? '';
+      const count = liveCount.dataset.msgCount ?? '';
       liveCount.textContent =
         visibleCount === 0
-          ? 'Ningún proyecto coincide con los filtros activos.'
-          : `Mostrando ${visibleCount} de ${rows.length} proyectos.`;
+          ? empty
+          : count.replace('{visible}', String(visibleCount)).replace('{total}', String(rows.length));
     }
 
     if (shouldSyncUrl) {

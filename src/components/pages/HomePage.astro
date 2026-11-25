@@ -1,5 +1,7 @@
 ---
 import type { Lang } from '../../i18n/lang';
+import { t } from '../../i18n/ui';
+import { path } from '../../i18n/routes';
 import { withBase } from '../../lib/url';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Hero from '../../components/sections/Hero.astro';
@@ -11,13 +13,15 @@ import HowIWork from '../../components/sections/HowIWork.astro';
 
 export interface Props { lang: Lang }
 const { lang } = Astro.props;
+const tr = t(lang);
 ---
 
 <BaseLayout
-  title="Inicio"
-  description="Portafolio de Brandon Cárdenas Estrada, Backend & Full-Stack Developer (Node.js, TypeScript). Proyectos desarrollados con agentes de IA y verificados con pruebas."
-  footerActionHref={withBase('/proyectos')}
-  footerActionLabel="Ver proyectos"
+  title={tr('home.title')}
+  description={tr('home.description')}
+  footerActionHref={path(lang, 'projects')}
+  footerActionLabel={tr('cta.viewProjects')}
+  route={{ key: 'home' }}
 >
   <div class="space-y-16 sm:space-y-20 lg:space-y-24">
     <Hero />

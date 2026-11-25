@@ -1,17 +1,33 @@
 ---
-const steps = [
-  { name: 'Especificar antes de programar', detail: 'requisitos con ID, criterios de aceptación y decisiones en ADR.' },
-  { name: 'Investigar con fuentes leídas', detail: 'un agente investigador propone opciones y yo decido.' },
-  { name: 'Implementar por tareas con pruebas primero', detail: 'los agentes ejecutan un plan pequeño y comprobable.' },
-  { name: 'Verificar de forma independiente', detail: 'un agente revisor de solo lectura, CI que bloquea y pruebas de mutación.' },
-] as const;
+import { langOf } from '../../i18n/lang';
+import { t } from '../../i18n/ui';
+import { path } from '../../i18n/routes';
+
+const lang = langOf(Astro);
+const tr = t(lang);
+
+const STEPS = {
+  es: [
+    { name: 'Especificar antes de programar', detail: 'requisitos con ID, criterios de aceptación y decisiones en ADR.' },
+    { name: 'Investigar con fuentes leídas', detail: 'un agente investigador propone opciones y yo decido.' },
+    { name: 'Implementar por tareas con pruebas primero', detail: 'los agentes ejecutan un plan pequeño y comprobable.' },
+    { name: 'Verificar de forma independiente', detail: 'un agente revisor de solo lectura, CI que bloquea y pruebas de mutación.' },
+  ],
+  en: [
+    { name: 'Specify before coding', detail: 'requirements with IDs, acceptance criteria and decisions recorded as ADRs.' },
+    { name: 'Research with sources actually read', detail: 'a research agent proposes options and I decide.' },
+    { name: 'Build task by task, tests first', detail: 'the agents execute a small, verifiable plan.' },
+    { name: 'Verify independently', detail: 'a read-only reviewer agent, blocking CI and mutation testing.' },
+  ],
+} as const;
+const steps = STEPS[lang];
 ---
 
 <section aria-labelledby="how-heading" class="space-y-5">
   <div class="space-y-1">
-    <p class="font-mono text-xs tracking-[0.16em] text-cyan uppercase">Cómo trabajo</p>
+    <p class="font-mono text-xs tracking-[0.16em] text-cyan uppercase">{tr('how.label')}</p>
     <h2 id="how-heading" class="font-display text-[clamp(1.35rem,1.05rem+1.2vw,1.85rem)] tracking-[0.05em] text-bone uppercase">
-      Dirijo el desarrollo con agentes de IA
+      {tr('how.title')}
     </h2>
   </div>
 
@@ -27,6 +43,6 @@ const steps = [
   </ol>
 
   <p class="max-w-[70ch] text-sm leading-relaxed text-muted sm:text-base">
-    En mis proyectos el código lo escriben agentes de IA; cada ficha explica cómo los guié y qué está verificado.
+    {tr('how.closing')}
   </p>
 </section>

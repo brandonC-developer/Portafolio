@@ -1,13 +1,28 @@
 ---
 import { withBase } from '../../lib/url';
 import { PROFILE } from '../../data/profile';
+import { langOf } from '../../i18n/lang';
+import { t } from '../../i18n/ui';
+import { path } from '../../i18n/routes';
 
-const highlights = [
+const lang = langOf(Astro);
+const tr = t(lang);
+
+const HIGHLIGHTS = {
+  es: [
   'Primer encargo: investigué herramientas de desarrollo con agentes de IA (Cursor, Antigravity, Claude Code) y diseñé el stack y la metodología del departamento de TI; con eso empezó el uso de agentes en el equipo.',
   'Sistema que vincula cada mascota con su hogar en la cuenta del cliente, para decidir con datos de cada usuario y sus mascotas.',
   'Rediseño del mapa de Google Maps para gestionar los pedidos sobre la dirección de entrega.',
   'Migración de WooCommerce a Medusa: reglas de negocio extraídas por ingeniería inversa y documentadas como casos de uso.',
-] as const;
+  ],
+  en: [
+    'First assignment: I researched AI-agent development tools (Cursor, Antigravity, Claude Code) and designed the IT department\'s agent stack and method; that is how the team started using agents.',
+    'A system that links each pet to its household in the customer account, so decisions are based on each user\'s and pet\'s data.',
+    'Redesigned the Google Maps view to manage orders directly on the delivery address.',
+    'WooCommerce to Medusa migration: business rules extracted by reverse engineering and documented as use cases.',
+  ],
+} as const;
+const highlights = HIGHLIGHTS[lang];
 
 const stack = ['Node.js', 'TypeScript', 'React', 'Next.js', 'MySQL', 'Redis', 'Medusa.js'] as const;
 ---
@@ -16,7 +31,7 @@ const stack = ['Node.js', 'TypeScript', 'React', 'Next.js', 'MySQL', 'Redis', 'M
   <div class="flex flex-col gap-5 lg:flex-row lg:items-start lg:justify-between lg:gap-10">
     <div class="min-w-0 space-y-2 lg:max-w-sm">
       <p class="font-mono text-xs tracking-[0.16em] text-cyan uppercase">
-        Experiencia // Dic 2025 – Presente
+        {tr('exp.label')}
       </p>
       <h2
         id="experience-heading"
@@ -45,10 +60,10 @@ const stack = ['Node.js', 'TypeScript', 'React', 'Next.js', 'MySQL', 'Redis', 'M
 
       <div class="pt-1">
         <a
-          href={withBase('/sobre-mi')}
+          href={path(lang, 'about')}
           class="inline-flex min-h-9 pointer-coarse:min-h-11 items-center gap-1.5 font-mono text-xs tracking-[0.14em] text-cyan uppercase transition-colors hover:text-bone"
         >
-          <span>Ver trayectoria y formación completa</span>
+          <span>{tr('exp.more')}</span>
           <span aria-hidden="true">→</span>
         </a>
       </div>

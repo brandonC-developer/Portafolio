@@ -1,18 +1,24 @@
 ---
 import { withBase } from '../../lib/url';
+import { langOf } from '../../i18n/lang';
+import { t } from '../../i18n/ui';
+import { path } from '../../i18n/routes';
 import { RESEARCH_PROJECTS } from '../../data/projects';
 import ProjectCover from '../ui/ProjectCover.astro';
+
+const lang = langOf(Astro);
+const tr = t(lang);
 ---
 
 {RESEARCH_PROJECTS.length > 0 && (
   <section aria-labelledby="research-heading" class="space-y-4">
     <div class="space-y-1 border-b border-border-subtle/80 pb-3">
-      <p class="font-mono text-xs tracking-[0.16em] text-cyan uppercase">En investigación</p>
+      <p class="font-mono text-xs tracking-[0.16em] text-cyan uppercase">{tr('research.label')}</p>
       <h2
         id="research-heading"
         class="font-display text-[clamp(1.15rem,1rem+0.6vw,1.4rem)] tracking-[0.05em] text-bone uppercase"
       >
-        Proyectos en fase de investigación
+        {tr('research.title')}
       </h2>
     </div>
 
@@ -36,10 +42,10 @@ import ProjectCover from '../ui/ProjectCover.astro';
               )}
             </div>
             <a
-              href={withBase(`/proyectos/${project.slug}`)}
+              href={path(lang, 'project', project.slug)}
               class="bevel-action bevel-action--subtle shrink-0 self-start sm:self-center"
             >
-              Ver investigación<span class="visually-hidden"> de {project.title}</span>
+              {tr('research.see')}<span class="visually-hidden">{tr('common.of', { title: project.title })}</span>
             </a>
           </li>
         );

@@ -1,13 +1,22 @@
 ---
 import { withBase } from '../../lib/url';
 import { cvHref } from '../../lib/cv';
+import { langOf, type Lang } from '../../i18n/lang';
+import { t } from '../../i18n/ui';
+import { path } from '../../i18n/routes';
 export interface Props {
   backHref?: string;
   backLabel?: string;
   dossierCode?: string;
+  /** Equivalent page in the other language (language switcher). */
+  switchHref: string;
+  switchLang: Lang;
 }
 
-const { backHref, backLabel = 'Todos los proyectos', dossierCode } = Astro.props;
+const lang = langOf(Astro);
+const tr = t(lang);
+const cv = cvHref(lang);
+const { backHref, backLabel = tr('nav.allProjects'), dossierCode, switchHref, switchLang } = Astro.props;
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 
@@ -21,9 +30,9 @@ const isActive = (targetPath: string) => {
 };
 
 const navItems = [
-  { label: 'Inicio', href: withBase('/'), match: '/' },
-  { label: 'Proyectos', href: withBase('/proyectos'), match: '/proyectos' },
-  { label: 'Sobre mí', href: withBase('/sobre-mi'), match: '/sobre-mi' },
+  { label: tr('nav.home'), href: path(lang, 'home'), match: lang === 'en' ? '/en' : '/' },
+  { label: tr('nav.projects'), href: path(lang, 'projects'), match: lang === 'en' ? '/en/projects' : '/proyectos' },
+  { label: tr('nav.about'), href: path(lang, 'about'), match: lang === 'en' ? '/en/about' : '/sobre-mi' },
 ];
 ---
 
@@ -32,8 +41,8 @@ const navItems = [
     <!-- Left: Monogram + optional back button -->
     <div class="flex items-center gap-3">
       <a
-        href={withBase('/')}
-        aria-label="Inicio"
+        href={path(lang, 'home')}
+        aria-label={tr('nav.home')}
         class="inline-flex h-10 w-10 items-center justify-center text-brass transition-colors hover:text-cyan"
       >
         <svg
@@ -75,11 +84,11 @@ const navItems = [
     {dossierCode ? (
       <div class="order-3 flex w-full justify-center sm:order-none sm:w-auto">
         <span class="clip-bevel-sm border border-cyan/70 bg-cyan/10 px-4 py-1.5 font-mono text-xs tracking-[0.14em] text-cyan uppercase">
-          Proyecto {dossierCode}
+          {tr('header.project', { n: dossierCode })}
         </span>
       </div>
     ) : (
-      <nav aria-label="Principal" class="order-3 w-full sm:order-none sm:w-auto">
+      <nav aria-label={tr('nav.main')} class="order-3 w-full sm:order-none sm:w-auto">
         <ul class="flex items-center justify-center gap-5 sm:gap-8">
           {navItems.map((item) => {
             const active = isActive(item.match);
@@ -105,11 +114,20 @@ const navItems = [
     )}
 
     <!-- Right: primary call to action (CV when the PDF exists, otherwise contact) -->
-    <div class="flex items-center">
-      {cvHref ? (
-        <a href={cvHref} download class="bevel-action bevel-action--brass">Descargar CV</a>
+    <div class="flex items-center gap-3">
+      <a
+        href={switchHref}
+        hreflang={switchLang}
+        lang={switchLang}
+        aria-label={tr('lang.switchAria')}
+        class="inline-flex min-h-9 pointer-coarse:min-h-11 items-center px-1 font-mono text-xs tracking-[0.14em] text-muted uppercase transition-colors hover:text-cyan"
+      >
+        {switchLang.toUpperCase()}
+      </a>
+      {cv ? (
+        <a href={cv} download class="bevel-action bevel-action--brass">{tr('cta.downloadCv')}</a>
       ) : (
-        <a href="#contacto" class="bevel-action bevel-action--subtle">Contactar</a>
+        <a href="#contacto" class="bevel-action bevel-action--subtle">{tr('cta.contact')}</a>
       )}
     </div>
   </div>

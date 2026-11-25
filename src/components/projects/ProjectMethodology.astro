@@ -1,17 +1,20 @@
 ---
 import type { ProjectMethodology } from '../../data/projects';
+import { langOf } from '../../i18n/lang';
+import { t } from '../../i18n/ui';
 
 export interface Props {
   methodology: ProjectMethodology;
 }
 
 const { methodology } = Astro.props;
+const tr = t(langOf(Astro));
 
 
 const KIND_LABEL: Record<ProjectMethodology['agents'][number]['kind'], string> = {
-  agente: 'Agente',
-  skill: 'Skill',
-  regla: 'Regla',
+  agente: tr('method.kind.agente'),
+  skill: tr('method.kind.skill'),
+  regla: tr('method.kind.regla'),
 };
 ---
 
@@ -21,7 +24,7 @@ const KIND_LABEL: Record<ProjectMethodology['agents'][number]['kind'], string> =
   </div>
 
   <div class="space-y-2.5">
-    <h3 class="font-mono text-xs tracking-[0.14em] text-cyan uppercase">Proceso</h3>
+    <h3 class="font-mono text-xs tracking-[0.14em] text-cyan uppercase">{tr('method.process')}</h3>
     <ol role="list" class="space-y-2.5 text-sm leading-relaxed text-bone/90">
       {methodology.steps.map((step, idx) => (
         <li class="flex items-start gap-2.5">
@@ -33,7 +36,7 @@ const KIND_LABEL: Record<ProjectMethodology['agents'][number]['kind'], string> =
   </div>
 
   <div class="border border-border-subtle bg-surface p-4 space-y-2.5">
-    <h3 class="font-mono text-xs tracking-[0.14em] text-brass uppercase">Agentes, skills y reglas</h3>
+    <h3 class="font-mono text-xs tracking-[0.14em] text-brass uppercase">{tr('method.agents')}</h3>
     <ul role="list" class="space-y-2.5 text-sm leading-relaxed text-bone/90">
       {methodology.agents.map((agent) => (
         <li>
@@ -48,7 +51,7 @@ const KIND_LABEL: Record<ProjectMethodology['agents'][number]['kind'], string> =
   </div>
 
   <div class="space-y-2.5">
-    <h3 class="font-mono text-xs tracking-[0.14em] text-brass uppercase">Reglas que limitan a los agentes</h3>
+    <h3 class="font-mono text-xs tracking-[0.14em] text-brass uppercase">{tr('method.rules')}</h3>
     <ul role="list" class="space-y-2 text-sm leading-relaxed text-bone/90">
       {methodology.guardrails.map((rule) => (
         <li class="border-l-2 border-brass/60 pl-2.5">{rule}</li>
@@ -57,7 +60,7 @@ const KIND_LABEL: Record<ProjectMethodology['agents'][number]['kind'], string> =
   </div>
 
   <div class="space-y-2.5">
-    <h3 class="font-mono text-xs tracking-[0.14em] text-cyan uppercase">Evidencia</h3>
+    <h3 class="font-mono text-xs tracking-[0.14em] text-cyan uppercase">{tr('method.evidence')}</h3>
     <ul role="list" class="space-y-2 text-sm leading-relaxed text-bone/90">
       {methodology.evidence.map((item) => (
         <li class="border-l-2 border-cyan/50 pl-2.5">{item}</li>

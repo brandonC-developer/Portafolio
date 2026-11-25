@@ -1,4 +1,9 @@
 import type { ProjectStatus, ProjectStatusTone } from '../../data/projects';
+import type { Lang } from '../../i18n/lang';
+import { t } from '../../i18n/ui';
+
+/** Visible label of a status; the internal value stays Spanish because it is the data key. */
+export const statusLabel = (status: ProjectStatus, lang: Lang): string => t(lang)(`status.${status}`);
 
 /** Single source of truth for the color tone of each project status. */
 export const STATUS_TONE: Record<ProjectStatus, ProjectStatusTone> = {

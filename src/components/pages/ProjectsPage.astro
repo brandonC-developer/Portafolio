@@ -8,7 +8,9 @@ import {
   getProjectCounts,
   projectNumber,
 } from '../../data/projects';
-import { STATUS_DOT_CLASSES, STATUS_TONE, statusBadgeClass } from '../../lib/projects/status';
+import { STATUS_DOT_CLASSES, STATUS_TONE, statusBadgeClass, statusLabel } from '../../lib/projects/status';
+import { t } from '../../i18n/ui';
+import { path } from '../../i18n/routes';
 
 const counts = getProjectCounts();
 // Only offer statuses that currently have at least one project.
@@ -24,42 +26,46 @@ const FILTER_TECHNOLOGIES = [
   'Jetpack Compose',
   'Web estática',
 ] as const;
+// 'Web estática' is SICOP's technology label; English data uses 'Static web'.
+const techLabel = (tech: string) => (tech === 'Web estática' && Astro.props.lang === 'en' ? 'Static web' : tech);
 
 const formatCount = (value: number) => String(value).padStart(2, '0');
 
 export interface Props { lang: Lang }
 const { lang } = Astro.props;
+const tr = t(lang);
 ---
 
 <BaseLayout
-  title="Proyectos"
-  description="Todos los proyectos de Brandon Cárdenas Estrada: qué hace cada uno, con qué tecnologías y qué está verificado."
-  footerActionHref={withBase('/')}
-  footerActionLabel="← Volver al índice"
+  title={tr('projects.title')}
+  description={tr('projects.description')}
+  footerActionHref={path(lang, 'home')}
+  footerActionLabel={tr('projects.back')}
+  route={{ key: 'projects' }}
 >
   <div data-archive-root class="space-y-8 sm:space-y-10">
     <!-- Top Header: 2 columns on desktop -->
     <section class="grid grid-cols-1 items-start gap-6 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-center">
       <div class="space-y-3">
         <p class="font-mono text-xs tracking-[0.16em] text-cyan uppercase">
-          Todos los proyectos
+          {tr('projects.eyebrow')}
         </p>
         <h1 class="font-display text-[clamp(2rem,1.4rem+2.5vw,3.25rem)] leading-[1.08] tracking-[0.04em] text-bone uppercase">
           <span class="text-brass">Proyectos</span>
         </h1>
         <p class="max-w-2xl text-base leading-relaxed text-muted sm:text-lg">
-          Todos mis proyectos: con código funcionando y en investigación.
+          {tr('projects.intro')}
         </p>
       </div>
 
       <!-- HUD Status Counters -->
       <aside
-        aria-label="Resumen de proyectos por estado"
+        aria-label={tr('projects.countsAria')}
         class="hud-panel w-full p-4 sm:min-w-[17rem] lg:w-auto"
       >
         <dl class="space-y-2 font-mono text-xs tracking-[0.12em] uppercase tabular-nums">
           <div class="flex items-center justify-between gap-6 border-b border-border-subtle/70 pb-2">
-            <dt class="text-muted">Total:</dt>
+            <dt class="text-muted">{tr('projects.total')}</dt>
             <dd class="inline-flex items-center gap-2 text-cyan">
               <span>{formatCount(counts.total)}</span>
               <span aria-hidden="true" class="inline-block h-2 w-2 rounded-full bg-cyan" />
@@ -69,7 +75,7 @@ const { lang } = Astro.props;
             const tone = STATUS_TONE[status];
             return (
               <div class="flex items-center justify-between gap-6">
-                <dt class="text-muted">{status}:</dt>
+                <dt class="text-muted">{statusLabel(status, lang)}:</dt>
                 <dd class="inline-flex items-center gap-2 text-bone">
                   <span>{formatCount(counts.byStatus[status])}</span>
                   <span
@@ -86,7 +92,7 @@ const { lang } = Astro.props;
 
     <!-- Filter Toolbar -->
     <section
-      aria-label="Filtros de proyectos"
+      aria-label={tr('projects.filtersAria')}
       class="border border-[var(--accent-brass-dim)] bg-surface/90 p-3 sm:px-4"
     >
       <div class="flex flex-wrap items-center gap-2.5">
@@ -95,7 +101,7 @@ const { lang } = Astro.props;
             id="filter-status-label"
             class="mr-1 font-mono text-xs tracking-[0.14em] text-muted uppercase"
           >
-            Estado:
+            {tr('projects.statusLabel')}
           </span>
           <button
             type="button"
@@ -103,7 +109,7 @@ const { lang } = Astro.props;
             aria-pressed="true"
             class="archive-pill bevel-action is-active"
           >
-            Todos
+            {tr('projects.all')}
           </button>
           {activeStatuses.map((status) => (
             <button
@@ -112,7 +118,7 @@ const { lang } = Astro.props;
               aria-pressed="false"
               class="archive-pill bevel-action"
             >
-              {status}
+              {statusLabel(status, lang)}
             </button>
           ))}
         </div>
@@ -127,7 +133,7 @@ const { lang } = Astro.props;
             id="filter-tech-label"
             class="mr-1 font-mono text-xs tracking-[0.14em] text-muted uppercase"
           >
-            Stack:
+            {tr('projects.stackLabel')}
           </span>
           {FILTER_TECHNOLOGIES.map((tech) => (
             <button
@@ -136,7 +142,7 @@ const { lang } = Astro.props;
               aria-pressed="false"
               class="archive-pill bevel-action"
             >
-              {tech}
+              {techLabel(tech)}
             </button>
           ))}
         </div>
@@ -147,15 +153,21 @@ const { lang } = Astro.props;
           hidden
           class="bevel-action bevel-action--subtle ml-auto !px-3 !text-xs"
         >
-          Limpiar filtros
+          {tr('projects.clear')}
         </button>
       </div>
     </section>
 
     <!-- Live region for screen readers + subtle status readout -->
     <div class="flex items-center justify-between gap-4 font-mono text-xs tracking-[0.12em] text-muted uppercase">
-      <p data-archive-count aria-live="polite" aria-atomic="true">
-        Mostrando {counts.total} de {counts.total} proyectos.
+      <p
+        data-archive-count
+        data-msg-count={tr('projects.count')}
+        data-msg-empty={tr('projects.countEmpty')}
+        aria-live="polite"
+        aria-atomic="true"
+      >
+        {tr('projects.count', { visible: counts.total, total: counts.total })}
       </p>
     </div>
 
@@ -169,21 +181,21 @@ const { lang } = Astro.props;
       >
         <table class="archive-table" role="table">
           <caption id="archive-table-caption" class="visually-hidden">
-            Lista de proyectos
+            {tr('projects.caption')}
           </caption>
           <thead role="rowgroup">
             <tr role="row">
-              <th scope="col" role="columnheader">N.º</th>
-              <th scope="col" role="columnheader">Proyecto</th>
-              <th scope="col" role="columnheader">Resumen técnico</th>
-              <th scope="col" role="columnheader">Tecnologías</th>
-              <th scope="col" role="columnheader">Estado</th>
-              <th scope="col" role="columnheader">Acción</th>
+              <th scope="col" role="columnheader">{tr('projects.col.n')}</th>
+              <th scope="col" role="columnheader">{tr('projects.col.project')}</th>
+              <th scope="col" role="columnheader">{tr('projects.col.summary')}</th>
+              <th scope="col" role="columnheader">{tr('projects.col.tech')}</th>
+              <th scope="col" role="columnheader">{tr('projects.col.status')}</th>
+              <th scope="col" role="columnheader">{tr('projects.col.action')}</th>
             </tr>
           </thead>
           <tbody role="rowgroup">
             {PROJECTS.map((project) => {
-              const detailHref = withBase(`/proyectos/${project.slug}`);
+              const detailHref = path(lang, 'project', project.slug);
               const visibleTechs = project.technologies.slice(0, 3).join(' · ');
 
               return (
@@ -197,33 +209,33 @@ const { lang } = Astro.props;
                   <th scope="row" role="rowheader" class="archive-cell-code">
                     {projectNumber(project)}
                   </th>
-                  <td role="cell" data-label="Proyecto" class="archive-cell-title">
+                  <td role="cell" data-label={tr('projects.col.project')} class="archive-cell-title">
                     {project.title}
                   </td>
-                  <td role="cell" data-label="Resumen técnico" class="archive-cell-summary">
+                  <td role="cell" data-label={tr('projects.col.summary')} class="archive-cell-summary">
                     {project.summary}
                   </td>
-                  <td role="cell" data-label="Tecnologías" class="archive-cell-techs">
+                  <td role="cell" data-label={tr('projects.col.tech')} class="archive-cell-techs">
                     {visibleTechs}
                   </td>
-                  <td role="cell" data-label="Estado" class="archive-cell-status">
+                  <td role="cell" data-label={tr('projects.col.status')} class="archive-cell-status">
                     <span
                       class:list={[
                         'clip-bevel-sm inline-flex items-center border px-2.5 py-0.5 font-mono text-xs tracking-[0.12em] uppercase',
                         statusBadgeClass(project.status),
                       ]}
                     >
-                      {project.status}
+                      {statusLabel(project.status, lang)}
                     </span>
                   </td>
-                  <td role="cell" data-label="Acción" class="archive-cell-action">
+                  <td role="cell" data-label={tr('projects.col.action')} class="archive-cell-action">
                     <a
                       href={detailHref}
                       class="inline-flex min-h-9 pointer-coarse:min-h-11 items-center gap-1.5 font-mono text-xs tracking-[0.12em] text-cyan uppercase transition-colors hover:text-bone"
                     >
-                      <span>Ver proyecto</span>
+                      <span>{tr('projects.view')}</span>
                       <span aria-hidden="true">→</span>
-                      <span class="visually-hidden"> de {project.title}</span>
+                      <span class="visually-hidden">{tr('common.of', { title: project.title })}</span>
                     </a>
                   </td>
                 </tr>
@@ -234,14 +246,14 @@ const { lang } = Astro.props;
               <td role="cell" colspan="6" class="px-6 py-10 text-center">
                 <div class="mx-auto flex max-w-md flex-col items-center gap-4">
                   <p class="font-mono text-xs tracking-[0.12em] text-muted uppercase">
-                    No hay proyectos que coincidan con la combinación de filtros seleccionada.
+                    {tr('projects.empty')}
                   </p>
                   <button
                     type="button"
                     data-filter-reset
                     class="bevel-action bevel-action--cyan"
                   >
-                    Restablecer filtros
+                    {tr('projects.reset')}
                   </button>
                 </div>
               </td>
