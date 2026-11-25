@@ -37,6 +37,8 @@ export interface MethodologyAgent {
 
 /** How the AI agents that wrote the code were guided. Every item must come from the project's own repo. */
 export interface ProjectMethodology {
+  /** Overrides the default transparency line (e.g. research-only projects with no code). */
+  transparency?: string;
   /** One or two sentences: the approach and its recognizable name. */
   approach: string;
   /** What Brandon did (decide, approve, verify). */
@@ -130,7 +132,7 @@ export const PROJECTS: readonly Project[] = [
         { name: 'Decidir', detail: 'cada decisión queda en un ADR (29 en total) que yo apruebo.' },
         { name: 'Planificar', detail: 'un plan de implementación por tareas, con archivos, interfaces y pruebas definidos.' },
         { name: 'Implementar', detail: 'los agentes ejecutan tarea por tarea, con la prueba escrita antes del código.' },
-        { name: 'Verificar', detail: 'un agente revisor de solo lectura ejecuta la CI y da un veredicto (LISTA o NO LISTA) antes del commit.' },
+        { name: 'Verificar', detail: 'un agente revisor de solo lectura ejecuta la CI y da un veredicto (LISTA, CON OBSERVACIONES o NO LISTA) antes del commit.' },
       ],
       agents: [
         { name: 'investigador-con-fuentes', kind: 'agente', role: 'Investiga y entrega opciones con fuentes leídas; no puede editar archivos.' },
@@ -205,16 +207,16 @@ export const PROJECTS: readonly Project[] = [
         { name: 'Control de cambios', detail: 'cada actualización tiene su CAMBIOS.md con motivo, evidencia y aprobación (151 registradas).' },
       ],
       agents: [
-        { name: 'AGENTS.md', kind: 'regla', role: 'Una sola fuente de reglas para cualquier agente, con jerarquía de autoridad: instrucción del dueño, luego documentos aprobados, luego borradores.' },
+        { name: 'AGENTS.md (app Android) y CLAUDE.md (web)', kind: 'regla', role: 'Las reglas para cualquier agente, con jerarquía de autoridad: instrucción del dueño, luego documentos aprobados, luego borradores.' },
         { name: 'recomendacion-buenas-practicas', kind: 'skill', role: 'Recomendaciones con fuentes validadas, haciendo las preguntas una por una.' },
         { name: 'tech-fit-assessment', kind: 'skill', role: 'Evalúa si una tecnología encaja (costo, licencia, peso, batería, pruebas) antes de adoptarla.' },
         { name: 'actualizar-roadmap', kind: 'skill', role: 'Mantiene el avance sincronizado con la evidencia.' },
       ],
       guardrails: [
-        'Ningún documento se da por aprobado sin responsable, fecha y aceptación formal.',
-        'Cada afirmación se etiqueta: hecho verificado, recomendación, decisión aprobada, decisión pendiente, supuesto o desconocido.',
-        'Si una instrucción contradice un documento aprobado, el agente lo dice y propone un cambio formal (CHG o ADR).',
-        'No se edita una versión ya reemplazada: se crea una versión nueva.',
+        'Web: ningún documento se da por aprobado sin responsable, fecha y aceptación formal.',
+        'Android: cada afirmación se etiqueta como hecho verificado, recomendación, decisión aprobada, decisión pendiente, supuesto o desconocido.',
+        'Android: si una instrucción contradice un documento aprobado, el agente lo dice y propone un cambio formal (CHG o ADR).',
+        'Web: no se edita una versión ya reemplazada; se crea una versión nueva.',
       ],
       evidence: [
         'App Android: 171 pruebas automatizadas y prueba en teléfono real tras reiniciar, en modo avión y con ahorro de batería.',
@@ -246,7 +248,7 @@ export const PROJECTS: readonly Project[] = [
       tested: [
         'Medido en un único teléfono Android 13, en una sola ejecución, con 25 fotos de prueba y la región de texto detectada automáticamente: 6,4 s por página de media (máximo 9,1 s) y un error de carácter (CER) medio de 13,0 %; 13 de las 25 fotos quedaron en 5 % o menos.',
         'Fotos nuevas del 9 de noviembre de 2026 (tomadas con la cámara del sistema, de un solo libro, con textos de referencia transcritos por un agente de IA): error de 0,24 % a 1,62 % en 4 fotos de una página densa, y 5,27 % en una foto de un segundo lote.',
-        'Correcciones del 9 nov 2026: se mejoró la detección de la rotación de la página (una foto problemática bajó de 85 % a 4,4 % de error), se eliminó un ajuste que recortaba texto en las esquinas y la cobertura de pruebas subió de 13 % a 62 %.',
+        'Correcciones del 9 nov 2026: se mejoró la detección de la rotación de la página (una foto problemática bajó de 85 % a 4,4 % de error), se eliminó un ajuste que recortaba texto en las esquinas y la cobertura medida desde el teléfono llegó al 62 % (era 13 % en pruebas locales).',
       ],
       notTested: [
         'No medido: el error con la región ajustada por el usuario en el flujo completo y el funcionamiento en modo avión. Tampoco se probó en otros dispositivos.',
@@ -263,12 +265,12 @@ export const PROJECTS: readonly Project[] = [
     ],
     methodology: {
       approach:
-        'Gobernanza ligera para agentes: requisitos y ADR aprobados por el dueño, decisiones de tecnología evaluadas con una skill propia antes de construir y la regla de no afirmar que algo funciona sin mostrar la evidencia.',
+        'Gobernanza ligera para agentes: requisitos y ADR que solo el dueño puede aprobar (hoy todos siguen propuestos), tecnologías evaluadas antes de construir y la regla de no afirmar que algo funciona sin mostrar la evidencia.',
       myRole:
-        'Fijé las prioridades (DOCX, luego PDF y Markdown opcional), aprobé o rechacé las tecnologías y validé las mediciones de error del OCR con fotos reales.',
+        'Fijé las prioridades (DOCX, luego PDF y Markdown opcional), elegí Android nativo en Kotlin y descarté Flutter, y medí en mi teléfono el tiempo por página (unos 6 s). Las referencias del error de OCR las transcribió un agente y aún no las he revisado.',
       steps: [
-        { name: 'Requisitos y ADR con estado', detail: 'solo cuenta como aprobado lo que figura en APROBACIONES.md, que edito solo yo.' },
-        { name: 'Evaluar cada tecnología', detail: 'OpenCV, UVDoc y Tesseract pasaron por tech-fit-assessment: precio, licencia, peso, batería y plan de pruebas.' },
+        { name: 'Requisitos y ADR con estado', detail: 'solo cuenta como aprobado lo que figura en APROBACIONES.md, que edito solo yo; hoy todo sigue propuesto.' },
+        { name: 'Evaluar tecnologías', detail: 'Tesseract frente a PaddleOCR se evaluó con tech-fit-assessment (precio, licencia, peso, batería y plan de pruebas); OpenCV y UVDoc se adoptaron midiendo el prototipo completo.' },
         { name: 'Construir por hitos', detail: 'de M1 a M4, con arquitectura de puertos y adaptadores.' },
         { name: 'Medir', detail: 'error de carácter (CER) y tiempo por página en un teléfono real, con resultados publicados aunque no sean buenos.' },
       ],
@@ -282,8 +284,8 @@ export const PROJECTS: readonly Project[] = [
         'Los cambios de documentación se presentan como diff revisable, nunca como aprobados.',
       ],
       evidence: [
-        '25 fotos medidas en un teléfono: 6,4 s por página y CER medio del 13,0 %.',
-        'El plan de calidad subió la cobertura de pruebas del 13 % al 62 %.',
+        '25 fotos medidas en un teléfono: 6,4 s por página y CER medio del 13,0 %, con referencias transcritas por un agente y aún sin revisar.',
+        'Cobertura de pruebas: 13 % al inicio del plan de calidad; 62 % medida desde el teléfono con 3 pruebas instrumentadas.',
         'El APK pide solo permiso de cámara.',
       ],
     },
@@ -327,6 +329,8 @@ export const PROJECTS: readonly Project[] = [
       { label: 'FASE', value: 'Investigación' },
     ],
     methodology: {
+      transparency:
+        'Aún no hay código: los agentes investigan y revisan documentos bajo mis reglas, y yo decido cada paso.',
       approach:
         'Investigación antes que código: ninguna suposición sobre fuentes externas sin una cita oficial, y cada decisión técnica documentada como ADR antes de implementarla.',
       myRole:
