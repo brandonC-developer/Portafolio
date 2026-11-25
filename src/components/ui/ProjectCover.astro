@@ -1,0 +1,39 @@
+---
+import { Image } from 'astro:assets';
+import type { ProjectImage } from '../../data/projects';
+
+export interface Props {
+  cover: ProjectImage;
+  after?: ProjectImage;
+}
+
+const { cover, after } = Astro.props;
+const sizes = '(min-width: 768px) 560px, 100vw';
+---
+
+<div class="blueprint-grid relative aspect-[16/10] w-full overflow-clip border border-border-subtle">
+  <span aria-hidden="true" class="pointer-events-none absolute top-2 left-2 z-10 h-2.5 w-2.5 border-t border-l border-cyan/80" />
+  <span aria-hidden="true" class="pointer-events-none absolute top-2 right-2 z-10 h-2.5 w-2.5 border-t border-r border-cyan/80" />
+  <span aria-hidden="true" class="pointer-events-none absolute bottom-2 left-2 z-10 h-2.5 w-2.5 border-b border-l border-cyan/80" />
+  <span aria-hidden="true" class="pointer-events-none absolute bottom-2 right-2 z-10 h-2.5 w-2.5 border-b border-r border-cyan/80" />
+
+  {after ? (
+    <div class="grid h-full grid-cols-[1fr_auto_1fr] items-center gap-2 p-3">
+      <Image src={cover.src} alt={cover.alt} widths={[280, 420]} sizes="(min-width: 768px) 260px, 45vw" class="h-full max-h-full w-full object-contain" />
+      <span aria-hidden="true" class="font-mono text-lg text-brass">→</span>
+      <Image src={after.src} alt={after.alt} widths={[280, 420]} sizes="(min-width: 768px) 260px, 45vw" class="h-full max-h-full w-full object-contain" />
+    </div>
+  ) : cover.device === 'phone' ? (
+    <div class="flex h-full items-center justify-center py-3">
+      <Image
+        src={cover.src}
+        alt={cover.alt}
+        widths={[220, 330]}
+        sizes="220px"
+        class="h-full w-auto rounded-[1.1rem] border-[5px] border-[#1c2327] shadow-[0_0_0_1px_var(--accent-brass-dim),0_10px_30px_rgba(0,0,0,0.6)]"
+      />
+    </div>
+  ) : (
+    <Image src={cover.src} alt={cover.alt} widths={[400, 640, 800, 1120]} sizes={sizes} class="h-full w-full object-cover" />
+  )}
+</div>

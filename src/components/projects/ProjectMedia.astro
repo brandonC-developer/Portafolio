@@ -1,0 +1,89 @@
+---
+import { Image, getImage } from 'astro:assets';
+import type { ProjectClip, ProjectImage } from '../../data/projects';
+import { withBase } from '../../lib/url';
+
+export interface Props {
+  gallery?: readonly ProjectImage[];
+  clip?: ProjectClip;
+}
+
+const { gallery = [], clip } = Astro.props;
+const poster = clip ? await getImage({ src: clip.poster, width: 720, format: 'webp' }) : undefined;
+---
+
+<div class="space-y-5">
+  {clip && poster && (
+    <figure class="space-y-2">
+      <div class="flex justify-center border border-border-subtle bg-void/70 p-3">
+        <video
+          data-project-clip
+          class="max-h-[640px] w-auto max-w-full rounded-[1.1rem] border-[5px] border-[#1c2327]"
+          preload="none"
+          muted
+          playsinline
+          loop
+          controls
+          poster={poster.src}
+          width={poster.attributes.width}
+          height={poster.attributes.height}
+        >
+          <source src={withBase(clip.webm)} type="video/webm" />
+        </video>
+      </div>
+      <figcaption class="font-mono text-xs tracking-[0.06em] text-muted">
+        {clip.caption} · {clip.durationSeconds} s
+      </figcaption>
+    </figure>
+  )}
+
+  {gallery.length > 0 && (
+    <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+      {gallery.map((image) => (
+        <figure class="space-y-2">
+          <div
+            class:list={[
+              'flex justify-center border border-border-subtle bg-void/70 p-2',
+              image.device === 'phone' && 'py-3',
+            ]}
+          >
+            <Image
+              src={image.src}
+              alt={image.alt}
+              widths={image.device === 'phone' ? [260, 390] : [480, 720, 960]}
+              sizes={image.device === 'phone' ? '260px' : '(min-width: 640px) 420px, 100vw'}
+              class:list={[
+                image.device === 'phone'
+                  ? 'max-h-[520px] w-auto rounded-[1.1rem] border-[5px] border-[#1c2327]'
+                  : 'h-auto w-full',
+              ]}
+            />
+          </div>
+          {image.caption && <figcaption class="font-mono text-xs tracking-[0.06em] text-muted">{image.caption}</figcaption>}
+        </figure>
+      ))}
+    </div>
+  )}
+</div>
+
+<script>
+  const initClip = () => {
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+    for (const video of document.querySelectorAll<HTMLVideoElement>('[data-project-clip]')) {
+      if (video.dataset.bound === 'true') continue;
+      video.dataset.bound = 'true';
+      const observer = new IntersectionObserver((entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting && !reduce.matches) {
+            void video.play().catch(() => {});
+          } else if (!entry.isIntersecting) {
+            video.pause();
+          }
+        }
+      }, { threshold: 0.5 });
+      observer.observe(video);
+    }
+  };
+  initClip();
+  document.addEventListener('astro:page-load', initClip);
+</script>

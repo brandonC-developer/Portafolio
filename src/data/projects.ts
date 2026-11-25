@@ -1,3 +1,5 @@
+import type { ImageMetadata } from 'astro';
+
 export type ProjectStatus =
   | 'En desarrollo'
   | 'Diseño aprobado'
@@ -22,6 +24,22 @@ export interface ProjectLinks {
   repo?: string;
   /** Live demo, video or store listing. */
   demo?: string;
+}
+
+export interface ProjectImage {
+  src: ImageMetadata;
+  alt: string;
+  caption?: string;
+  /** Render inside a phone frame (portrait screenshots). */
+  device?: 'phone';
+}
+
+export interface ProjectClip {
+  /** Public path of the WebM file (served from public/). */
+  webm: string;
+  poster: ImageMetadata;
+  caption: string;
+  durationSeconds: number;
 }
 
 export interface MethodologyStep {
@@ -65,6 +83,12 @@ export interface Project {
   disclaimer?: string;
   metrics: readonly ProjectMetric[];
   methodology: ProjectMethodology;
+  /** Card image (16:10). Without it the card keeps its schematic SVG. */
+  cover?: ProjectImage;
+  /** Optional second image shown beside the cover as a before/after pair. */
+  coverAfter?: ProjectImage;
+  gallery?: readonly ProjectImage[];
+  clip?: ProjectClip;
   links?: ProjectLinks;
 }
 

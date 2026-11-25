@@ -484,3 +484,15 @@
     border-left: 3px solid #111827 !important;
   }
 }
+
+/* Cards with a real image stack media on top, full width */
+@container project-card (inline-size >= 27.5rem) {
+  .project-card-layout.project-card-layout--stacked {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.summary-clamp.summary-clamp--4 {
+  -webkit-line-clamp: 4;
+  line-clamp: 4;
+}

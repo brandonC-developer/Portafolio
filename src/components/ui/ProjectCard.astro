@@ -2,6 +2,7 @@
 import { withBase } from '../../lib/url';
 import { projectNumber, type Project } from '../../data/projects';
 import { statusBadgeClass } from '../../lib/projects/status';
+import ProjectCover from './ProjectCover.astro';
 
 export interface Props {
   project: Project;
@@ -18,8 +19,11 @@ const primaryMetric = project.metrics[0];
 ---
 
 <article class="project-card-shell bevel-card h-full p-4 sm:p-5">
-  <div class="project-card-layout h-full">
-    <!-- Left: Blueprint technical schematic -->
+  <div class:list={['project-card-layout h-full', project.cover && 'project-card-layout--stacked']}>
+    <!-- Left: real image when available, otherwise the schematic -->
+    {project.cover ? (
+      <ProjectCover cover={project.cover} after={project.coverAfter} />
+    ) : (
     <div class="blueprint-grid relative aspect-[4/3] w-full overflow-clip border border-border-subtle p-3">
       <span aria-hidden="true" class="pointer-events-none absolute top-2 left-2 h-2.5 w-2.5 border-t border-l border-cyan/80" />
       <span aria-hidden="true" class="pointer-events-none absolute top-2 right-2 h-2.5 w-2.5 border-t border-r border-cyan/80" />
@@ -111,6 +115,7 @@ const primaryMetric = project.metrics[0];
         </svg>
       )}
     </div>
+    )}
 
     <!-- Right: Metadata, summary & beveled actions -->
     <div class="flex min-w-0 flex-col justify-between gap-3">
@@ -133,7 +138,7 @@ const primaryMetric = project.metrics[0];
           {project.title}
         </h3>
 
-        <p class="summary-clamp text-sm leading-relaxed text-muted">
+        <p class:list={['summary-clamp text-sm leading-relaxed text-muted', project.cover && 'summary-clamp--4']}>
           {project.summary}
         </p>
 
