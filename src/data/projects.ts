@@ -3,6 +3,7 @@ import facturacionModulos from '../assets/projects/facturacion-electronica-cr/mo
 import sicopEstados from '../assets/projects/sicop-it/estados.svg';
 import apartSemana from '../assets/projects/app-apart/semana.png';
 import apartCalendario from '../assets/projects/app-apart/calendario.png';
+import portafolioPortada from '../assets/projects/portafolio-3d/portada.jpg';
 
 export type ProjectStatus =
   | 'En desarrollo'
@@ -347,6 +348,86 @@ export const PROJECTS: readonly Project[] = [
         '25 fotos medidas en un teléfono: 6,4 s por página y CER medio del 13,0 %, con referencias transcritas por un agente y aún sin revisar.',
         'Cobertura de pruebas: 13 % al inicio del plan de calidad; 62 % medida desde el teléfono con 3 pruebas instrumentadas.',
         'El APK pide solo permiso de cámara.',
+      ],
+    },
+  },
+  {
+    code: 'INV-005',
+    slug: 'portafolio-3d',
+    title: 'Portafolio bilingüe ilustrado en 3D',
+    status: 'En desarrollo',
+    summary:
+      'Portafolio estático en español e inglés cuya portada es una estación de trabajo modelada en Blender, con objetos que llevan a cada sección. Hecho con Astro 7 y protegido por 9 puertas de calidad.',
+    categories: ['web', '3d', 'bilingüe', 'calidad'],
+    technologies: ['Astro 7', 'TypeScript', 'Blender', 'React', 'Three.js', 'Vitest', 'Playwright'],
+    problem:
+      'Un portafolio común no se distingue, y uno muy visual suele ser lento, poco accesible o difícil de mantener. Hacía falta una portada memorable que siguiera siendo rápida, accesible y bilingüe.',
+    solution:
+      'Un sitio estático en Astro 7 con rutas en español e inglés y contenido tipado. La portada es una estación modelada en Blender con objetos interactivos que llevan a cada sección. Un Service Worker guarda los recursos en caché, y la integración continua bloquea el despliegue si falla cualquier puerta de calidad.',
+    keyDecisions: [
+      'La URL es la fuente de verdad del estado de la página (ADR-0003).',
+      'Contenido tipado con aprobación explícita: el despliegue falla si queda un texto sin aprobar (ADR-0005).',
+      'Recursos 3D con presupuestos de peso estrictos y caché local (ADR-0006).',
+      'La estación solo se muestra desde 1024 px; por debajo, el contenido se presenta simple (ADR-0008).',
+    ],
+    verification: {
+      tested: [
+        'Ejecutado el 25 de noviembre de 2026: astro check sin errores ni avisos en 227 archivos.',
+        'Ejecutado el 25 de noviembre de 2026: 538 pruebas unitarias en 49 archivos pasando, con 99,57 % de líneas cubiertas.',
+      ],
+      notTested: [
+        'No ejecutado para esta ficha: las pruebas de extremo a extremo con Playwright, la auditoría de accesibilidad con axe y Lighthouse.',
+        'La escena 3D en tiempo real (etapa 2 del roadmap) está en desarrollo y falta medirla en dispositivos reales.',
+        'El texto del sitio aún espera la aprobación final antes de la primera publicación.',
+      ],
+    },
+    statusAndNextSteps:
+      'Etapa 1 terminada según el roadmap: archivo estático bilingüe con portada interactiva, Service Worker e integración continua. Falta la revisión final del texto y la primera publicación. La etapa 2 lleva la estación a 3D en tiempo real en el navegador.',
+    metrics: [
+      { label: 'PRUEBAS', value: '538 unitarias' },
+      { label: 'COBERTURA', value: '99,57 % de líneas' },
+      { label: 'IDIOMAS', value: 'Español · inglés' },
+      { label: 'PUERTAS', value: '9 de calidad' },
+    ],
+    cover: {
+      src: portafolioPortada,
+      alt: 'Portada del portafolio: una estación de trabajo modelada en Blender, con consola de válvulas y monitores, máquina de escribir, cofre, libro, brújula y proyector sobre el escritorio.',
+      caption: 'Portada en el navegador, desde el build local.',
+    },
+    gallery: [
+      {
+        src: portafolioPortada,
+        alt: 'Portada del portafolio: una estación de trabajo modelada en Blender, con consola de válvulas y monitores, máquina de escribir, cofre, libro, brújula y proyector sobre el escritorio.',
+        caption: 'Portada en el navegador, desde el build local. Cada objeto del escritorio abre una sección.',
+      },
+    ],
+    methodology: {
+      approach:
+        'Reglas estrictas para agentes en un único AGENTS.md: los agentes proponen y el dueño decide. Ningún agente hace commits, cada tarea termina en un punto de control del dueño y ningún dato técnico se usa sin una fuente verificada.',
+      myRole:
+        'Aprobé el diseño y cada objeto 3D uno por uno, apruebo cada texto antes de publicarlo y hago yo mismo los commits.',
+      steps: [
+        { name: 'Diseño aprobado', detail: 'una especificación con el contenido válido, la arquitectura y los presupuestos de peso.' },
+        { name: 'Investigar con fuentes', detail: 'cada versión o API se registra con su URL y su nivel de validación (documentación oficial, comprobado en el equipo o fuente secundaria).' },
+        { name: 'Implementar por tareas', detail: 'del roadmap, separadas en web, Blender y acciones del dueño, con pruebas primero (TDD) donde hay lógica.' },
+        { name: 'Modelar en Blender', detail: 'los agentes trabajan en Blender por MCP y cada objeto se aprueba antes de usarse.' },
+        { name: 'Verificar', detail: 'el comando verify ejecuta las puertas de calidad antes de cada punto de control.' },
+      ],
+      agents: [
+        { name: 'AGENTS.md', kind: 'regla', role: 'La única fuente de reglas para cualquier agente; prevalece sobre cualquier skill o comportamiento por defecto.' },
+        { name: 'approved: false', kind: 'regla', role: 'Todo texto nuevo entra sin aprobar; el despliegue falla si queda alguno.' },
+        { name: 'verify', kind: 'regla', role: 'Ejecuta en orden las puertas de calidad; si una falla, no hay despliegue.' },
+      ],
+      guardrails: [
+        'Ningún agente hace commits ni crea ramas; push y PR solo con permiso del dueño en cada ocasión.',
+        'No se inventan cifras, habilidades, fechas ni resultados.',
+        'Nunca se afirma que algo funciona sin ejecutar el comando y ver la salida.',
+        'Solo recursos 3D libres (CC0) o creados en el proyecto, registrados en CREDITS.md.',
+      ],
+      evidence: [
+        '538 pruebas unitarias y 99,57 % de líneas cubiertas (ejecutado el 25 de noviembre de 2026).',
+        '9 puertas de calidad definidas en el repositorio, entre ellas accesibilidad con axe (WCAG 2.2 AA) y Lighthouse.',
+        '11 ADR y 5 investigaciones con fuentes registradas.',
       ],
     },
   },
