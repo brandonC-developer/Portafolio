@@ -10,7 +10,14 @@ export default defineConfig({
   site,
   base,
   output: 'static',
-  integrations: [sitemap()],
+  i18n: {
+    locales: ['es', 'en'],
+    defaultLocale: 'es',
+    routing: { prefixDefaultLocale: false },
+  },
+  integrations: [
+    sitemap({ i18n: { defaultLocale: 'es', locales: { es: 'es-CR', en: 'en' } } }),
+  ],
   vite: {
     plugins: [tailwindcss()],
   },
