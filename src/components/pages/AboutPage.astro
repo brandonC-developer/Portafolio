@@ -1,0 +1,278 @@
+---
+import type { Lang } from '../../i18n/lang';
+import { withBase } from '../../lib/url';
+import { cvHref } from '../../lib/cv';
+import { PROFILE } from '../../data/profile';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+
+interface MetadataItem {
+  label: string;
+  value: string;
+  active?: boolean;
+}
+
+const metadata: MetadataItem[] = [
+  { label: 'Nombre', value: 'Brandon Cárdenas Estrada' },
+  { label: 'Ubicación', value: 'Cartago, Costa Rica' },
+  { label: 'Enfoque', value: 'Backend & Full-Stack' },
+  { label: 'Idiomas', value: 'ES Nativo · EN Prof. · DE Elem.' },
+  { label: 'Disponibilidad', value: PROFILE.availability, active: true },
+];
+
+const timeline = [
+  {
+    period: 'Dic 2025 – Presente',
+    role: 'Full-Stack Developer — tobipets.com',
+    href: PROFILE.employer.url,
+    summary:
+      'Primer encargo: investigar herramientas de desarrollo con agentes de IA y diseñar el stack y la metodología del departamento de TI, con lo que empezó el uso de agentes en el equipo. Desarrollo con Node.js, TypeScript, React, Next.js, MySQL y Redis usando agentes de IA y reviso cada cambio antes de integrarlo: sistema mascota–hogar, mapa de pedidos en Google Maps y migración de WooCommerce a Medusa.',
+  },
+  {
+    period: 'May 2026 – Dic 2028 (En curso)',
+    role: 'Bachillerato en Ingeniería Informática — UNED',
+    summary:
+      'Formación universitaria en ingeniería de software, arquitectura de sistemas y fundamentos computacionales.',
+  },
+  {
+    period: 'Abr 2022 – Dic 2026',
+    role: 'Diplomado en TI — Colegio Universitario de Cartago (CUC)',
+    summary:
+      'Desarrollo de software, bases de datos relacionales y administración de tecnologías de la información.',
+  },
+  {
+    period: 'Base previa',
+    role: 'Ingeniería Electrónica (no concluida) — TEC',
+    summary:
+      'Fundamentos de electrónica y diseño de placas de circuito impreso (PCB).',
+  },
+] as const;
+
+const principles = [
+  'Desarrollo dirigido con agentes de IA y verificación independiente',
+  'Reglas de negocio documentadas y verificables',
+  'Pruebas de mutación (Stryker) y basadas en propiedades',
+  'Monolito modular con fronteras validadas (dependency-cruiser)',
+  'Elicitación de requisitos e ingeniería inversa documentada',
+] as const;
+
+const stackGroups = [
+  {
+    discipline: 'Tecnologías de trabajo',
+    items: ['Node.js', 'TypeScript', 'React', 'Next.js', 'MySQL', 'Redis', 'Google Maps API', 'Medusa.js', 'WooCommerce', 'Git / Docker'],
+  },
+  {
+    discipline: 'Desarrollo con agentes de IA',
+    items: ['Claude Code', 'Cursor', 'Antigravity', 'Agentes de investigación', 'Agentes de revisión', 'Agentes de verificación', 'Agent skills'],
+  },
+  {
+    discipline: 'Proyectos dirigidos con IA',
+    items: ['Python / Django', 'PostgreSQL', 'Kotlin / Android', 'OpenCV', 'Tesseract OCR', 'XML / XSD', 'XAdES-EPES', 'Stryker', 'dependency-cruiser'],
+  },
+  {
+    discipline: 'Análisis',
+    items: ['Elicitación de requisitos', 'Ingeniería inversa de reglas', 'Casos de uso'],
+  },
+] as const;
+
+export interface Props { lang: Lang }
+const { lang } = Astro.props;
+---
+
+<BaseLayout
+  title="Sobre mí"
+  description="Brandon Cárdenas Estrada, Backend & Full-Stack Developer: trayectoria, forma de trabajo con agentes de IA, tecnologías y hoja de vida imprimible."
+  footerActionHref={withBase('/')}
+  footerActionLabel="← Volver al índice"
+>
+  <div class="space-y-12 sm:space-y-16">
+    <!-- Print-only document header -->
+    <div class="hidden border-b border-border-subtle pb-4 print:block">
+      <p class="font-mono text-xs tracking-[0.14em] uppercase">
+        Hoja de vida
+      </p>
+    </div>
+
+    <!-- Hero: 2 columns -->
+    <section
+      aria-labelledby="sobre-mi-title"
+      class="grid grid-cols-1 items-start gap-8 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,0.75fr)] lg:gap-12"
+    >
+      <div class="min-w-0 space-y-5">
+        <div class="space-y-2">
+          <p class="font-mono text-xs tracking-[0.16em] text-cyan uppercase">
+            Sobre mí // Brandon Cárdenas Estrada
+          </p>
+          <h1
+            id="sobre-mi-title"
+            class="font-display text-[clamp(2rem,1.4rem+2.5vw,3.5rem)] tracking-[0.06em] text-bone uppercase"
+          >
+            Sobre mí
+          </h1>
+        </div>
+
+        <p class="max-w-[56ch] text-base leading-relaxed text-muted sm:text-lg">
+          Backend & Full-Stack Developer (Node.js, TypeScript) en tobipets.com. Dirijo el desarrollo con agentes de IA: diseño la metodología y los agentes de investigación, revisión y verificación, y compruebo cada resultado. Estudiante de Ingeniería Informática (UNED).
+        </p>
+
+        <div class="no-print flex flex-wrap items-center gap-4 pt-1">
+          <button
+            type="button"
+            data-print-dossier
+            class="bevel-action bevel-action--brass cursor-pointer"
+          >
+            <span>Imprimir / Guardar PDF</span>
+          </button>
+          {cvHref && (
+            <a href={cvHref} download class="bevel-action bevel-action--brass">
+              <span>Descargar CV (PDF)</span>
+            </a>
+          )}
+          <a href={withBase('/proyectos')} class="bevel-action bevel-action--cyan">
+            <span>Ver proyectos</span>
+          </a>
+          <a href="#contacto" class="bevel-action bevel-action--subtle">
+            <span>Contactar</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Right HUD metadata card -->
+      <aside aria-label="Metadatos del perfil" class="hud-panel print-avoid-break min-w-0">
+        <dl class="divide-y divide-[var(--accent-brass-dim)]">
+          {metadata.map((item) => (
+            <div class="flex flex-wrap items-center justify-between gap-2 px-5 py-4 font-mono text-xs tracking-[0.12em] uppercase">
+              <dt class="text-muted">{item.label}:</dt>
+              <dd class="inline-flex items-center gap-2 text-bone">
+                <span class:list={[item.active && 'text-cyan']}>{item.value}</span>
+                {item.active && (
+                  <span
+                    aria-hidden="true"
+                    class="print-node inline-block h-2 w-2 rounded-full bg-cyan shadow-[0_0_8px_var(--accent-cyan)]"
+                  />
+                )}
+              </dd>
+            </div>
+          ))}
+        </dl>
+      </aside>
+    </section>
+
+    <!-- Main 2-column asymmetric body -->
+    <div class="grid grid-cols-1 items-start gap-10 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:gap-12">
+      <!-- Left column: 01 // Trayectoria -->
+      <section aria-labelledby="trayectoria-heading" class="min-w-0 space-y-6">
+        <h2
+          id="trayectoria-heading"
+          class="font-display text-[clamp(1.25rem,1.05rem+0.9vw,1.65rem)] tracking-[0.06em] text-bone uppercase"
+        >
+          <span class="text-muted">01 //</span> Trayectoria
+        </h2>
+
+        <ol class="relative ml-2.5 space-y-8 border-l border-[var(--accent-brass-dim)] pl-7 print:border-border-subtle">
+          {timeline.map((entry) => (
+            <li class="print-avoid-break relative space-y-1.5">
+              <span
+                aria-hidden="true"
+                class="print-node absolute top-1.5 -left-[34px] flex h-3.5 w-3.5 items-center justify-center rounded-full border border-cyan/70 bg-void"
+              >
+                <span class="h-1.5 w-1.5 rounded-full bg-cyan shadow-[0_0_8px_var(--accent-cyan)] print:bg-void print:shadow-none" />
+              </span>
+
+              <p class="font-mono text-xs tracking-[0.14em] text-muted uppercase tabular-nums">
+                {entry.period}
+              </p>
+              <h3 class="font-display text-lg tracking-[0.05em] text-bone uppercase sm:text-xl">
+                {'href' in entry ? (
+                  <a href={entry.href} target="_blank" rel="noopener noreferrer" class="underline decoration-brass/40 underline-offset-4 transition-colors hover:text-cyan">
+                    {entry.role}
+                  </a>
+                ) : (
+                  entry.role
+                )}
+              </h3>
+              <p class="max-w-[46ch] text-base leading-relaxed text-muted">
+                {entry.summary}
+              </p>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      <!-- Right column: 02 // Principios + 03 // Stack Principal -->
+      <div class="min-w-0 space-y-8">
+        <!-- 02 // Principios de Arquitectura -->
+        <section
+          aria-labelledby="principios-heading"
+          class="bevel-card print-avoid-break print-accent-bar relative overflow-hidden"
+        >
+          <span
+            aria-hidden="true"
+            class="no-print pointer-events-none absolute top-14 bottom-4 left-0 w-[3px] bg-cyan shadow-[0_0_10px_var(--accent-cyan)]"
+          />
+
+          <div class="divide-y divide-border-subtle">
+            <div class="px-6 py-5">
+              <h2
+                id="principios-heading"
+                class="font-display text-[clamp(1.2rem,1rem+0.8vw,1.5rem)] tracking-[0.06em] text-bone uppercase"
+              >
+                <span class="text-muted">02 //</span> Principios de trabajo
+              </h2>
+            </div>
+
+            <ul class="space-y-3 px-6 py-5 font-mono text-xs tracking-[0.12em] text-bone uppercase sm:text-[13px]">
+              {principles.map((principle) => (
+                <li class="flex items-start gap-3">
+                  <span aria-hidden="true" class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-muted" />
+                  <span>{principle}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+
+        <!-- 03 // Stack Principal -->
+        <section aria-labelledby="stack-heading" class="hud-panel print-avoid-break p-6 space-y-5">
+          <h2
+            id="stack-heading"
+            class="font-display text-[clamp(1.2rem,1rem+0.8vw,1.5rem)] tracking-[0.06em] text-bone uppercase"
+          >
+            <span class="text-muted">03 //</span> Tecnologías
+          </h2>
+
+          <div class="space-y-4">
+            {stackGroups.map((group) => (
+              <div class="print-avoid-break border border-[var(--accent-brass-dim)] bg-void/40">
+                <h3 class="border-b border-[var(--accent-brass-dim)] px-4 py-2 font-mono text-xs tracking-[0.14em] text-brass uppercase">
+                  {group.discipline}
+                </h3>
+                <ul class="grid grid-cols-1 gap-2 px-4 py-3 font-mono text-xs tracking-[0.1em] text-bone uppercase sm:grid-cols-3">
+                  {group.items.map((item) => (
+                    <li>{item}</li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const handlePrintClick = (event: MouseEvent) => {
+      const target = event.target;
+      if (!(target instanceof Element)) return;
+      if (target.closest('[data-print-dossier]')) {
+        window.print();
+      }
+    };
+
+    const w = window as Window & { __dossierPrintBound?: boolean };
+    if (!w.__dossierPrintBound) {
+      document.addEventListener('click', handlePrintClick);
+      w.__dossierPrintBound = true;
+    }
+  </script>
+</BaseLayout>

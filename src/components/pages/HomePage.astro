@@ -1,0 +1,30 @@
+---
+import type { Lang } from '../../i18n/lang';
+import { withBase } from '../../lib/url';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Hero from '../../components/sections/Hero.astro';
+import ExperienceHighlight from '../../components/sections/ExperienceHighlight.astro';
+import ProjectsGrid from '../../components/sections/ProjectsGrid.astro';
+import ResearchList from '../../components/sections/ResearchList.astro';
+import About from '../../components/sections/About.astro';
+import HowIWork from '../../components/sections/HowIWork.astro';
+
+export interface Props { lang: Lang }
+const { lang } = Astro.props;
+---
+
+<BaseLayout
+  title="Inicio"
+  description="Portafolio de Brandon Cárdenas Estrada, Backend & Full-Stack Developer (Node.js, TypeScript). Proyectos desarrollados con agentes de IA y verificados con pruebas."
+  footerActionHref={withBase('/proyectos')}
+  footerActionLabel="Ver proyectos"
+>
+  <div class="space-y-16 sm:space-y-20 lg:space-y-24">
+    <Hero />
+    <HowIWork />
+    <ProjectsGrid />
+    <ExperienceHighlight />
+    <ResearchList />
+    <About />
+  </div>
+</BaseLayout>
