@@ -1,6 +1,7 @@
 ---
 import { withBase } from '../../lib/url';
 import { RESEARCH_PROJECTS } from '../../data/projects';
+import ProjectCover from '../ui/ProjectCover.astro';
 ---
 
 {RESEARCH_PROJECTS.length > 0 && (
@@ -19,8 +20,13 @@ import { RESEARCH_PROJECTS } from '../../data/projects';
       {RESEARCH_PROJECTS.map((project) => {
         const metric = project.metrics[0];
         return (
-          <li class="flex flex-col gap-3 border border-border-subtle bg-void/60 p-4 sm:flex-row sm:items-center sm:justify-between sm:gap-6">
-            <div class="min-w-0 space-y-1.5">
+          <li class="flex flex-col gap-4 border border-border-subtle bg-void/60 p-4 md:flex-row md:items-center md:gap-6">
+            {project.cover && (
+              <div class="w-full shrink-0 md:w-[320px]">
+                <ProjectCover cover={project.cover} />
+              </div>
+            )}
+            <div class="min-w-0 flex-1 space-y-1.5">
               <h3 class="font-display text-lg tracking-[0.04em] text-bone uppercase">{project.title}</h3>
               <p class="max-w-[70ch] text-sm leading-relaxed text-muted">{project.summary}</p>
               {metric && (

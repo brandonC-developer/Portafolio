@@ -1,5 +1,6 @@
 import type { ImageMetadata } from 'astro';
 import facturacionModulos from '../assets/projects/facturacion-electronica-cr/modulos.svg';
+import sicopEstados from '../assets/projects/sicop-it/estados.svg';
 
 export type ProjectStatus =
   | 'En desarrollo'
@@ -364,6 +365,18 @@ export const PROJECTS: readonly Project[] = [
       { label: 'FUENTE', value: 'Datos abiertos verificados' },
       { label: 'VOLUMEN', value: '25 CSV / 549 MB' },
       { label: 'FASE', value: 'Investigación' },
+    ],
+    cover: {
+      src: sicopEstados,
+      alt: 'Gráfico de barras: 3 625 procedimientos de SICOP de octubre de 2026 por estado; los tres más frecuentes son En evaluación (1 266), En recepción de ofertas (807) y Contrato (710), y los otros 9 estados suman 842.',
+      caption: 'Datos del archivo de octubre de 2026 del Observatorio de Compra Pública; análisis propio.',
+    },
+    gallery: [
+      {
+        src: sicopEstados,
+        alt: 'Gráfico de barras: 3 625 procedimientos de SICOP de octubre de 2026 por estado; los tres más frecuentes son En evaluación (1 266), En recepción de ofertas (807) y Contrato (710), y los otros 9 estados suman 842.',
+        caption: 'Datos del archivo de octubre de 2026 del Observatorio de Compra Pública; análisis propio.',
+      },
     ],
     methodology: {
       transparency:
