@@ -10,6 +10,10 @@ export interface Props {
 
 const { gallery = [], clip } = Astro.props;
 const poster = clip ? await getImage({ src: clip.poster, width: 720, format: 'webp' }) : undefined;
+// Full-size versions for the 'Ver en grande' link (non-phone images only).
+const fullSrc = await Promise.all(
+  gallery.map((image) => (image.device === 'phone' ? undefined : getImage({ src: image.src, width: 1600, format: 'webp' }).then((r) => r.src))),
+);
 ---
 
 <div class="space-y-5">
@@ -18,7 +22,7 @@ const poster = clip ? await getImage({ src: clip.poster, width: 720, format: 'we
       <div class="flex justify-center border border-border-subtle bg-void/70 p-3">
         <video
           data-project-clip
-          class="max-h-[640px] w-auto max-w-full rounded-[1.1rem] border-[5px] border-[#1c2327]"
+          class="max-h-[520px] w-auto max-w-full rounded-[1.1rem] border-[5px] border-[#1c2327]"
           preload="none"
           muted
           playsinline
@@ -41,10 +45,10 @@ const poster = clip ? await getImage({ src: clip.poster, width: 720, format: 'we
     <div
       class:list={[
         'grid grid-cols-1 gap-4',
-        gallery.length > 1 ? 'sm:grid-cols-2' : 'max-w-4xl',
+        gallery.length > 1 ? 'sm:grid-cols-2' : 'max-w-3xl',
       ]}
     >
-      {gallery.map((image) => (
+      {gallery.map((image, idx) => (
         <figure class="space-y-2">
           <div
             class:list={[
@@ -65,12 +69,24 @@ const poster = clip ? await getImage({ src: clip.poster, width: 720, format: 'we
               }
               class:list={[
                 image.device === 'phone'
-                  ? 'max-h-[520px] w-auto rounded-[1.1rem] border-[5px] border-[#1c2327]'
-                  : 'h-auto w-full object-contain',
+                  ? 'max-h-[460px] w-auto rounded-[1.1rem] border-[5px] border-[#1c2327]'
+                  : 'h-auto max-h-[480px] w-full object-contain',
               ]}
             />
           </div>
-          {image.caption && <figcaption class="font-mono text-xs tracking-[0.06em] text-muted">{image.caption}</figcaption>}
+          {(image.caption || fullSrc[idx]) && (
+            <figcaption class="font-mono text-xs tracking-[0.06em] text-muted">
+              {image.caption}
+              {fullSrc[idx] && (
+                <>
+                  {" "}
+                  <a href={fullSrc[idx]} target="_blank" rel="noopener" class="text-cyan underline-offset-4 hover:underline">
+                    Ver en grande ↗<span class="visually-hidden"> (se abre en una pestaña nueva)</span>
+                  </a>
+                </>
+              )}
+            </figcaption>
+          )}
         </figure>
       ))}
     </div>

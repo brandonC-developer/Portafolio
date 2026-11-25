@@ -555,6 +555,14 @@ export function projectNumber(project: Project): string {
   return String(PROJECTS.indexOf(project) + 1).padStart(2, '0');
 }
 
+/** Shown once per project page, in the "Mi rol" block. */
+export const DEFAULT_TRANSPARENCY =
+  'El código lo escribieron agentes de IA. Mi trabajo fue diseñar el método, definir y restringir a los agentes, decidir y verificar los resultados.';
+
+export function transparencyText(project: Project): string {
+  return project.methodology.transparency ?? DEFAULT_TRANSPARENCY;
+}
+
 export function getProjectBySlug(slug: string): Project | undefined {
   return PROJECTS.find((project) => project.slug === slug);
 }

@@ -4,6 +4,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import ArchitectureDiagram from '../../components/projects/ArchitectureDiagram.astro';
 import ProjectMethodology from '../../components/projects/ProjectMethodology.astro';
 import ProjectMedia from '../../components/projects/ProjectMedia.astro';
+import ProjectSummary from '../../components/projects/ProjectSummary.astro';
 import {
   PROJECTS,
   getNextProject,
@@ -46,7 +47,7 @@ const num = (id: string) => pad(sectionDefs.findIndex((section) => section.id ==
   description={project.summary}
   ogType="article"
   backHref={withBase('/proyectos')}
-  backLabel="Volver al índice"
+  backLabel="Todos los proyectos"
   dossierCode={projectNumber(project)}
   footerActionHref={withBase(`/proyectos/${nextProject.slug}`)}
   footerActionLabel={`Siguiente proyecto → (${nextProject.title})`}
@@ -93,12 +94,11 @@ const num = (id: string) => pad(sectionDefs.findIndex((section) => section.id ==
 
       <!-- Brass-framed metadata bar -->
       <div class="border border-[var(--accent-brass-dim)] bg-surface/90 px-4 py-3 font-mono text-xs tracking-[0.1em] uppercase">
-        <div class="flex flex-wrap items-center gap-x-4 gap-y-2">
+        <div class="flex flex-col gap-y-2">
           <p class="text-muted">
             <span class="text-bone">Categorías:</span>{' '}
             <span>{project.categories.join(' · ')}</span>
           </p>
-          <span aria-hidden="true" class="hidden text-brass/70 sm:inline">|</span>
           <p class="text-muted">
             <span class="text-bone">Tecnologías:</span>{' '}
             <span class="text-cyan/95">{project.technologies.join(' · ')}</span>
@@ -106,7 +106,10 @@ const num = (id: string) => pad(sectionDefs.findIndex((section) => section.id ==
         </div>
       </div>
 
-      <!-- Project Media / Gallery (Immediately below categories) -->
+      <!-- Results and role first, then the visual evidence -->
+      <ProjectSummary project={project} />
+
+      <!-- Project Media / Gallery -->
       {hasMedia && (
         <section aria-label="Galería y evidencia visual del proyecto" class="pt-2">
           <ProjectMedia gallery={project.gallery} clip={project.clip} />
