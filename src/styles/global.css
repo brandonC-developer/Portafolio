@@ -492,7 +492,10 @@
   }
 }
 
+/* Cards with an image are full width: show the whole summary */
 .summary-clamp.summary-clamp--4 {
-  -webkit-line-clamp: 4;
-  line-clamp: 4;
+  display: block;
+  -webkit-line-clamp: unset;
+  line-clamp: none;
+  overflow: visible;
 }
