@@ -3,7 +3,7 @@ import type { Lang } from '../../i18n/lang';
 import { withBase } from '../../lib/url';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import {
-  PROJECTS,
+  getProjects,
   PROJECT_STATUSES,
   getProjectCounts,
   projectNumber,
@@ -34,6 +34,7 @@ const formatCount = (value: number) => String(value).padStart(2, '0');
 export interface Props { lang: Lang }
 const { lang } = Astro.props;
 const tr = t(lang);
+const PROJECTS = getProjects(lang);
 ---
 
 <BaseLayout

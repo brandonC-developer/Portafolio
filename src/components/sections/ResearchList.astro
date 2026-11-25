@@ -3,11 +3,12 @@ import { withBase } from '../../lib/url';
 import { langOf } from '../../i18n/lang';
 import { t } from '../../i18n/ui';
 import { path } from '../../i18n/routes';
-import { RESEARCH_PROJECTS } from '../../data/projects';
+import { getResearchProjects } from '../../data/projects';
 import ProjectCover from '../ui/ProjectCover.astro';
 
 const lang = langOf(Astro);
 const tr = t(lang);
+const RESEARCH_PROJECTS = getResearchProjects(lang);
 ---
 
 {RESEARCH_PROJECTS.length > 0 && (

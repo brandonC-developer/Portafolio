@@ -23,7 +23,7 @@ export interface Props {
 }
 
 const { project, lang } = Astro.props;
-const nextProject = getNextProject(project.slug);
+const nextProject = getNextProject(project.slug, lang);
 const tr = t(lang);
 
 

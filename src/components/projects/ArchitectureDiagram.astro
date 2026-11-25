@@ -1,11 +1,13 @@
 ---
 import type { Project } from '../../data/projects';
+import { langOf } from '../../i18n/lang';
 
 export interface Props {
   project: Project;
 }
 
 const { project } = Astro.props;
+const lang = langOf(Astro);
 
 interface DiagramStep {
   code: string;
@@ -143,13 +145,63 @@ const DIAGRAMS: Record<string, DiagramSpec> = {
   },
 };
 
-const spec = DIAGRAMS[project.slug] ?? {
-  heading: 'Arquitectura',
+/** English labels, same order as DIAGRAMS (titles of steps that are proper names stay as they are). */
+const DIAGRAMS_EN: Record<string, { heading: string; subtitle: string; steps: readonly { title: string; lines: readonly string[] }[] }> = {
+  'facturacion-electronica-cr': {
+    heading: 'Modular monolith // v4.4 flow',
+    subtitle: 'Validated with XSD and a local simulator (not sent to Hacienda)',
+    steps: [
+      { title: 'Domain & XML', lines: ['Invoice / receipt v4.4', 'XSD validation'] },
+      { title: 'XAdES-EPES signing', lines: ['Isolated module', 'Immutable archive'] },
+      { title: 'Queue & sequence', lines: ['PostgreSQL 18', 'Retries and idempotency'] },
+      { title: 'Hacienda client', lines: ['Auth / submit / query', 'Simulator (14 assumptions)'] },
+    ],
+  },
+  'app-apart': {
+    heading: 'Offline architecture // Android 13+',
+    subtitle: 'Local Room (SQLite) persistence, no server',
+    steps: [
+      { title: 'Compose UI', lines: ['Material 3', 'Summary and calendar'] },
+      { title: 'Payment logic', lines: ['Monthly dates', 'JSON backup'] },
+      { title: 'Room (SQLite)', lines: ['Single source of truth', '100% offline'] },
+      { title: 'Exact alarms', lines: ['3, 2, 1 and 0 days', 'WhatsApp or phone call'] },
+    ],
+  },
+  'app-scan': {
+    heading: 'Offline processing system',
+    subtitle: 'Camera permission only · Ports and adapters',
+    steps: [
+      { title: 'Camera capture', lines: ['Native Android', 'No Internet permission'] },
+      { title: 'OpenCV & UVDoc', lines: ['Crop and perspective', 'Page flattening'] },
+      { title: 'Tesseract OCR', lines: ['On-device recognition', 'Swappable engine'] },
+      { title: 'Own exporters', lines: ['DOCX · PDF · Markdown', 'No external libraries'] },
+    ],
+  },
+  'sicop-it': {
+    heading: 'Ingestion and summary flow // Phase 0',
+    subtitle: 'Verified source (Observatory) · No code yet',
+    steps: [
+      { title: 'Observatory CSV', lines: ['Monthly files', '3,625 proc. (Oct 2026)'] },
+      { title: 'Periodic ingestion', lines: ['Orchestration (ADR)', 'Extraction schema'] },
+      { title: 'AI summary', lines: ['Provider to be decided', 'Link to the original'] },
+      { title: 'Static web MVP', lines: ['No auth or payments', 'Free to use'] },
+    ],
+  },
+};
+
+const base = DIAGRAMS[project.slug];
+const en = DIAGRAMS_EN[project.slug];
+const localized: DiagramSpec | undefined = base && lang === 'en' && en
+  ? { heading: en.heading, subtitle: en.subtitle, steps: base.steps.map((step, i) => ({ ...step, title: en.steps[i]?.title ?? step.title, lines: en.steps[i]?.lines ?? step.lines })) }
+  : base;
+
+const spec = localized ?? {
+  heading: lang === 'en' ? 'Architecture' : 'Arquitectura',
   subtitle: project.title,
   steps: project.technologies.slice(0, 4).map((tech, idx) => ({
     code: String(idx + 1).padStart(2, '0'),
     title: tech,
-    lines: ['Módulo del sistema'],
+    lines: [lang === 'en' ? 'System module' : 'Módulo del sistema'],
     accent: idx % 2 === 0 ? 'cyan' : 'brass',
   })),
 };

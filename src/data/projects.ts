@@ -7,6 +7,8 @@ import portafolioPortada from '../assets/projects/portafolio-3d/portada.jpg';
 import scanAntes from '../assets/projects/app-scan/antes.jpg';
 import scanDespues from '../assets/projects/app-scan/despues.png';
 import scanPoster from '../assets/projects/app-scan/poster.jpg';
+import type { Lang } from '../i18n/lang';
+import { PROJECTS_EN } from './projects.en';
 
 export type ProjectStatus =
   | 'En desarrollo'
@@ -98,6 +100,30 @@ export interface Project {
   gallery?: readonly ProjectImage[];
   clip?: ProjectClip;
   links?: ProjectLinks;
+}
+
+export type ProjectSlug = 'facturacion-electronica-cr' | 'app-apart' | 'app-scan' | 'portafolio-3d' | 'sicop-it';
+
+interface ImageText { alt: string; caption?: string }
+
+/** Every translatable text of a project. Images, slugs, status and links stay shared. */
+export interface ProjectText {
+  title: string;
+  summary: string;
+  categories: readonly string[];
+  technologies: readonly string[];
+  problem: string;
+  solution: string;
+  keyDecisions: readonly string[];
+  verification: ProjectVerification;
+  statusAndNextSteps: string;
+  disclaimer?: string;
+  metrics: readonly ProjectMetric[];
+  methodology: ProjectMethodology;
+  cover?: ImageText;
+  coverAfter?: ImageText;
+  gallery?: readonly ImageText[];
+  clipCaption?: string;
 }
 
 export const PROJECT_STATUSES: readonly ProjectStatus[] = [
@@ -552,25 +578,51 @@ export const RESEARCH_PROJECTS: readonly Project[] = PROJECTS.filter((project) =
 
 /** Two-digit display number ("01", "02"…) by position in PROJECTS; replaces internal codes in the UI. */
 export function projectNumber(project: Project): string {
-  return String(PROJECTS.indexOf(project) + 1).padStart(2, '0');
+  return String(PROJECTS.findIndex((p) => p.slug === project.slug) + 1).padStart(2, '0');
 }
+
+/** English project: shared images, slugs, status and links + translated texts. */
+function toEnglish(project: Project): Project {
+  const tx = PROJECTS_EN[project.slug as ProjectSlug];
+  const img = (base: ProjectImage | undefined, text: { alt: string; caption?: string } | undefined) =>
+    base && text ? { ...base, alt: text.alt, caption: text.caption } : base;
+  return {
+    ...project,
+    title: tx.title, summary: tx.summary, categories: tx.categories, technologies: tx.technologies,
+    problem: tx.problem, solution: tx.solution, keyDecisions: tx.keyDecisions, verification: tx.verification,
+    statusAndNextSteps: tx.statusAndNextSteps, disclaimer: tx.disclaimer, metrics: tx.metrics, methodology: tx.methodology,
+    cover: img(project.cover, tx.cover),
+    coverAfter: img(project.coverAfter, tx.coverAfter),
+    gallery: project.gallery?.map((g, i) => img(g, tx.gallery?.[i]) as ProjectImage),
+    clip: project.clip && tx.clipCaption ? { ...project.clip, caption: tx.clipCaption } : project.clip,
+  };
+}
+
+const PROJECTS_BY_LANG: Record<Lang, readonly Project[]> = { es: PROJECTS, en: PROJECTS.map(toEnglish) };
+
+export const getProjects = (lang: Lang): readonly Project[] => PROJECTS_BY_LANG[lang];
+export const getBuiltProjects = (lang: Lang) => getProjects(lang).filter((p) => p.status !== RESEARCH_STATUS);
+export const getResearchProjects = (lang: Lang) => getProjects(lang).filter((p) => p.status === RESEARCH_STATUS);
 
 /** Shown once per project page, in the "Mi rol" block. */
-export const DEFAULT_TRANSPARENCY =
-  'El código lo escribieron agentes de IA. Mi trabajo fue diseñar el método, definir y restringir a los agentes, decidir y verificar los resultados.';
+export const DEFAULT_TRANSPARENCY: Record<Lang, string> = {
+  es: 'El código lo escribieron agentes de IA. Mi trabajo fue diseñar el método, definir y restringir a los agentes, decidir y verificar los resultados.',
+  en: 'The code was written by AI agents. My work was to design the method, define and constrain the agents, make the decisions and verify the results.',
+};
 
-export function transparencyText(project: Project): string {
-  return project.methodology.transparency ?? DEFAULT_TRANSPARENCY;
+export function transparencyText(project: Project, lang: Lang = 'es'): string {
+  return project.methodology.transparency ?? DEFAULT_TRANSPARENCY[lang];
 }
 
-export function getProjectBySlug(slug: string): Project | undefined {
-  return PROJECTS.find((project) => project.slug === slug);
+export function getProjectBySlug(slug: string, lang: Lang = 'es'): Project | undefined {
+  return getProjects(lang).find((project) => project.slug === slug);
 }
 
-export function getNextProject(currentSlug: string): Project {
-  const index = PROJECTS.findIndex((project) => project.slug === currentSlug);
-  const nextIndex = index === -1 ? 0 : (index + 1) % PROJECTS.length;
-  return PROJECTS[nextIndex];
+export function getNextProject(currentSlug: string, lang: Lang = 'es'): Project {
+  const list = getProjects(lang);
+  const index = list.findIndex((project) => project.slug === currentSlug);
+  const nextIndex = index === -1 ? 0 : (index + 1) % list.length;
+  return list[nextIndex];
 }
 
 export function getProjectCounts(): {
