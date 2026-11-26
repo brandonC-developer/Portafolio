@@ -10,7 +10,7 @@ const NAME = 'Brandon Cárdenas Estrada';
 const TITLE = 'Backend & Full-Stack Developer · Node.js · TypeScript';
 const CONTACT = [
   { text: 'Cartago, Costa Rica' },
-  { text: 'crbrandon97@gmail.com', url: 'mailto:crbrandon97@gmail.com' },
+  { text: 'crbrandon.it@gmail.com', url: 'mailto:crbrandon.it@gmail.com' },
   { text: 'linkedin.com/in/brandon-cardenas-estrada', url: 'https://www.linkedin.com/in/brandon-cardenas-estrada' },
   { text: 'github.com/brandonC-developer', url: 'https://github.com/brandonC-developer' },
 ];
