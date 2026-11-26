@@ -10,7 +10,7 @@ const NAME = 'Brandon Cárdenas Estrada';
 const TITLE = 'Backend & Full-Stack Developer · Node.js · TypeScript';
 const CONTACT = [
   { text: 'Cartago, Costa Rica' },
-  { text: 'perucrbrandon@gmail.com', url: 'mailto:perucrbrandon@gmail.com' },
+  { text: 'crbrandon97@gmail.com', url: 'mailto:crbrandon97@gmail.com' },
   { text: 'linkedin.com/in/brandon-cardenas-estrada', url: 'https://www.linkedin.com/in/brandon-cardenas-estrada' },
   { text: 'github.com/brandonC-developer', url: 'https://github.com/brandonC-developer' },
 ];
@@ -68,7 +68,7 @@ const PROJECTS = [
     ],
   },
   {
-    head: 'Portafolio bilingüe ilustrado en 3D',
+    head: 'Portafolio en 3D',
     meta: 'en desarrollo · Astro 7, TypeScript, Blender',
     bullets: [
       'Sitio estático en español e inglés cuya portada es una estación de trabajo modelada en Blender; 538 pruebas unitarias (99,57 % de líneas en la lógica) y 9 puertas de calidad definidas, entre ellas accesibilidad WCAG 2.2 AA.',

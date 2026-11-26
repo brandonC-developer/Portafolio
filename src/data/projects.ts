@@ -4,8 +4,6 @@ import sicopEstados from '../assets/projects/sicop-it/estados.svg';
 import apartSemana from '../assets/projects/app-apart/semana.png';
 import apartCalendario from '../assets/projects/app-apart/calendario.png';
 import portafolioPortada from '../assets/projects/portafolio-3d/portada.jpg';
-import scanAntes from '../assets/projects/app-scan/antes.jpg';
-import scanDespues from '../assets/projects/app-scan/despues.png';
 import scanPoster from '../assets/projects/app-scan/poster.jpg';
 import type { Lang } from '../i18n/lang';
 import { PROJECTS_EN } from './projects.en';
@@ -354,27 +352,11 @@ export const PROJECTS: readonly Project[] = [
       { label: 'EXPORTA', value: 'DOCX · PDF · MD' },
     ],
     cover: {
-      src: scanAntes,
-      alt: 'Foto de una hoja impresa, un acta de reunión de ejemplo, sobre un escritorio de madera: la hoja está inclinada, vista en perspectiva y con el papel algo curvado.',
-      caption: 'Antes: la foto tal como llega a la app.',
+      src: scanPoster,
+      alt: 'Captura de pantalla de la app App Scan lista para escanear y procesar documentos en el teléfono.',
+      caption: 'App Scan en ejecución.',
     },
-    coverAfter: {
-      src: scanDespues,
-      alt: 'La misma acta después de procesarla en la app: página recortada, enderezada y aplanada, con el título, los acuerdos y la tabla de seguimiento legibles.',
-      caption: 'Después: página recortada, enderezada y aplanada en el teléfono.',
-    },
-    gallery: [
-      {
-        src: scanAntes,
-        alt: 'Foto de una hoja impresa, un acta de reunión de ejemplo, sobre un escritorio de madera: la hoja está inclinada, vista en perspectiva y con el papel algo curvado.',
-        caption: 'Antes: la foto tal como llega a la app.',
-      },
-      {
-        src: scanDespues,
-        alt: 'La misma acta después de procesarla en la app: página recortada, enderezada y aplanada, con el título, los acuerdos y la tabla de seguimiento legibles.',
-        caption: 'Después: página recortada, enderezada y aplanada en el teléfono.',
-      },
-    ],
+    gallery: [],
     clip: {
       webm: '/media/app-scan-demo.webm',
       poster: scanPoster,
@@ -411,7 +393,7 @@ export const PROJECTS: readonly Project[] = [
   {
     code: 'INV-005',
     slug: 'portafolio-3d',
-    title: 'Portafolio bilingüe ilustrado en 3D',
+    title: 'Portafolio en 3D',
     status: 'En desarrollo',
     summary:
       'Portafolio estático en español e inglés cuya portada es una estación de trabajo modelada en Blender, con objetos que llevan a cada sección. Hecho con Astro 7 y protegido por 9 puertas de calidad.',

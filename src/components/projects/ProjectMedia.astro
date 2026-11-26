@@ -2,8 +2,6 @@
 import { Image, getImage } from 'astro:assets';
 import type { ProjectClip, ProjectImage } from '../../data/projects';
 import { withBase } from '../../lib/url';
-import { langOf } from '../../i18n/lang';
-import { t } from '../../i18n/ui';
 
 export interface Props {
   gallery?: readonly ProjectImage[];
@@ -11,11 +9,19 @@ export interface Props {
 }
 
 const { gallery = [], clip } = Astro.props;
-const tr = t(langOf(Astro));
 const poster = clip ? await getImage({ src: clip.poster, width: 720, format: 'webp' }) : undefined;
-// Full-size versions for the 'Ver en grande' link (non-phone images only).
-const fullSrc = await Promise.all(
-  gallery.map((image) => (image.device === 'phone' ? undefined : getImage({ src: image.src, width: 1600, format: 'webp' }).then((r) => r.src))),
+
+// Full-size versions for the lightbox modal
+const fullImages = await Promise.all(
+  gallery.map(async (image) => {
+    const optimized = await getImage({ src: image.src, width: 1920, format: 'webp' });
+    return {
+      src: optimized.src,
+      width: optimized.attributes.width,
+      height: optimized.attributes.height,
+      alt: image.alt,
+    };
+  }),
 );
 ---
 
@@ -48,16 +54,18 @@ const fullSrc = await Promise.all(
     <div
       class:list={[
         'grid grid-cols-1 gap-4',
-        gallery.length > 1 ? 'sm:grid-cols-2' : 'max-w-3xl',
+        gallery.length > 1 ? 'sm:grid-cols-2' : 'mx-auto max-w-3xl',
       ]}
     >
       {gallery.map((image, idx) => (
-        <figure class="space-y-2">
-          <div
-            class:list={[
-              'flex justify-center border border-border-subtle bg-void/70 p-2 sm:p-3',
-              image.device === 'phone' && 'py-4',
-            ]}
+        <div class="group relative">
+          <button
+            type="button"
+            data-image-zoom-trigger
+            data-full-src={fullImages[idx].src}
+            data-alt={image.alt}
+            aria-label={`Ver imagen ampliada: ${image.alt}`}
+            class="group/btn relative flex w-full cursor-zoom-in justify-center border border-border-subtle bg-void/70 p-2 transition-all hover:border-cyan/70 hover:shadow-[0_0_15px_rgba(0,229,195,0.15)] sm:p-3"
           >
             <Image
               src={image.src}
@@ -76,33 +84,52 @@ const fullSrc = await Promise.all(
                   : 'h-auto max-h-[480px] w-full object-contain',
               ]}
             />
-          </div>
-          {(image.caption || fullSrc[idx]) && (
-            <figcaption class="font-mono text-xs tracking-[0.06em] text-muted">
-              {image.caption}
-              {fullSrc[idx] && (
-                <>
-                  {" "}
-                  <a href={fullSrc[idx]} target="_blank" rel="noopener" class="text-cyan underline-offset-4 hover:underline">
-                    {tr('media.full')}<span class="visually-hidden">{tr('media.newTab')}</span>
-                  </a>
-                </>
-              )}
-            </figcaption>
-          )}
-        </figure>
+            <span
+              aria-hidden="true"
+              class="pointer-events-none absolute right-3 bottom-3 rounded border border-border-subtle bg-void/90 px-2 py-1 font-mono text-[10px] tracking-wider text-muted opacity-0 transition-opacity group-hover/btn:opacity-100 group-focus-visible/btn:opacity-100"
+            >
+              AMPLIAR ⤢
+            </span>
+          </button>
+        </div>
       ))}
     </div>
   )}
+
+  <!-- Lightbox Modal -->
+  <dialog
+    id="media-lightbox"
+    class="backdrop:bg-void/90 backdrop:backdrop-blur-sm fixed inset-0 m-auto max-h-[92vh] max-w-[94vw] border border-border-subtle bg-surface/95 p-3 text-bone shadow-2xl open:flex open:flex-col open:items-center sm:p-5"
+    aria-label="Vista ampliada de imagen"
+  >
+    <div class="flex w-full justify-end pb-3">
+      <button
+        type="button"
+        data-lightbox-close
+        class="bevel-action bevel-action--subtle !min-h-9 !px-3 !text-xs"
+        aria-label="Cerrar vista ampliada"
+      >
+        <span>✕ CERRAR</span>
+      </button>
+    </div>
+    <div class="flex max-h-[80vh] w-full items-center justify-center overflow-auto">
+      <img
+        id="lightbox-img"
+        src=""
+        alt=""
+        class="h-auto max-h-[78vh] w-auto max-w-full object-contain"
+      />
+    </div>
+  </dialog>
 </div>
 
 <script>
-  const initClip = () => {
+  const initMedia = () => {
+    // 1. Clip Video Autoplay
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
     for (const video of document.querySelectorAll<HTMLVideoElement>('[data-project-clip]')) {
       if (video.dataset.bound === 'true') continue;
       video.dataset.bound = 'true';
-      // Once the viewer pauses it by hand, scrolling never restarts it.
       video.addEventListener('pause', (event) => {
         if (event.isTrusted && video.dataset.autoPaused !== 'true') video.dataset.userPaused = 'true';
         video.dataset.autoPaused = 'false';
@@ -119,7 +146,39 @@ const fullSrc = await Promise.all(
       }, { threshold: 0.5 });
       observer.observe(video);
     }
+
+    // 2. Image Lightbox
+    const dialog = document.getElementById('media-lightbox') as HTMLDialogElement | null;
+    const lightboxImg = document.getElementById('lightbox-img') as HTMLImageElement | null;
+    const closeBtn = document.querySelector('[data-lightbox-close]');
+
+    if (dialog && lightboxImg) {
+      document.querySelectorAll<HTMLButtonElement>('[data-image-zoom-trigger]').forEach((btn) => {
+        if (btn.dataset.bound === 'true') return;
+        btn.dataset.bound = 'true';
+
+        btn.addEventListener('click', () => {
+          const src = btn.dataset.fullSrc || '';
+          const alt = btn.dataset.alt || '';
+          lightboxImg.src = src;
+          lightboxImg.alt = alt;
+          dialog.showModal();
+        });
+      });
+
+      closeBtn?.addEventListener('click', () => {
+        dialog.close();
+      });
+
+      // Close on clicking backdrop
+      dialog.addEventListener('click', (event) => {
+        if (event.target === dialog) {
+          dialog.close();
+        }
+      });
+    }
   };
-  initClip();
-  document.addEventListener('astro:page-load', initClip);
+
+  initMedia();
+  document.addEventListener('astro:page-load', initMedia);
 </script>

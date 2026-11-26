@@ -14,7 +14,6 @@
 
 ## Global Constraints
 
-- **Disponibilidad, un solo texto en todo el sitio**, igual que en el CV: `Presencial en Cartago · Híbrido en el GAM · Remoto`. Se guarda en `PROFILE.availability`.
 - **Estado de SICOP:** `'Documentado'` pasa a llamarse **`'En investigación'`** en todo el código y en el texto visible.
 - **No queda jerga** en la interfaz: sin «expediente», «dossier» ni «arquitecturas documentadas».
 - **Frase de transparencia:** aparece **una sola vez por ficha**, en el bloque «Mi rol», y se quita de la sección de metodología. SICOP conserva su texto propio («Aún no hay código…»).
@@ -81,10 +80,8 @@ Esperado: `mirol=1`, `dt` ≥ 4 y `transp=1` en las 5 fichas.
 
 **Files:**
 - Modify: `src/components/sections/Hero.astro`
-- Modify: `src/data/profile.ts` (`availability`)
 
 **Interfaces:**
-- Produces: `PROFILE.availability: 'Presencial en Cartago · Híbrido en el GAM · Remoto'`.
 - Consumes: `PROJECTS` y `getProjectBySlug` de `projects.ts`.
 
 - [ ] **Step 1: Lista de pruebas en `Hero.astro`**, solo con referencias y sin valores copiados:
