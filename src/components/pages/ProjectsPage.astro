@@ -16,19 +16,6 @@ const counts = getProjectCounts();
 // Only offer statuses that currently have at least one project.
 const activeStatuses = PROJECT_STATUSES.filter((status) => counts.byStatus[status] > 0);
 
-const FILTER_TECHNOLOGIES = [
-  'TypeScript',
-  'Node 24',
-  'PostgreSQL 18',
-  'Kotlin',
-  'Android',
-  'Tesseract',
-  'Jetpack Compose',
-  'Web estática',
-] as const;
-// 'Web estática' is SICOP's technology label; English data uses 'Static web'.
-const techLabel = (tech: string) => (tech === 'Web estática' && Astro.props.lang === 'en' ? 'Static web' : tech);
-
 const formatCount = (value: number) => String(value).padStart(2, '0');
 
 export interface Props { lang: Lang }
@@ -120,30 +107,6 @@ const PROJECTS = getProjects(lang);
               class="archive-pill bevel-action"
             >
               {statusLabel(status, lang)}
-            </button>
-          ))}
-        </div>
-
-        <span
-          aria-hidden="true"
-          class="hidden h-6 w-px bg-[var(--accent-brass-dim)] md:inline-block"
-        />
-
-        <div role="group" aria-labelledby="filter-tech-label" class="flex flex-wrap items-center gap-2">
-          <span
-            id="filter-tech-label"
-            class="mr-1 font-mono text-xs tracking-[0.14em] text-muted uppercase"
-          >
-            {tr('projects.stackLabel')}
-          </span>
-          {FILTER_TECHNOLOGIES.map((tech) => (
-            <button
-              type="button"
-              data-filter-tech={techLabel(tech)}
-              aria-pressed="false"
-              class="archive-pill bevel-action"
-            >
-              {techLabel(tech)}
             </button>
           ))}
         </div>

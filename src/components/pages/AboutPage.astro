@@ -25,8 +25,6 @@ const CONTENT = {
       { label: 'Nombre', value: 'Brandon Cárdenas Estrada' },
       { label: 'Ubicación', value: 'Cartago, Costa Rica' },
       { label: 'Enfoque', value: 'Backend & Full-Stack' },
-      { label: 'Idiomas', value: 'ES Nativo · EN Prof. · DE Elem.' },
-      { label: 'Disponibilidad', value: PROFILE.availability.es, active: true },
     ],
     timeline: [
       {
@@ -59,8 +57,6 @@ const CONTENT = {
       { label: 'Name', value: 'Brandon Cárdenas Estrada' },
       { label: 'Location', value: 'Cartago, Costa Rica' },
       { label: 'Focus', value: 'Backend & Full-Stack' },
-      { label: 'Languages', value: 'ES Native · EN Professional · DE Basic' },
-      { label: 'Availability', value: PROFILE.availability.en, active: true },
     ],
     timeline: [
       {
@@ -134,13 +130,6 @@ const stackGroups = CONTENT[lang].stackGroups;
         </p>
 
         <div class="no-print flex flex-wrap items-center gap-4 pt-1">
-          <button
-            type="button"
-            data-print-dossier
-            class="bevel-action bevel-action--brass cursor-pointer"
-          >
-            <span>{tr('about.page.printBtn')}</span>
-          </button>
           {cv && (
             <a href={cv} download class="bevel-action bevel-action--brass">
               <span>{tr('cta.downloadCvPdf')}</span>
@@ -277,20 +266,4 @@ const stackGroups = CONTENT[lang].stackGroups;
       </div>
     </div>
   </div>
-
-  <script>
-    const handlePrintClick = (event: MouseEvent) => {
-      const target = event.target;
-      if (!(target instanceof Element)) return;
-      if (target.closest('[data-print-dossier]')) {
-        window.print();
-      }
-    };
-
-    const w = window as Window & { __dossierPrintBound?: boolean };
-    if (!w.__dossierPrintBound) {
-      document.addEventListener('click', handlePrintClick);
-      w.__dossierPrintBound = true;
-    }
-  </script>
 </BaseLayout>
