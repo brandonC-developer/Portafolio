@@ -22,7 +22,6 @@ const PROFILE =
 const SKILLS = [
   ['Tecnologías de trabajo', 'Node.js, TypeScript, JavaScript, React, Next.js, MySQL, Redis, Google Maps API, Medusa.js, WooCommerce, Git, Docker.'],
   ['Desarrollo con agentes de IA', 'Claude Code, Cursor, Antigravity; agentes de investigación, revisión y verificación; agent skills; investigación de buenas prácticas con fuentes.'],
-  ['Tecnologías en proyectos dirigidos con IA', 'Python, Django, PostgreSQL, Kotlin, Android, Jetpack Compose, OpenCV, Tesseract OCR, XML y XSD, firma XAdES-EPES, Astro, Blender, Vitest, Playwright, Stryker (pruebas de mutación), dependency-cruiser.'],
   ['Análisis', 'elicitación de requisitos, ingeniería inversa de reglas de negocio, casos de uso.'],
 ];
 
@@ -39,56 +38,18 @@ const EXPERIENCE = {
   ],
 };
 
-const PROJECTS_INTRO =
-  'Desarrollados con agentes de IA: el código lo escribieron los agentes; mi rol fue diseñar el método, definir y restringir a los agentes de investigación, revisión y verificación, decidir y verificar los resultados.';
-
-const PROJECTS = [
-  {
-    head: 'Facturación electrónica CR',
-    meta: 'en desarrollo · Node.js 24, TypeScript, PostgreSQL 18',
-    bullets: [
-      'Comprobantes v4.4 en XML que validan contra los XSD oficiales de Hacienda (revisiones 2024 y 2026), con firma XAdES-EPES y un cliente de envío probado contra un simulador.',
-      'Verificación: revisor independiente de solo lectura, CI que bloquea (tipos, lint, fronteras entre módulos con dependency-cruiser, cobertura mínima del 90 % en el dominio), pruebas de mutación con Stryker (97,8 % en el módulo XML) y 29 decisiones de arquitectura documentadas (ADR).',
-    ],
-  },
-  {
-    head: 'Sistema de gestión de alquileres',
-    meta: 'en desarrollo · Kotlin, Android, Django, PostgreSQL',
-    bullets: [
-      'App Android sin conexión, con las funciones principales terminadas: cobros, recordatorios automáticos y asistente de voz; 171 pruebas automatizadas (106 unitarias y 65 en el dispositivo).',
-      'Versión web en desarrollo con Django y PostgreSQL: una restricción de exclusión impide contratos solapados y los roles de base de datos protegen el historial. Metodología con agentes documentada en 6 fases basada en estándares ISO/IEC/IEEE.',
-    ],
-  },
-  {
-    head: 'App Scan — escáner de documentos',
-    meta: 'prototipo · Kotlin, Android',
-    bullets: [
-      'Recorte y corrección de perspectiva (OpenCV), aplanado de páginas (UVDoc) y OCR local (Tesseract), sin Internet y solo con permiso de cámara.',
-      'Exporta a DOCX, PDF y Markdown con generadores propios, sin librerías externas.',
-    ],
-  },
-  {
-    head: 'Portafolio en 3D',
-    meta: 'en desarrollo · Astro 7, TypeScript, Blender',
-    bullets: [
-      'Sitio estático en español e inglés cuya portada es una estación de trabajo modelada en Blender; 538 pruebas unitarias (99,57 % de líneas en la lógica) y 9 puertas de calidad definidas, entre ellas accesibilidad WCAG 2.2 AA.',
-    ],
-  },
-];
-
 const EDUCATION = [
   ['Bachillerato en Ingeniería Informática', ' — Universidad Estatal a Distancia (UNED) · mayo 2026 – diciembre 2028 (en curso)'],
   ['Diplomado en Tecnologías de la Información', ' — Colegio Universitario de Cartago (CUC) · abril 2022 – diciembre 2026'],
   ['Ingeniería Electrónica (no concluida)', ' — Tecnológico de Costa Rica (TEC). Base en electrónica y diseño de placas de circuito impreso (PCB).'],
 ];
-const COURSES = 'Software Development with Claude Code · Introduction to AI Agents · Introduction to Agent Skills · Elicitación de requisitos para el análisis empresarial';
 const LANGUAGES = 'Español nativo · Inglés profesional · Alemán elemental';
 
 // ---------- English content (same structure) ----------
 const LANG = process.argv[4] === 'en' ? 'en' : 'es';
 const H = {
-  es: { profile: 'Perfil profesional', skills: 'Habilidades técnicas', experience: 'Experiencia', projects: 'Proyectos', education: 'Educación', courses: 'Formación complementaria', languages: 'Idiomas', htmlLang: 'es', docLang: 'es-CR' },
-  en: { profile: 'Professional summary', skills: 'Technical skills', experience: 'Experience', projects: 'Projects', education: 'Education', courses: 'Additional training', languages: 'Languages', htmlLang: 'en', docLang: 'en-US' },
+  es: { profile: 'Perfil profesional', skills: 'Habilidades técnicas', experience: 'Experiencia', education: 'Educación', languages: 'Idiomas', htmlLang: 'es', docLang: 'es-CR' },
+  en: { profile: 'Professional summary', skills: 'Technical skills', experience: 'Experience', education: 'Education', languages: 'Languages', htmlLang: 'en', docLang: 'en-US' },
 };
 const EN = {
   TITLE,
@@ -98,7 +59,6 @@ const EN = {
   SKILLS: [
     ['Day-to-day technologies', 'Node.js, TypeScript, JavaScript, React, Next.js, MySQL, Redis, Google Maps API, Medusa.js, WooCommerce, Git, Docker.'],
     ['Development with AI agents', 'Claude Code, Cursor, Antigravity; research, review and verification agents; agent skills; best-practice research with sources.'],
-    ['Technologies in AI-directed projects', 'Python, Django, PostgreSQL, Kotlin, Android, Jetpack Compose, OpenCV, Tesseract OCR, XML and XSD, XAdES-EPES signatures, Astro, Blender, Vitest, Playwright, Stryker (mutation testing), dependency-cruiser.'],
     ['Analysis', 'requirements elicitation, business-rule reverse engineering, use cases.'],
   ],
   EXPERIENCE: {
@@ -113,50 +73,14 @@ const EN = {
       'I take part in the WooCommerce to Medusa migration: I analyze current behavior, extract business rules by reverse engineering and document specifications and use cases.',
     ],
   },
-  PROJECTS_INTRO:
-    'Built with AI agents: the agents wrote the code; my role was to design the method, define and constrain the research, review and verification agents, make the decisions and verify the results.',
-  PROJECTS: [
-    {
-      head: 'Costa Rica e-invoicing',
-      meta: 'in development · Node.js 24, TypeScript, PostgreSQL 18',
-      bullets: [
-        'v4.4 receipts in XML that validate against the official XSD schemas of Costa Rica\'s tax authority (Hacienda; 2024 and 2026 revisions), with XAdES-EPES signatures and a submission client tested against a simulator.',
-        'Verification: an independent read-only reviewer, blocking CI (types, lint, module boundaries with dependency-cruiser, 90% minimum coverage on the domain), mutation testing with Stryker (97.8% on the XML module) and 29 documented architecture decision records (ADRs).',
-      ],
-    },
-    {
-      head: 'Rental management system',
-      meta: 'in development · Kotlin, Android, Django, PostgreSQL',
-      bullets: [
-        'Offline Android app with its core features done: payments, automatic reminders and a voice assistant; 171 automated tests (106 unit tests and 65 on the device).',
-        'Web version in development with Django and PostgreSQL: an exclusion constraint prevents overlapping leases and database roles protect the history. Agent-driven method documented in 6 phases based on ISO/IEC/IEEE standards.',
-      ],
-    },
-    {
-      head: 'App Scan — document scanner',
-      meta: 'prototype · Kotlin, Android',
-      bullets: [
-        'Cropping and perspective correction (OpenCV), page flattening (UVDoc) and on-device OCR (Tesseract), offline and with the camera permission only.',
-        'Exports to DOCX, PDF and Markdown with its own generators, without external libraries.',
-      ],
-    },
-    {
-      head: 'Bilingual portfolio illustrated in 3D',
-      meta: 'in development · Astro 7, TypeScript, Blender',
-      bullets: [
-        'A static site in Spanish and English whose home page is a workstation modeled in Blender; 538 unit tests (99.57% line coverage on the logic) and 9 defined quality gates, including WCAG 2.2 AA accessibility.',
-      ],
-    },
-  ],
   EDUCATION: [
     ['B.Sc. in Computer Engineering', ' — Universidad Estatal a Distancia (UNED) · May 2026 – December 2028 (in progress)'],
     ['IT Associate Degree', ' — Colegio Universitario de Cartago (CUC) · April 2022 – December 2026'],
     ['Electronics Engineering (not completed)', ' — Instituto Tecnológico de Costa Rica (TEC). Background in electronics and printed circuit board (PCB) design.'],
   ],
-  COURSES: 'Software Development with Claude Code · Introduction to AI Agents · Introduction to Agent Skills · Requirements Elicitation for Business Analysis',
   LANGUAGES: 'Spanish (native) · English (professional) · German (basic)',
 };
-const ES = { TITLE, AVAILABILITY, PROFILE, SKILLS, EXPERIENCE, PROJECTS_INTRO, PROJECTS, EDUCATION, COURSES, LANGUAGES };
+const ES = { TITLE, AVAILABILITY, PROFILE, SKILLS, EXPERIENCE, EDUCATION, LANGUAGES };
 const D = LANG === 'en' ? EN : ES;
 const HD = H[LANG];
 
@@ -193,18 +117,10 @@ body.push(heading(HD.experience));
 body.push(p(run(D.EXPERIENCE.head, { b: true }) + run(` · ${D.EXPERIENCE.meta}`, { color: '555555' }), { keepNext: true, spacingAfter: 60 }));
 for (const b of D.EXPERIENCE.bullets) body.push(bullet(run(b)));
 
-body.push(heading(HD.projects));
-body.push(p(run(D.PROJECTS_INTRO, { color: '333333' })));
-for (const pr of D.PROJECTS) {
-  body.push(p(run(pr.head, { b: true }) + run(` · ${pr.meta}`, { color: '555555' }), { keepNext: true, spacingAfter: 60 }));
-  for (const b of pr.bullets) body.push(bullet(run(b)));
-}
 
 body.push(heading(HD.education));
 for (const [k, v] of D.EDUCATION) body.push(bullet(run(k, { b: true }) + run(v)));
 
-body.push(heading(HD.courses));
-body.push(p(run(D.COURSES)));
 body.push(heading(HD.languages));
 body.push(p(run(D.LANGUAGES)));
 
@@ -301,10 +217,9 @@ console.log('wrote', OUT, files.length, 'parts,', rels.length, 'links');
 if (process.argv[3]) {
   const h = (s) => esc(s);
   const li = (s) => `<li>${s}</li>`;
-  const projectBlock = (pr) => `<div class="item"><p class="head"><strong>${h(pr.head)}</strong> <span class="meta">· ${h(pr.meta)}</span></p><ul>${pr.bullets.map((b) => li(h(b))).join('')}</ul></div>`;
   const contact = CONTACT.map((c) => (c.url ? `<a href="${h(c.url)}">${h(c.text)}</a>` : h(c.text))).join('<span class="sep"> · </span>');
   const html = `<!doctype html><html lang="${HD.htmlLang}"><head><meta charset="utf-8"><title>CV — ${h(NAME)}</title><style>
-@page { size: letter; margin: 0.75in 0.8in; }
+@page { size: letter; margin: 0.6in 0.75in; }
 * { box-sizing: border-box; }
 body { font-family: Calibri, Carlito, 'Segoe UI', Arial, sans-serif; font-size: 11pt; line-height: 1.32; color: #1a1a1a; margin: 0; }
 h1 { font-size: 20pt; margin: 0 0 2pt; color: #1F2A30; }
@@ -330,10 +245,7 @@ li::marker { color: #0B6E5F; }
 <h2>${HD.profile}</h2><p>${h(D.PROFILE)}</p>
 <h2>${HD.skills}</h2>${D.SKILLS.map(([k, v]) => `<p><strong>${h(k)}:</strong> ${h(v)}</p>`).join('')}
 <h2>${HD.experience}</h2><div class="item"><p class="head"><strong>${h(D.EXPERIENCE.head)}</strong> <span class="meta">· ${h(D.EXPERIENCE.meta)}</span></p><ul>${D.EXPERIENCE.bullets.map((b) => li(h(b))).join('')}</ul></div>
-<div class="keep"><h2>${HD.projects}</h2><p class="intro">${h(D.PROJECTS_INTRO)}</p>${projectBlock(D.PROJECTS[0])}</div>
-${D.PROJECTS.slice(1).map((pr) => `<div class="item"><p class="head"><strong>${h(pr.head)}</strong> <span class="meta">· ${h(pr.meta)}</span></p><ul>${pr.bullets.map((b) => li(h(b))).join('')}</ul></div>`).join('')}
 <h2>${HD.education}</h2><ul>${D.EDUCATION.map(([k, v]) => li(`<strong>${h(k)}</strong>${h(v)}`)).join('')}</ul>
-<h2>${HD.courses}</h2><p>${h(D.COURSES)}</p>
 <h2>${HD.languages}</h2><p>${h(D.LANGUAGES)}</p>
 </body></html>`;
   fs.writeFileSync(process.argv[3], html);
