@@ -7,21 +7,22 @@ const OUT = process.argv[2];
 
 // ---------- content ----------
 const NAME = 'Brandon Cárdenas Estrada';
-const TITLE = 'Backend & Full-Stack Developer · Node.js · TypeScript';
+const TITLE = 'Full-Stack Developer · Node.js · TypeScript';
 const CONTACT = [
   { text: 'Cartago, Costa Rica' },
   { text: 'crbrandon.it@gmail.com', url: 'mailto:crbrandon.it@gmail.com' },
   { text: 'linkedin.com/in/brandon-cardenas-estrada', url: 'https://www.linkedin.com/in/brandon-cardenas-estrada' },
   { text: 'github.com/brandonC-developer', url: 'https://github.com/brandonC-developer' },
+  { text: 'brandonc-developer.github.io/Portafolio', url: 'https://brandonc-developer.github.io/Portafolio/' },
 ];
 const AVAILABILITY = 'Disponible para empleo: presencial en Cartago, híbrido en el GAM o remoto.';
 
 const PROFILE =
-  'Desarrollador full-stack con 1 año en tobipets.com (Node.js, TypeScript, React, Next.js, MySQL, Redis), donde inicié el uso de agentes de IA en el departamento de TI. Dirijo el desarrollo con agentes de IA: diseño la metodología y los agentes de investigación, revisión y verificación, y compruebo cada resultado con pruebas. Estudiante de Ingeniería Informática (UNED).';
+  'Desarrollador full-stack (Node.js, TypeScript, React, Next.js) con 1 año en e-commerce en tobipets.com, donde soy el principal contribuidor de la migración de WooCommerce a Medusa y llevé al equipo de TI a trabajar con agentes de IA. Verifico cada cambio con pruebas, integración continua y auditorías de calidad. Estudiante de Ingeniería Informática (UNED). Busco un rol full-stack.';
 
 const SKILLS = [
-  ['Tecnologías de trabajo', 'Node.js, TypeScript, JavaScript, React, Next.js, MySQL, Redis, Google Maps API, Medusa.js, WooCommerce, Git, Docker.'],
-  ['Desarrollo con agentes de IA', 'Claude Code, Cursor, Antigravity; agentes de investigación, revisión y verificación; agent skills; investigación de buenas prácticas con fuentes.'],
+  ['Tecnologías de trabajo', 'Node.js, TypeScript, JavaScript, React, Next.js, MySQL, Redis, Google Maps API, Medusa.js, WooCommerce, Git, Docker, GitHub Actions.'],
+  ['Herramientas de IA', 'Cursor, Claude Code (refactorización y revisión multiarchivo), Linear con evals.'],
   ['Análisis', 'elicitación de requisitos, ingeniería inversa de reglas de negocio, casos de uso.'],
 ];
 
@@ -29,58 +30,93 @@ const EXPERIENCE = {
   head: 'Full-Stack Developer — tobipets.com',
   meta: 'Costa Rica · diciembre 2025 – presente',
   bullets: [
-    'Primer encargo: durante un mes investigué herramientas de desarrollo con agentes de IA, entre ellas Cursor y Antigravity, y diseñé el stack de agentes y la metodología de trabajo para el departamento de TI.',
-    'Con ese stack comenzó el uso de agentes de IA entre el personal de TI; apoyé al equipo en su adopción.',
-    'Desarrollo funcionalidades web y backend con Node.js, React, Next.js, MySQL y Redis usando agentes de IA, con revisión exhaustiva del código antes de integrarlo.',
-    'Construí el sistema que vincula cada mascota con su hogar en la cuenta del cliente (edad, raza, padecimientos y otras características), para tomar decisiones con datos de cada usuario y sus mascotas.',
-    'Rediseñé el mapa interactivo de Google Maps para gestionar los pedidos directamente sobre la dirección de entrega.',
-    'Participo en la migración de WooCommerce a Medusa: analizo el comportamiento actual, extraigo las reglas de negocio por ingeniería inversa y documento especificaciones y casos de uso.',
+    "Mayor contribuidor (150+ commits) de la migración de WooCommerce a Medusa en un equipo de 3: pagos y direcciones de Costa Rica (zonas de envío por distrito, cotización en el punto de venta) y roles y permisos (IAM).",
+    "Audité el sistema con apoyo de IA (190+ hallazgos de QA corregidos) y configuré CI con GitHub Actions y pruebas end-to-end nocturnas con accesibilidad.",
+    "Rediseñé las direcciones de entrega con un mapa de Google Maps y varias direcciones por cliente: 5.000+ direcciones de unos 2.000 clientes, y las direcciones fallidas bajaron del 20 % al 5 %. Normalicé los datos en tablas relacionadas y pasé la configuración de envíos al CMS.",
+    "Construí de principio a fin, en 2 meses, el sistema que vincula cada mascota con su hogar (800+ mascotas registradas).",
+    "Comparé herramientas de IA por rendimiento y coste; se adoptó Cursor y el equipo de TI completo (5 de 5) lo usa tras 2 sesiones de formación.",
   ],
 };
 
+const PROJECTS_INTRO = 'Proyectos personales: diseño, arquitectura, pruebas y verificación propios; desarrollo asistido por IA.';
+const PROJECTS = [
+  {
+    head: 'Facturación electrónica CR',
+    meta: 'en desarrollo · Node.js 24, TypeScript, PostgreSQL 18',
+    bullets: [
+      'Comprobantes v4.4 en XML que validan contra los XSD oficiales de Hacienda (revisiones 2024 y 2026), con firma XAdES-EPES y un cliente de envío probado contra un simulador.',
+      'CI que bloquea (tipos, lint, fronteras entre módulos, cobertura mínima del 90 % en el dominio), pruebas de mutación con un 97,8 % en el módulo XML y 29 decisiones de arquitectura documentadas (ADR).',
+    ],
+  },
+  {
+    head: 'Sistema de gestión de alquileres',
+    meta: 'en desarrollo · Kotlin, Android, Django, PostgreSQL',
+    bullets: [
+      'App Android sin conexión con cobros, recordatorios automáticos y asistente de voz; 171 pruebas automatizadas (106 unitarias y 65 en el dispositivo).',
+    ],
+  },
+];
+
 const EDUCATION = [
   ['Bachillerato en Ingeniería Informática', ' — Universidad Estatal a Distancia (UNED) · mayo 2026 – diciembre 2028 (en curso)'],
-  ['Diplomado en Tecnologías de la Información', ' — Colegio Universitario de Cartago (CUC) · abril 2022 – diciembre 2026'],
-  ['Ingeniería Electrónica (no concluida)', ' — Tecnológico de Costa Rica (TEC). Base en electrónica y diseño de placas de circuito impreso (PCB).'],
+  ['Diplomado en Tecnologías de la Información', ' — Colegio Universitario de Cartago (CUC) · abril 2022 – diciembre 2026 (título en abril de 2027)'],
+  ['Estudios de Ingeniería Electrónica', ' — Tecnológico de Costa Rica (TEC). Base en electrónica y diseño de placas de circuito impreso (PCB).'],
 ];
 const LANGUAGES = 'Español nativo · Inglés profesional · Alemán elemental';
 
 // ---------- English content (same structure) ----------
 const LANG = process.argv[4] === 'en' ? 'en' : 'es';
 const H = {
-  es: { profile: 'Perfil profesional', skills: 'Habilidades técnicas', experience: 'Experiencia', education: 'Educación', languages: 'Idiomas', htmlLang: 'es', docLang: 'es-CR' },
-  en: { profile: 'Professional summary', skills: 'Technical skills', experience: 'Experience', education: 'Education', languages: 'Languages', htmlLang: 'en', docLang: 'en-US' },
+  es: { profile: 'Perfil profesional', skills: 'Habilidades técnicas', experience: 'Experiencia', projects: 'Proyectos', education: 'Educación', languages: 'Idiomas', htmlLang: 'es', docLang: 'es-CR' },
+  en: { profile: 'Professional summary', skills: 'Technical skills', experience: 'Experience', projects: 'Projects', education: 'Education', languages: 'Languages', htmlLang: 'en', docLang: 'en-US' },
 };
 const EN = {
   TITLE,
   AVAILABILITY: 'Available for employment: on-site in Cartago, hybrid in the GAM (San José metro area) or remote.',
   PROFILE:
-    'Full-stack developer with 1 year at tobipets.com (Node.js, TypeScript, React, Next.js, MySQL, Redis), where I started the use of AI agents in the IT department. I lead development with AI agents: I design the method and the research, review and verification agents, and I check every result with tests. Computer Engineering student (UNED).',
+    'Full-stack developer (Node.js, TypeScript, React, Next.js) with 1 year in e-commerce at tobipets.com, where I am the main contributor to the WooCommerce to Medusa migration and led the IT team to work with AI agents. I verify every change with tests, continuous integration and quality audits. Computer Engineering student (UNED). Looking for a full-stack role.',
   SKILLS: [
-    ['Day-to-day technologies', 'Node.js, TypeScript, JavaScript, React, Next.js, MySQL, Redis, Google Maps API, Medusa.js, WooCommerce, Git, Docker.'],
-    ['Development with AI agents', 'Claude Code, Cursor, Antigravity; research, review and verification agents; agent skills; best-practice research with sources.'],
+    ['Day-to-day technologies', 'Node.js, TypeScript, JavaScript, React, Next.js, MySQL, Redis, Google Maps API, Medusa.js, WooCommerce, Git, Docker, GitHub Actions.'],
+    ['AI tools', 'Cursor, Claude Code (multi-file refactoring and review), Linear with evals.'],
     ['Analysis', 'requirements elicitation, business-rule reverse engineering, use cases.'],
   ],
   EXPERIENCE: {
     head: 'Full-Stack Developer — tobipets.com',
     meta: 'Costa Rica · December 2025 – present',
     bullets: [
-      'First assignment: for a month I researched AI-agent development tools, including Cursor and Antigravity, and designed the agent stack and working method for the IT department.',
-      'That stack is how the IT staff started using AI agents; I supported the team in adopting them.',
-      'I build web and backend features with Node.js, React, Next.js, MySQL and Redis using AI agents, with a thorough code review before every merge.',
-      'Built the system that links each pet to its household in the customer account (age, breed, conditions and other traits), to make decisions based on each user\'s and pet\'s data.',
-      'Redesigned the interactive Google Maps view to manage orders directly on the delivery address.',
-      'I take part in the WooCommerce to Medusa migration: I analyze current behavior, extract business rules by reverse engineering and document specifications and use cases.',
+      "Top contributor (150+ commits) to the WooCommerce to Medusa migration on a team of 3: payments and addresses for Costa Rica (shipping zones by district, point-of-sale shipping quotes) and roles and permissions (IAM).",
+      "Audited the system with AI support (190+ QA findings fixed) and set up CI with GitHub Actions and nightly end-to-end tests with accessibility checks.",
+      "Redesigned delivery addresses with a Google Maps view and multiple addresses per customer: 5,000+ addresses from about 2,000 customers, and failed addresses dropped from 20% to 5%. Normalized the data into related tables and moved the shipping settings into the CMS.",
+      "Built end to end, in 2 months, the system that links each pet to its household (800+ pets registered).",
+      "Compared AI tools on performance and cost; Cursor was adopted and the whole IT team (5 of 5) uses it after 2 training sessions.",
     ],
   },
+  PROJECTS_INTRO: 'Personal projects: my own design, architecture, testing and verification; AI-assisted development.',
+  PROJECTS: [
+    {
+      head: 'Costa Rica e-invoicing',
+      meta: 'in development · Node.js 24, TypeScript, PostgreSQL 18',
+      bullets: [
+        'v4.4 receipts in XML that validate against the official XSD schemas of Costa Rica\'s tax authority (Hacienda; 2024 and 2026 revisions), with XAdES-EPES signatures and a submission client tested against a simulator.',
+        'Blocking CI (types, lint, module boundaries, 90% minimum coverage on the domain), mutation testing at 97.8% on the XML module and 29 documented architecture decision records (ADRs).',
+      ],
+    },
+    {
+      head: 'Rental management system',
+      meta: 'in development · Kotlin, Android, Django, PostgreSQL',
+      bullets: [
+        'Offline Android app with payments, automatic reminders and a voice assistant; 171 automated tests (106 unit tests and 65 on the device).',
+      ],
+    },
+  ],
   EDUCATION: [
     ['B.Sc. in Computer Engineering', ' — Universidad Estatal a Distancia (UNED) · May 2026 – December 2028 (in progress)'],
-    ['IT Associate Degree', ' — Colegio Universitario de Cartago (CUC) · April 2022 – December 2026'],
-    ['Electronics Engineering (not completed)', ' — Instituto Tecnológico de Costa Rica (TEC). Background in electronics and printed circuit board (PCB) design.'],
+    ['IT Associate Degree', ' — Colegio Universitario de Cartago (CUC) · April 2022 – December 2026 (degree awarded April 2027)'],
+    ['Electronics Engineering coursework', ' — Instituto Tecnológico de Costa Rica (TEC). Background in electronics and printed circuit board (PCB) design.'],
   ],
   LANGUAGES: 'Spanish (native) · English (professional) · German (basic)',
 };
-const ES = { TITLE, AVAILABILITY, PROFILE, SKILLS, EXPERIENCE, EDUCATION, LANGUAGES };
+const ES = { TITLE, AVAILABILITY, PROFILE, SKILLS, EXPERIENCE, PROJECTS_INTRO, PROJECTS, EDUCATION, LANGUAGES };
 const D = LANG === 'en' ? EN : ES;
 const HD = H[LANG];
 
@@ -117,6 +153,13 @@ body.push(heading(HD.experience));
 body.push(p(run(D.EXPERIENCE.head, { b: true }) + run(` · ${D.EXPERIENCE.meta}`, { color: '555555' }), { keepNext: true, spacingAfter: 60 }));
 for (const b of D.EXPERIENCE.bullets) body.push(bullet(run(b)));
 
+
+body.push(heading(HD.projects));
+body.push(p(run(D.PROJECTS_INTRO, { color: '333333' })));
+for (const pr of D.PROJECTS) {
+  body.push(p(run(pr.head, { b: true }) + run(` · ${pr.meta}`, { color: '555555' }), { keepNext: true, spacingAfter: 60 }));
+  for (const b of pr.bullets) body.push(bullet(run(b)));
+}
 
 body.push(heading(HD.education));
 for (const [k, v] of D.EDUCATION) body.push(bullet(run(k, { b: true }) + run(v)));
@@ -219,19 +262,19 @@ if (process.argv[3]) {
   const li = (s) => `<li>${s}</li>`;
   const contact = CONTACT.map((c) => (c.url ? `<a href="${h(c.url)}">${h(c.text)}</a>` : h(c.text))).join('<span class="sep"> · </span>');
   const html = `<!doctype html><html lang="${HD.htmlLang}"><head><meta charset="utf-8"><title>CV — ${h(NAME)}</title><style>
-@page { size: letter; margin: 0.6in 0.75in; }
+@page { size: letter; margin: 0.45in 0.6in; }
 * { box-sizing: border-box; }
-body { font-family: Calibri, Carlito, 'Segoe UI', Arial, sans-serif; font-size: 11pt; line-height: 1.32; color: #1a1a1a; margin: 0; }
+body { font-family: Calibri, Carlito, 'Segoe UI', Arial, sans-serif; font-size: 10pt; line-height: 1.24; color: #1a1a1a; margin: 0; }
 h1 { font-size: 20pt; margin: 0 0 2pt; color: #1F2A30; }
 .sub { font-size: 12pt; font-weight: 700; color: #0B6E5F; margin: 0 0 4pt; }
 .contact { font-size: 10pt; color: #333; margin: 0 0 1pt; }
 .sep { color: #7a7a7a; }
 a { color: #0B6E5F; white-space: nowrap; }
 .keep { break-inside: avoid; }
-h2 { font-size: 13pt; color: #1F2A30; border-bottom: 1px solid #0B6E5F; padding-bottom: 1pt; margin: 11pt 0 4pt; break-after: avoid; }
-p { margin: 0 0 5pt; }
+h2 { font-size: 12.5pt; color: #1F2A30; border-bottom: 1px solid #0B6E5F; padding-bottom: 1pt; margin: 9pt 0 3pt; break-after: avoid; }
+p { margin: 0 0 4pt; }
 ul { margin: 0 0 5pt; padding-left: 16pt; }
-li { margin: 0 0 2.5pt; }
+li { margin: 0 0 1.5pt; }
 li::marker { color: #0B6E5F; }
 .item { break-inside: avoid; }
 .head { margin: 5pt 0 2pt; break-after: avoid; }
@@ -245,6 +288,7 @@ li::marker { color: #0B6E5F; }
 <h2>${HD.profile}</h2><p>${h(D.PROFILE)}</p>
 <h2>${HD.skills}</h2>${D.SKILLS.map(([k, v]) => `<p><strong>${h(k)}:</strong> ${h(v)}</p>`).join('')}
 <h2>${HD.experience}</h2><div class="item"><p class="head"><strong>${h(D.EXPERIENCE.head)}</strong> <span class="meta">· ${h(D.EXPERIENCE.meta)}</span></p><ul>${D.EXPERIENCE.bullets.map((b) => li(h(b))).join('')}</ul></div>
+<h2>${HD.projects}</h2><p class="intro">${h(D.PROJECTS_INTRO)}</p>${D.PROJECTS.map((pr) => `<div class="item"><p class="head"><strong>${h(pr.head)}</strong> <span class="meta">· ${h(pr.meta)}</span></p><ul>${pr.bullets.map((b) => li(h(b))).join('')}</ul></div>`).join('')}
 <h2>${HD.education}</h2><ul>${D.EDUCATION.map(([k, v]) => li(`<strong>${h(k)}</strong>${h(v)}`)).join('')}</ul>
 <h2>${HD.languages}</h2><p>${h(D.LANGUAGES)}</p>
 </body></html>`;
