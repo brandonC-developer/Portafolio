@@ -24,6 +24,12 @@ const proofs = HERO_PROOFS.map(({ slug, metric, caption, anchor }) => {
   if (!value || !number) throw new Error(`Hero proof not found: ${slug} / ${metric}`);
   return { number, caption: tr(caption), href: `${path(lang, 'project', slug)}${anchor}` };
 });
+
+// Work results at tobipets.com: not project metrics, so they link to the background page.
+proofs.unshift(
+  { number: '5 %', caption: tr('hero.proof.addresses'), href: path(lang, 'about') },
+  { number: '800+', caption: tr('hero.proof.pets'), href: path(lang, 'about') },
+);
 ---
 
 <section class="grid grid-cols-1 items-center gap-8 lg:grid-cols-[minmax(0,0.60fr)_minmax(0,0.50fr)] lg:gap-12">
@@ -34,8 +40,8 @@ const proofs = HERO_PROOFS.map(({ slug, metric, caption, anchor }) => {
     </p>
 
     <h1 class="font-display text-[clamp(2rem,1.25rem+3vw,3.5rem)] leading-[1.08] tracking-[0.04em] text-bone uppercase">
-      Backend &amp; Full-Stack Developer
-      <span class="mt-2 block text-[clamp(1.1rem,0.9rem+1vw,1.6rem)] tracking-[0.08em] text-brass">Node.js · TypeScript</span>
+      Full-Stack Developer
+      <span class="mt-2 block text-[clamp(1.1rem,0.9rem+1vw,1.6rem)] tracking-[0.08em] text-brass">{lang === 'en' ? 'IT Support & Networking' : 'Soporte de TI y Redes'}</span>
     </h1>
 
     <p class="max-w-[54ch] text-base leading-relaxed text-muted sm:text-lg">
