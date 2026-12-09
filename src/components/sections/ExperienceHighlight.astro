@@ -10,16 +10,18 @@ const tr = t(lang);
 
 const HIGHLIGHTS = {
   es: [
-  'Primer encargo: investigué herramientas de desarrollo con agentes de IA (Cursor, Antigravity, Claude Code) y diseñé el stack y la metodología del departamento de TI; con eso empezó el uso de agentes en el equipo.',
-  'Sistema que vincula cada mascota con su hogar en la cuenta del cliente, para decidir con datos de cada usuario y sus mascotas.',
-  'Rediseño del mapa de Google Maps para gestionar los pedidos sobre la dirección de entrega.',
-  'Migración de WooCommerce a Medusa: reglas de negocio extraídas por ingeniería inversa y documentadas como casos de uso.',
+    'Rediseñé las direcciones de entrega con Google Maps: las direcciones fallidas bajaron del 20 % al 5 % en más de 5.000 direcciones.',
+    'Mayor contribuidor (150+ commits) de la migración de WooCommerce a Medusa: pagos, direcciones de Costa Rica y roles y permisos.',
+    'Construí en 2 meses el sistema que vincula cada mascota con su hogar (800+ mascotas registradas).',
+    'Soporte de nivel 1: unos 10 tickets por semana de servicio al cliente, ventas y logística, con seguimiento en Linear hasta su resolución.',
+    'Definí la metodología de desarrollo con agentes de IA del departamento; el equipo de TI completo (5 de 5) adoptó Cursor.',
   ],
   en: [
-    'First assignment: I researched AI-agent development tools (Cursor, Antigravity, Claude Code) and designed the IT department\'s agent stack and method; that is how the team started using agents.',
-    'A system that links each pet to its household in the customer account, so decisions are based on each user\'s and pet\'s data.',
-    'Redesigned the Google Maps view to manage orders directly on the delivery address.',
-    'WooCommerce to Medusa migration: business rules extracted by reverse engineering and documented as use cases.',
+    'Redesigned delivery addresses with Google Maps: failed addresses dropped from 20 % to 5 % across 5,000+ addresses.',
+    'Top contributor (150+ commits) to the WooCommerce to Medusa migration: payments, Costa Rican addresses, and roles and permissions.',
+    'Built the pet–household system in 2 months (800+ pets registered).',
+    'Tier-1 support: about 10 tickets a week from customer service, sales and logistics, tracked in Linear until resolved.',
+    'Defined the department\'s AI-agent development method; the whole IT team (5 of 5) adopted Cursor.',
   ],
 } as const;
 const highlights = HIGHLIGHTS[lang];
